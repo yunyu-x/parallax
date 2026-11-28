@@ -17,19 +17,31 @@ def load_text(path: str) -> str:
 
 
 def call_llm(route_cfg: dict, system_prompt: str, user_prompt: str, json_mode: bool = False) -> str:
-    kwargs = {
-        "model": route_cfg["model"],
-        "temperature": route_cfg.get("temperature", 0.2),
-        "max_tokens": route_cfg.get("max_tokens", 4096),
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-    }
-    if json_mode:
-        kwargs["response_format"] = {"type": "json_object"}
-    resp = litellm.completion(**kwargs)
-    return resp.choices[0].message.content
+    import time
+
+    candidates = [route_cfg["model"], "gemini/gemini-3.8-flash", "gemini/gemini-3-flash-preview"]
+    deduped_models = list(dict.fromkeys(candidates))
+    last_err = None
+
+    for model_name in deduped_models:
+        for attempt in range(3):
+            kwargs = {
+                "model": model_name,
+                "max_tokens": route_cfg.get("max_tokens", 4096),
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+            if json_mode:
+                kwargs["response_format"] = {"type": "json_object"}
+            try:
+                resp = litellm.completion(**kwargs)
+                return resp.choices[0].message.content
+            except Exception as exc:
+                last_err = exc
+                time.sleep(5 * (attempt + 1))
+    raise last_err
 
 
 def main() -> None:
