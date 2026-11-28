@@ -2,25 +2,25 @@
 # 后续如需开启跨厂商异构审稿，可将 peer_reviewer 改为 openrouter/anthropic/claude-sonnet-4 并补配 OPENROUTER_API_KEY
 routing:
   producer:
-    model: "gemini/gemini-3.1-pro-preview"
+    model: "gemini/gemini-4-hydrogen"
     temperature: 0.2
     max_tokens: 8192
   audio_writer:
-    model: "gemini/gemini-3-flash-preview"
+    model: "gemini/gemini-4-hydrogen"
     temperature: 0.4
     max_tokens: 6144
   peer_reviewer:
-    model: "gemini/gemini-3.1-pro-preview"
+    model: "gemini/gemini-4-hydrogen"
     temperature: 0.0
     max_tokens: 4096
   meta_evolver:
-    model: "gemini/gemini-3.1-pro-preview"
+    model: "gemini/gemini-4-hydrogen"
     temperature: 0.1
     max_tokens: 6144
 
 tts:
-  provider: "edge-tts"          # 免费零配置中文语音合成
-  voice: "zh-CN-YunxiNeural"    # 中文沉稳男声，可选 zh-CN-XiaoxiaoNeural
+  provider: "edge-tts"
+  voice: "zh-CN-YunxiNeural"
   rate: "+5%"
   pitch: "+0Hz"
 
