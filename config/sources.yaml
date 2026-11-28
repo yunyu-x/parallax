@@ -1,0 +1,29 @@
+# L1 动态信源池（可由 RSI 元进化官按周度命中率自动增删）
+arxiv_categories:
+  - cs.AI
+  - cs.RO
+  - q-bio.NC
+  - q-bio.BM
+  - cond-mat.mtrl-sci
+  - quant-ph
+
+rss_feeds:
+  - name: "Nature News & Research"
+    url: "https://www.nature.com/nature.rss"
+    default_grade_hint: "A"
+    domain: "foundation_science"
+  - name: "ScienceDaily Top Science"
+    url: "https://www.sciencedaily.com/rss/top/science.xml"
+    default_grade_hint: "B"
+    domain: "biotech_and_materials"
+  - name: "ScienceDaily Artificial Intelligence"
+    url: "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml"
+    default_grade_hint: "B"
+    domain: "ai_and_robotics"
+
+github_topics:
+  - "embodied-ai"
+  - "brain-computer-interface"
+  - "ai-scientist"
+  - "quantum-computing"
+  - "protein-folding"

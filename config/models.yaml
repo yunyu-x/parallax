@@ -1,0 +1,28 @@
+# 异构模型路由配置（通过 LiteLLM 统一调用）
+# 强烈建议 producer 与 peer_reviewer 使用不同厂商模型，消除同源盲区
+routing:
+  producer:
+    model: "openrouter/google/gemini-2.5-pro"
+    temperature: 0.2
+    max_tokens: 8192
+  audio_writer:
+    model: "openrouter/google/gemini-2.5-flash"
+    temperature: 0.4
+    max_tokens: 6144
+  peer_reviewer:
+    model: "openrouter/anthropic/claude-sonnet-4"
+    temperature: 0.0
+    max_tokens: 4096
+  meta_evolver:
+    model: "openrouter/anthropic/claude-sonnet-4"
+    temperature: 0.1
+    max_tokens: 6144
+
+tts:
+  provider: "edge-tts"          # 可选: edge-tts (免费零配置) | openai
+  voice: "zh-CN-YunxiNeural"    # 中文沉稳男声，可选 zh-CN-XiaoxiaoNeural
+  rate: "+5%"
+  pitch: "+0Hz"
+
+retry_policy:
+  max_peer_review_rounds: 3

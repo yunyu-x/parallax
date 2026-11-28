@@ -1,0 +1,41 @@
+name: Weekly RSI Meta-Evolution
+
+on:
+  schedule:
+    # UTC 周日 12:00 = 北京/新加坡时间 周日 20:00
+    - cron: '0 12 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -e .
+
+      - name: Run Meta-Evolver on 7-Day Agent Iteration Data
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m src.evolver.run_weekly_rsi --days 7
+
+      - name: Open RSI Evolution Pull Request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: rsi/weekly-evolution
+          commit-message: "chore(rsi): weekly skill, source & rubric evolution"
+          title: "[RSI 自动进化提案] 本周信源、审稿红线与 Skill 迭代"
+          body-path: data/audit_logs/latest_rsi_proposal.md

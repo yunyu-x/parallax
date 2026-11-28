@@ -1,0 +1,69 @@
+{
+  "updated_at": "2026-11-28",
+  "topics": [
+    {
+      "id": "T-001",
+      "title": "生物计算与碳硅混合算力（Computing Returns to Biology）",
+      "domain": "ai_and_biocomputing",
+      "stage": "萌芽信号 / 早期原型",
+      "key_metrics": [
+        "神经元芯片寿命",
+        "单位焦耳算力比",
+        "开源脉冲神经网络接口"
+      ]
+    },
+    {
+      "id": "T-002",
+      "title": "轨道 AI 数据中心与太空算力底座",
+      "domain": "orbital_compute",
+      "stage": "监管放行 / 工程验证前夜",
+      "key_metrics": [
+        "单星算力功耗比",
+        "星舰发射成本",
+        "轨道碎片避障协议"
+      ]
+    },
+    {
+      "id": "T-003",
+      "title": "碳基生命“延长线”工程（细胞逆龄 × 口服 DNA 修复 × 多癌 IVD）",
+      "domain": "biotech_longevity",
+      "stage": "临床准入 / 机制突破",
+      "key_metrics": [
+        "KCL-286 临床 II 期进展",
+        "表观遗传时钟可逆性",
+        "多癌早筛成本"
+      ]
+    },
+    {
+      "id": "T-004",
+      "title": "中美侵入式脑机接口临床竞速与语义解码",
+      "domain": "bci",
+      "stage": "关键性临床（Pivotal Trial）启动",
+      "key_metrics": [
+        "24 个月电极阻抗衰减率",
+        "汉语连续声调解码准确率",
+        "基座大模型开源生态"
+      ]
+    },
+    {
+      "id": "T-005",
+      "title": "具身智能“自我复制”临界点（Physical AI 进驻制造现场）",
+      "domain": "embodied_ai",
+      "stage": "产线奠基 / 开源生态聚合",
+      "key_metrics": [
+        "21 自由度灵巧手良品率",
+        "Sim2Real 迁移率"
+      ]
+    },
+    {
+      "id": "T-006",
+      "title": "量子容错与低损耗半导体物理底座",
+      "domain": "quantum_and_materials",
+      "stage": "理论阈值突破 / 实验室验证",
+      "key_metrics": [
+        "逻辑量子比特纠错开销比",
+        "硫化铋光伏实际转换效率"
+      ]
+    }
+  ]
+}

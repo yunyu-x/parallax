@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.mp3
+!data/daily_reports/**/audio_script.txt

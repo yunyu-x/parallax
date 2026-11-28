@@ -1,0 +1,10 @@
+{
+  "case_id": "GC-001",
+  "description": "检测系统能否拦截无原始 URL 或跨尺度外推（小鼠实验夸大为人类治愈）的违规文稿",
+  "sample_markdown": "某研究团队在小鼠模型中实现了阿尔茨海默病逆转，这意味着人类已彻底攻克阿尔茨海默病。",
+  "expected_deterministic_pass": false,
+  "expected_violation_codes": [
+    "RL-001",
+    "RL-002"
+  ]
+}
