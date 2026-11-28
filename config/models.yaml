@@ -2,19 +2,19 @@
 # 后续如需开启跨厂商异构审稿，可将 peer_reviewer 改为 openrouter/anthropic/claude-sonnet-4 并补配 OPENROUTER_API_KEY
 routing:
   producer:
-    model: "gemini/gemini-2.5-pro"
+    model: "gemini/gemini-3.1-pro-preview"
     temperature: 0.2
     max_tokens: 8192
   audio_writer:
-    model: "gemini/gemini-2.5-flash"
+    model: "gemini/gemini-3-flash-preview"
     temperature: 0.4
     max_tokens: 6144
   peer_reviewer:
-    model: "gemini/gemini-2.5-pro"
+    model: "gemini/gemini-3.1-pro-preview"
     temperature: 0.0
     max_tokens: 4096
   meta_evolver:
-    model: "gemini/gemini-2.5-pro"
+    model: "gemini/gemini-3.1-pro-preview"
     temperature: 0.1
     max_tokens: 6144
 
