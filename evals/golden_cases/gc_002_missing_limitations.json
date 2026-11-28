@@ -1,0 +1,10 @@
+{
+  "case_id": "GC-002",
+  "check_type": "markdown",
+  "description": "拦截有 URL 但未披露任何方法学局限或工程约束的文稿",
+  "sample_text": "[A级] 团队发布新型半导体材料，效率提升 75%（https://example.org/paper）。",
+  "expected_deterministic_pass": false,
+  "expected_violation_codes": [
+    "RL-003"
+  ]
+}

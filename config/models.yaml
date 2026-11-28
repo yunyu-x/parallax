@@ -1,5 +1,8 @@
-# 极简直连配置（只需在 GitHub Secrets 填 1 个 GEMINI_API_KEY 即可运行）
-# 后续如需开启跨厂商异构审稿，可将 peer_reviewer 改为 openrouter/anthropic/claude-sonnet-4 并补配 OPENROUTER_API_KEY
+# Gemini 4 最新官方模型配置（默认使用同时支持免费层级与付费层级的 gemini-4-hydrogen）
+# 若你的 Google AI Studio 项目已开启结算（Paid Tier），可将 producer / peer_reviewer 升级为：
+#   - gemini/gemini-4-carbon （最强科学推理与复杂工程模型）
+#   - gemini/gemini-4-neon   （端到端科研工作流高速旗舰）
+#   - gemini/gemini-4-argon  （高效前沿推理与审稿模型）
 routing:
   producer:
     model: "gemini/gemini-4-hydrogen"

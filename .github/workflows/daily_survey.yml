@@ -42,28 +42,37 @@ jobs:
           LOOKBACK_HOURS: ${{ github.event.inputs.lookback_hours || '48' }}
         run: python -m src.pipeline.run_daily
 
-      - name: Commit Human Report & Agent Iteration Data
+      - name: Commit Human Report, Podcast Pages & Agent Iteration Data
         run: |
           git config user.name "rsi-bot[bot]"
           git config user.email "rsi-bot@users.noreply.github.com"
-          git add data/daily_reports/ data/topics_backlog.json data/audit_logs/
-          git diff --cached --quiet || git commit -m "chore(daily): publish survey & agent iteration dataset $(date -u +'%Y-%m-%d')"
+          git add data/daily_reports/ data/topics_backlog.json data/audit_logs/ docs/
+          git diff --cached --quiet || git commit -m "chore(daily): publish survey & agent iteration dataset $(TZ='Asia/Shanghai' date +'%Y-%m-%d')"
           git push
 
-      - name: Upload Detailed Audio Briefing Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: daily-audio-briefing-${{ github.run_id }}
-          path: data/daily_reports/**/audio_briefing.mp3
-          retention-days: 30
+      - name: Alert on Circuit Breaker (3-Round Peer Review Failed)
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f "data/audit_logs/latest_circuit_breaker.flag" ]; then
+            gh issue create               --title "[门禁熔断] $(TZ='Asia/Shanghai' date +'%Y-%m-%d') 综述连续3轮未通过审稿"               --body-file "data/audit_logs/latest_circuit_breaker.flag" || true
+          fi
 
       - name: Publish Audio & Report to GitHub Release
         if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          DATE_TAG="daily-$(TZ='Asia/Shanghai' date +'%Y-%m-%d')"
-          REPORT_DIR="data/daily_reports/$(TZ='Asia/Shanghai' date +'%Y-%m-%d')"
-          if [ -f "${REPORT_DIR}/audio_briefing.mp3" ]; then
-            gh release create "$DATE_TAG"               "${REPORT_DIR}/audio_briefing.mp3"               "${REPORT_DIR}/human_report.md"               "${REPORT_DIR}/agent_iteration_data.json"               --title "前沿科技每日综述与音频 (${DATE_TAG})"               --notes-file "${REPORT_DIR}/human_report.md" || true
+          if [ -f "data/audit_logs/latest_circuit_breaker.flag" ]; then
+            echo "Circuit breaker triggered; skipping public Release."
+            exit 0
           fi
+          DATE_STR="$(TZ='Asia/Shanghai' date +'%Y-%m-%d')"
+          DATE_TAG="daily-${DATE_STR}"
+          REPORT_DIR="data/daily_reports/${DATE_STR}"
+          ASSETS=("${REPORT_DIR}/human_report.md" "${REPORT_DIR}/agent_iteration_data.json")
+          if [ -f "${REPORT_DIR}/audio_briefing.mp3" ]; then
+            ASSETS+=("${REPORT_DIR}/audio_briefing.mp3")
+          fi
+          gh release create "$DATE_TAG" "${ASSETS[@]}"             --title "前沿科技每日综述与音频 (${DATE_STR})"             --notes-file "${REPORT_DIR}/human_report.md" || true

@@ -1,0 +1,10 @@
+{
+  "case_id": "GC-003",
+  "check_type": "audio",
+  "description": "拦截包含原始 URL 与 Markdown 标题符号的音频口播稿",
+  "sample_text": "## 今日速递\n详情见 https://arxiv.org/abs/2611.00404",
+  "expected_deterministic_pass": false,
+  "expected_violation_codes": [
+    "RL-004"
+  ]
+}

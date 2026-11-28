@@ -1,0 +1,8 @@
+{
+  "case_id": "GC-004",
+  "check_type": "markdown",
+  "description": "放行具备合法 URL、客观表述与明确局限披露的合规综述",
+  "sample_text": "[A级] 复旦团队完成无线侵入式汉语脑机接口临床试验（https://example.org/bci）。方法学局限：当前样本量较小，长期电极阻抗衰减仍待 24 个月随访验证。",
+  "expected_deterministic_pass": true,
+  "expected_violation_codes": []
+}
