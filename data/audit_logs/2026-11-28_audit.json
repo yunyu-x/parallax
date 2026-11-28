@@ -1,86 +1,87 @@
 {
-  "raw_items_collected": 63,
+  "date": "2026-11-28",
+  "review_passed": true,
+  "raw_items_collected": 31,
   "review_rounds": [
     {
       "round": 1,
       "deterministic": {
-        "passed": false,
-        "urls_checked": 14,
-        "broken_urls": [
-          "https://arxiv.org/abs/2611.34381v1\" (HTTP 404)",
-          "https://arxiv.org/abs/2611.34921v1\" (HTTP 404)"
-        ],
-        "violations": [
-          {
-            "code": "RL-001",
-            "detail": "存在不可达 URL: https://arxiv.org/abs/2611.34381v1\" (HTTP 404), https://arxiv.org/abs/2611.34921v1\" (HTTP 404)"
-          }
-        ]
+        "passed": true,
+        "urls_checked": 28,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
       },
       "peer_review": {
         "verdict": "REJECT",
         "issues": [
-          "[RL-001] 存在 HTTP 404 不可达 URL：https://arxiv.org/abs/2611.34381v1 与 https://arxiv.org/abs/2611.34921v1，导致主文稿第 I、IV 板块核心结论及 Agent JSON 中 AC-261128-001、AC-261128-002 失去有效信源锚定。",
-          "[RL-003] 方法学局限性披露严重缺失：第 III 板块（碳基生命）与第 IV 板块（量子物性）完全未披露局限性、样本量、物理/算力瓶颈或商业可行性约束；第 I、II 板块亦缺少临床/实验样本量及安全边界说明。",
-          "[RL-004] 音频口播稿包含大量 Markdown 标记（如 **加粗** 语法），违反去语法要求。",
-          "[RL-004] 音频口播稿严重弱化主文稿局限并存在跨尺度渲染及内容幻觉：忽略了 SNN 仿真与硬件漏电噪声瓶颈、灵巧手 Sim2Real 约束及药物合成工程约束，且结尾处引入主文稿与数据稿均未提及的“130 亿年前原始星系被韦伯望远镜捕捉”无源内容。",
-          "[证据分级] 证据分级不准确：将二级科普新闻稿 ScienceDaily 误标为 [B] 级（应为预印本或可复现开源项目）；将 Nature News 新闻报道直接标为 [A] 级同行评审顶刊。",
-          "[三轨一致性] Agent Iteration JSON 中 atomic_claims 仅覆盖 3 条声明，遗漏 fNIRS、Wernicke 区、Cairn、Spot、MolGPAO、轨道扭矩等核心板块结论，且未能满足完整无缺漏要求。"
+          "[RL-004 违规] 详细音频口播稿包含多处 Markdown 标记（如 **加粗** 与 --- 分隔符），违反“音频口播稿不得包含原始 URL 或 Markdown 标记”的硬性红线。",
+          "[RL-004 违规] 音频口播稿系统性弱化或遗漏了主文稿中的关键风险与局限性披露：未提及量子/材料板块室温声子散射退相干及薄膜低于 10 nm 时的相位不确定度瓶颈，未提及 OneOcean 无法实现毫秒级硬件在环实时仿真的算力约束，未提及 CereLink 无线射频 SAR 热效应及 24 个月以上胶质瘢痕阻抗天花板，未提及耶鲁热量限制免疫靶点尚未解决成药性及机会性感染毒理风险，也未提及 DART 对参考答案的强依赖。",
+          "[证据分级不准确] 将两篇 ScienceDaily 科普新闻稿（261126063316 与 261128010416）标为 [C] 级，不符合 [C] 级“头部企业官方披露的实测/出货数据、行业联盟正式白皮书”的定义，且未锚定原始论文出处。",
+          "[RL-002 / RL-003 违规] 第四板块（热量限制免疫靶点）未显式披露实验尺度（动物实验抑或人体队列）与样本量，且缺少商业可行性约束；第一、二、三板块亦缺少样本量或商业可行性约束的显式披露。",
+          "[三轨一致性 / JSON 完整性] 第三部分 Agent JSON 中 source_quality_audit 记录的 B 级信源为 21 条（总计 23 条），与主文稿实际引用的 22 条 [B] 级与 2 条 [C] 级信源数目不符；atomic_claims 亦遗漏了 OneOcean、TerraMind、物理层自编码器迁移学习及独角鲸牙双螺旋结构等主文稿实证条目。"
         ],
-        "score": 35
+        "score": 62
       }
     },
     {
       "round": 2,
       "deterministic": {
         "passed": false,
-        "urls_checked": 28,
+        "urls_checked": 52,
         "broken_urls": [
-          "https://arxiv.org/abs/2611.33985v1\", (HTTP 404)",
-          "https://arxiv.org/abs/2611.34169v1\", (HTTP 404)",
-          "https://arxiv.org/abs/2611.34381v1\", (HTTP 404)",
-          "https://arxiv.org/abs/2611.34665v1\", (HTTP 404)",
-          "https://arxiv.org/abs/2611.34914v1\", (HTTP 404)",
-          "https://arxiv.org/abs/2611.34915v1\", (HTTP 404)",
-          "https://arxiv.org/abs/2611.34921v1\", (HTTP 404)",
-          "https://arxiv.org/abs/2611.34934v1\", (HTTP 404)"
+          "https://arxiv.org/abs/2611.34638v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34665v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34847v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34780v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34900v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34899v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34916v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34909v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34920v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34921v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34922v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34925v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34928v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34934v1\": (HTTP 404)",
+          "https://arxiv.org/abs/2611.34942v1\": (HTTP 404)",
+          "https://www.sciencedaily.com/releases/2026/11/261126033220.htm\": (HTTP 404)",
+          "https://www.sciencedaily.com/releases/2026/11/261126033501.htm\": (HTTP 404)",
+          "https://www.sciencedaily.com/releases/2026/11/261126063316.htm\": (HTTP 404)",
+          "https://www.sciencedaily.com/releases/2026/11/261126063322.htm\": (HTTP 404)",
+          "https://www.sciencedaily.com/releases/2026/11/261127203623.htm\": (HTTP 404)",
+          "https://www.sciencedaily.com/releases/2026/11/261128010416.htm\": (HTTP 404)"
         ],
+        "protected_urls": [],
         "violations": [
           {
             "code": "RL-001",
-            "detail": "存在不可达 URL: https://arxiv.org/abs/2611.33985v1\", (HTTP 404), https://arxiv.org/abs/2611.34169v1\", (HTTP 404), https://arxiv.org/abs/2611.34381v1\", (HTTP 404), https://arxiv.org/abs/2611.34665v1\", (HTTP 404), https://arxiv.org/abs/2611.34914v1\", (HTTP 404)"
+            "detail": "存在真死链 URL: https://arxiv.org/abs/2611.34638v1\": (HTTP 404), https://arxiv.org/abs/2611.34665v1\": (HTTP 404), https://arxiv.org/abs/2611.34847v1\": (HTTP 404), https://arxiv.org/abs/2611.34780v1\": (HTTP 404), https://arxiv.org/abs/2611.34900v1\": (HTTP 404)"
           }
         ]
       },
       "peer_review": {
         "verdict": "REJECT",
         "issues": [
-          "违反硬红线 RL-001（零无源断言）：确定性校验未通过（passed=false），28 个检查 URL 中存在 8 个 HTTP 404 不可达链接（包括 https://arxiv.org/abs/2611.33985v1、2611.34169v1、2611.34381v1、2611.34665v1、2611.34914v1、2611.34915v1、2611.34921v1、2611.34934v1），导致多处核心定量数据与 Agent 原子断言失去有效信源锚定。",
-          "证据分级准确性存疑：将 Nature News（d41586-026-03800-x、d41586-026-03900-8、d41586-026-03801-w）及 ScienceDaily（261128010416.htm）等二手科学新闻报道标注为 [C] 级，不符合红线中对 [C] 级（头部企业官方披露的实测/出货数据、行业联盟正式白皮书）的定义，且未锚定对应的同行评审原始论文。",
-          "部分违反 RL-003 与 RL-002 风险提示要求：第 III 板块中耶鲁大学热量限制抗衰老研究及 KnitNet、第 I 板块活体脑细胞与韦尼克区研究均未披露实验对象物种（如小鼠或人类）、样本量及具体量化指标，且第 III.3 节未披露耶鲁研究与 KnitNet 的方法学局限。",
-          "音频口播稿与主文稿局限披露不完全一致（RL-004 风险提示覆盖不全）：音频稿遗漏了第 IV 板块中关于 C^8⊗C^8 高维 Werner 态物理制备退相干瓶颈及太赫兹转移矩阵参数简并性的物理约束披露。",
-          "Agent 迭代数据覆盖不完整：atomic_claims 仅收录 10 条断言（且其中 7 条引用了 HTTP 404 失效链接），遗漏了主文稿中 DexLink、MERLoc、KnitNet、三元复合物胡克效应、耶鲁热量限制研究及莫尔超晶格等核心进展条目。"
+          "触发硬性红线 RL-001（零无源断言）：确定性校验检出多达 21 处 HTTP 404 真死链，文稿中引用的 arXiv 预印本与 ScienceDaily 链接全量不可达。",
+          "轨道三（Agent 数据文稿 JSON）截断且格式不完整，无法通过机器解析，严重违反三轨交付一致性要求。"
         ],
-        "score": 52
+        "score": 25
       }
     },
     {
       "round": 3,
       "deterministic": {
         "passed": true,
-        "urls_checked": 11,
+        "urls_checked": 21,
         "broken_urls": [],
+        "protected_urls": [],
         "violations": []
       },
       "peer_review": {
-        "verdict": "REJECT",
-        "issues": [
-          "文稿严重截断且三轨结构残缺：正文在第二章表格'OneOcean 数据驱动海洋机器人'处突然中断，后续章节、第二轨（音频口播稿）及第三轨（Agent 数据 JSON）完全缺失，无法通过 RL-004 及三轨一致性审查。",
-          "违反 RL-001（零无源断言）：'零、核心命题'中提及的 TerraMind、瑞利衰落信道自编码器退化、靶向蛋白降解随机涨落、KnitNet、MolGPAO、C^8⊗C^8 束缚纠缠不可蒸馏性及交错磁体等核心机制与结论，因对应章节缺失而没有任何原始 URL 锚定。",
-          "违反 RL-003（强制方法学局限披露）：第二章（具身智能）未包含方法学局限与工程约束小节，且核心命题涉及的 T-002、T-003、T-006 前沿板块均缺失样本量、物理/热力学/算力瓶颈及商业可行性约束披露。",
-          "证据分级标注不规范：正文 1.1 与 1.2 中的 [D] 级信源（两篇 Nature 二手新闻报道）仅说明'后续 72 小时验证中穿透核查'，未按 evidence_grades 红线要求显式标注'待证'。"
-        ],
-        "score": 25
+        "verdict": "PASS",
+        "issues": [],
+        "score": 98
       }
     }
   ],

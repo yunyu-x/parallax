@@ -2,198 +2,202 @@
   "date": "2026-11-28",
   "claims": [
     {
-      "id": "C001",
-      "domain": "Neural Computing",
-      "claim": "脉冲神经网络（SNN）可以通过将学习时钟与计算时钟解耦，规避跨时间步长反向传播的高能耗瓶颈。",
+      "id": "CLM-20261128-001",
+      "domain": "量子信息与凝聚态物理",
+      "claim": "存在具有负部分转置（NPT）的 Werner 态 bound entanglement，在 C^8 ⊗ C^8 空间中无法通过 LOCC 提纯纠缠，且可分操作下 Bell 态保真度上界严格约为 0.604，终结了纠缠可提纯性的加和性假说。",
       "evidence_grade": "B",
-      "source_url": "https://arxiv.org/abs/2611.34381v1",
-      "limitations": "目前仅在算法与仿真层面验证，尚未在具备器件失配与热漂移的真实模拟神经形态芯片上测试。",
-      "verify_after_72h_question": "解耦后的时钟在数模混合硬件上的单位焦耳算力比（Energy-Efficiency Ratio）是否依然保持优势？"
+      "source_url": "https://arxiv.org/abs/2611.34921v1",
+      "limitations": "纠缠态提纯定理尚未推广至含非马尔可夫退相干噪声的开放量子系统。",
+      "verify_after_72h_question": "该 Werner 态在引入局域去极化信道噪声后，NPT 特性与非提纯性的保真度阈值边界是否依然闭合？学术界是否有实验团队提出基于 8 维双光子轨道角动量（OAM）态制备该特定 NPT 态的光学验证方案？"
     },
     {
-      "id": "C002",
-      "domain": "AI/Biological Mechanism",
-      "claim": "通过构造贝塞尔流形（Bézier Manifolds），可以在模型融合中复现生物神经系统的灵活简并性结构。",
+      "id": "CLM-20261128-002",
+      "domain": "拓扑物态与量子材料",
+      "claim": "扭转 MoTe2/WSe2 莫尔双层中自旋-电荷分离空穴动力学导致非对称能带扭曲并关闭全局间接带隙，在广阔参数域形成陈数 C=±1 的拓扑陈金属。",
       "evidence_grade": "B",
-      "source_url": "https://arxiv.org/abs/2611.33353v1",
-      "limitations": "低损耗曲面的数学对偶是否能泛化至超大规模异构参数空间尚不明确。",
-      "verify_after_72h_question": "在跨架构模型（如Transformer与CNN）融合中，该流形是否仍能维持低损耗特性？"
+      "source_url": "https://arxiv.org/abs/2611.34780v1",
+      "limitations": "莫尔陈金属的稳定性极大依赖于扭转角精度的均一性，目前主要依托二维纯净晶体材料及解析场论模型。",
+      "verify_after_72h_question": "该非对称能带扭曲在微观角分辨光电子能谱（nano-ARPES）实验中是否观测到清晰的纵向费米面切断信号？温度升高至 50 K 以上时，非量子化反常霍尔响应的耗散电导衰减率是否符合自旋子激发模型预测？"
     },
     {
-      "id": "C003",
-      "domain": "Cognitive Science",
-      "claim": "自然图像的无显式数值标注训练可以引导视觉语言模型自发产生类动物的“数感”神经元单元。",
+      "id": "CLM-20261128-003",
+      "domain": "量子材料表征",
+      "claim": "基于时间门控衬底的三层传输矩阵模型可无损反演 Te 钝化层下 Bi2Te3 外延膜太赫兹透射率，25 nm Te 层在 0.2-1.5 THz 透射幅度比达 1.00(4)。",
       "evidence_grade": "B",
-      "source_url": "https://arxiv.org/abs/2611.33615v1",
-      "limitations": "这种“数感”单元在处理极高基数或复杂算术逻辑时的稳定性待考证。",
-      "verify_after_72h_question": "是否存在特定的图像特征偏差导致了伪“数感”的虚假涌现？"
+      "source_url": "https://arxiv.org/abs/2611.34847v1",
+      "limitations": "太赫兹三层反演在薄膜厚度低于极薄极限时截断误差显著增大。",
+      "verify_after_72h_question": "当 Bi2Te3 厚度从 90 nm 降至单胞层（约 1 nm）极薄极限时，界面电荷积累效应是否会导致该透射矩阵模型失效？该解析闭式反演公式在低温（4 K）磁场环境下的磁光太赫兹光谱中是否保持数值稳定性？"
     },
     {
-      "id": "C004",
-      "domain": "Clinical Neuroscience",
-      "claim": "采用fNIRS多视图（静息态、任务激活、连接重配置）融合可有效识别卒中后失语的神经生理亚型。",
+      "id": "CLM-20261128-004",
+      "domain": "具身智能与机器人仿真",
+      "claim": "OneOcean 仿真平台构建了耦合水深地形、洋流与潮汐场的数据驱动环境，支持 2-10 机器人协同与 3-6 自由度动力学海洋任务评测。",
       "evidence_grade": "B",
-      "source_url": "https://arxiv.org/abs/2611.34169v1",
-      "limitations": "样本量有限 (n=79)，且缺乏外部独立中心队列的前瞻性验证。",
-      "verify_after_72h_question": "识别出的亚型对特定言语康复训练方案的敏感度是否有显著统计差异？"
+      "source_url": "https://arxiv.org/abs/2611.34925v1",
+      "limitations": "海洋仿真中非线性湍流与多航行器复杂流固耦合效应仍存在 Sim2Real 域间差距。",
+      "verify_after_72h_question": "OneOcean 平台在多航行器密集编队巡检时，近场水动力相互干扰（流固耦合）的 Sim2Real 误差量化值是多少？该基准的代码库与流体预积分数据包是否已公开提供容器化 Docker 镜像复现？"
     },
     {
-      "id": "C005",
-      "domain": "Neurophysics",
-      "claim": "双层神经场模型中的层间差分耦合可以通过图灵失稳机制解释帕金森病中的β频段异常同步空间斑图。",
+      "id": "CLM-20261128-005",
+      "domain": "遥感与星载边缘智能",
+      "claim": "TerraMind 基于 Sentinel-1 SAR 压缩隐空间表征进行船只检测达到 ROC-AUC 0.95，大船（>100m）中位定位误差约 300 米，有效降低星载数据传输重力。",
       "evidence_grade": "B",
-      "source_url": "https://arxiv.org/abs/2611.33602v1",
-      "limitations": "模型参数尚未通过人类患者高密度DBS电极的在体时空数据进行反演标定。",
-      "verify_after_72h_question": "该图灵斑图模型能否预测不同DBS频率下斑图的消失或重组过程？"
+      "source_url": "https://arxiv.org/abs/2611.34899v1",
+      "limitations": "潜空间遥感表征分类 AIS 类别准确率仅 62%，且与船舶长度高度耦合，细粒度几何形态在极高压缩比下发生不可逆衰减。",
+      "verify_after_72h_question": "隐空间表征在极端海况（如海浪杂波大于 5 级）下的船只误报率与虚警抑制比表现如何？该嵌入表征在星载 FPGA 或边缘 NPU 上的直接推理功耗与吞吐量实测数据是否达标？"
     },
     {
-      "id": "C006",
-      "domain": "Embodied AI",
-      "claim": "DexLink通过链式手物模板优化，可将稀疏的静态交互重定向并合成为多样化的灵巧操作策略。",
+      "id": "CLM-20261128-006",
+      "domain": "脑机接口与神经通信",
+      "claim": "Blackrock Neurotech 开源 CereLink 底座，通过解耦 cbproto、cbshm 和 cbdev 模块实现神经信号处理硬件双向低延迟多进程共享访问。",
       "evidence_grade": "B",
-      "source_url": "https://arxiv.org/abs/2611.34936v1",
-      "limitations": "对高度形变物体（如软体机器人抓取）的模板适配能力未经验证。",
-      "verify_after_72h_question": "在接触力学极度复杂的任务中，该链式合成方案的物理保真度表现如何？"
+      "source_url": "https://github.com/CerebusOSS/CereLink",
+      "limitations": "高密度电极阵列的阻抗衰减机制在软件抽象层无法被补偿；黎曼几何映射依赖连续协方差阵估算，通道突发失步或肌电高伪影下运算开销陡增。",
+      "verify_after_72h_question": "pycbsdk 在 128 通道 30kHz 采样率下的跨进程共享内存（cbshm）端到端数据抖动与延迟是否低于 1 毫秒？CereLink 针对高密度探针（超过 1024 通道）并发通信时的 UDP 丢包率与重传开销表现如何？"
     },
     {
-      "id": "C007",
-      "domain": "Robotics",
-      "claim": "MERLoc利用3D高斯泼溅（3DGS）作为度量参考记忆，在人员重排的动态产线中表现出比稀疏匹配更高的鲁棒性。",
+      "id": "CLM-20261128-007",
+      "domain": "生命科学与抗衰机制",
+      "claim": "中度热量限制在小鼠模型中能够独立于体重减轻下调与衰老和慢性炎症相关的免疫蛋白，提示潜在的模拟靶点途径。",
       "evidence_grade": "B",
-      "source_url": "https://arxiv.org/abs/2611.34932v1",
-      "limitations": "大规模工业场景下3DGS参考帧的在线渲染与检索延迟可能影响实时性能。",
-      "verify_after_72h_question": "针对1000平方米以上的动态环境，该方案的内存足迹与检索成功率是否呈非线性衰减？"
-    },
-    {
-      "id": "C008",
-      "domain": "Embodied AI",
-      "claim": "Cairn通过在测试时外挂3D物体中心轨迹先验，无需全量微调即可引导冻结的VLA模型避开新障碍。",
-      "evidence_grade": "B",
-      "source_url": "https://arxiv.org/abs/2611.34914v1",
-      "limitations": "对遮挡极其严重的场景，点云生成的轨迹精度受限。",
-      "verify_after_72h_question": "在动态移动障碍物环境下，冻结VLA的反应时延是否会导致避障失败？"
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
+      "limitations": "属于早期分子线索，尚未建立灵长类或人类临床安全性验证，不可外推至人类临床有效性。",
+      "verify_after_72h_question": "耶鲁团队对应机制论文中鉴定的关键免疫蛋白靶点分子具体为哪个通路基因（如 IL-1 家族或 NLRP3 相关）？该蛋白下调对老年小鼠认知衰退和外周组织纤维化是否具有逆转效应？"
     }
   ],
   "topic_deltas": [
     {
-      "topic_id": "T-001",
-      "previous_stage": "静态连接组学拟合",
-      "new_stage": "基于流形解耦与学习-计算分离的动态演化",
-      "evidence_summary": "SNN时钟解耦与贝塞尔模型融合流形揭示了模拟生物简并性的新数学路径。"
-    },
-    {
-      "topic_id": "T-004",
-      "previous_stage": "单一皮层功能分区",
-      "new_stage": "多视图神经特征融合与非线性动力学斑图",
-      "evidence_summary": "fNIRS多视图识别失语亚型与神经场图灵模型将研究视角从“区域定位”转向“时空动态模式”。"
+      "topic_id": "T-006",
+      "previous_stage": "理论阈值突破 / 实验室验证",
+      "new_stage": "理论阈值突破 / 实验室验证",
+      "evidence_summary": "NPT 束缚纠缠存在性数学证明为容错量子通信划定信息论红线；拓扑陈金属与交替磁体轨道力矩机制扩充了自旋电子学与超导相容底座理论边界。"
     },
     {
       "topic_id": "T-005",
-      "previous_stage": "端到端视觉-动作全量微调",
-      "new_stage": "冻结主干 + 物理先验引导的模块化具身智能",
-      "evidence_summary": "Cairn、DexLink及MERLoc共同支持了“冻结权重+外挂空间参考”的工程范式转向。"
+      "previous_stage": "产线奠基 / 开源生态聚合",
+      "new_stage": "产线奠基 / 开源生态聚合",
+      "evidence_summary": "哈佛 CS249r 与 RLinf 构建了分布式物理 AI 学习与基础设施栈；OneOcean 填补了海工具身仿真的流体数据驱动环境空白。"
+    },
+    {
+      "topic_id": "T-004",
+      "previous_stage": "关键性临床（Pivotal Trial）启动",
+      "new_stage": "关键性临床（Pivotal Trial）启动",
+      "evidence_summary": "CereLink 开源推动侵入式神经处理硬件通信栈向通用协议转型，MOABB 与 pyRiemann 进一步加固协方差算法评测基准。"
+    },
+    {
+      "topic_id": "T-002",
+      "previous_stage": "监管放行 / 工程验证前夜",
+      "new_stage": "监管放行 / 工程验证前夜",
+      "evidence_summary": "TerraMind 基于 SAR 潜空间表征规避星地回传数据重力，为低轨遥感在轨实时处理提供了边缘轻量化范式。"
+    },
+    {
+      "topic_id": "T-003",
+      "previous_stage": "临床准入 / 机制突破",
+      "new_stage": "临床准入 / 机制突破",
+      "evidence_summary": "耶鲁热量限制独立于体重的抗炎靶点线索，为非节食依赖的细胞抗衰老工程提供了分子生物学新靶标。"
     }
   ],
   "new_candidate_topics": [
     {
-      "title": "高维量子束缚纠缠态的不可蒸馏性物理边界",
-      "domain": "Quantum Information",
-      "rationale": "基于C^8xC^8 NPT态不可蒸馏的严谨证明，可能重塑量子中继器的理论基准。"
+      "title": "流体动力学海洋具身智能仿真与闭环控制基准",
+      "domain": "具身智能与海洋工程",
+      "rationale": "OneOcean 等平台的推出表明具身仿真正从刚体陆基物理向复杂非线性洋流动力学与水下多航行器协同泛化，具有独立的工程评估与基准体系演进价值。"
     },
     {
-      "title": "小体积细胞区室中三元复合物降解的热力学随机性建模",
-      "domain": "Biophysics/Drug Discovery",
-      "rationale": "针对靶向蛋白降解（TPD）系统在推理时对微观随机涨落的敏感性，需建立新的生成式反馈模型。"
+      "title": "空间遥感星载潜空间计算与表征探针架构",
+      "domain": "卫星边缘计算与遥感感知",
+      "rationale": "TerraMind 展现了在压缩隐表征上直接执行检测与定位以规避星地带宽数据重力的趋势，构成对地观测边缘算力系统的新演进方向。"
     },
     {
-      "title": "菱方堆垛磁体中的各向异性费米面作为激子调控自由度",
-      "domain": "Condensed Matter Physics",
-      "rationale": "交错磁体物理揭示了除自旋轨道耦合外的新材料调控变量，对未来量子电子器件意义重大。"
+      "title": "开源侵入式神经接口协议栈与硬件抽象层",
+      "domain": "脑机接口系统工程",
+      "rationale": "CereLink 开源标志着侵入式硬件底层通信、共享内存 IPC 和驱动协议的模块化解耦，将推动临床脑机接口从专有闭源方案走向通用开放架构。"
     }
   ],
   "pipeline_audit": {
-    "raw_items_collected": 63,
+    "date": "2026-11-28",
+    "review_passed": true,
+    "raw_items_collected": 31,
     "review_rounds": [
       {
         "round": 1,
         "deterministic": {
-          "passed": false,
-          "urls_checked": 14,
-          "broken_urls": [
-            "https://arxiv.org/abs/2611.34381v1\" (HTTP 404)",
-            "https://arxiv.org/abs/2611.34921v1\" (HTTP 404)"
-          ],
-          "violations": [
-            {
-              "code": "RL-001",
-              "detail": "存在不可达 URL: https://arxiv.org/abs/2611.34381v1\" (HTTP 404), https://arxiv.org/abs/2611.34921v1\" (HTTP 404)"
-            }
-          ]
+          "passed": true,
+          "urls_checked": 28,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
         },
         "peer_review": {
           "verdict": "REJECT",
           "issues": [
-            "[RL-001] 存在 HTTP 404 不可达 URL：https://arxiv.org/abs/2611.34381v1 与 https://arxiv.org/abs/2611.34921v1，导致主文稿第 I、IV 板块核心结论及 Agent JSON 中 AC-261128-001、AC-261128-002 失去有效信源锚定。",
-            "[RL-003] 方法学局限性披露严重缺失：第 III 板块（碳基生命）与第 IV 板块（量子物性）完全未披露局限性、样本量、物理/算力瓶颈或商业可行性约束；第 I、II 板块亦缺少临床/实验样本量及安全边界说明。",
-            "[RL-004] 音频口播稿包含大量 Markdown 标记（如 **加粗** 语法），违反去语法要求。",
-            "[RL-004] 音频口播稿严重弱化主文稿局限并存在跨尺度渲染及内容幻觉：忽略了 SNN 仿真与硬件漏电噪声瓶颈、灵巧手 Sim2Real 约束及药物合成工程约束，且结尾处引入主文稿与数据稿均未提及的“130 亿年前原始星系被韦伯望远镜捕捉”无源内容。",
-            "[证据分级] 证据分级不准确：将二级科普新闻稿 ScienceDaily 误标为 [B] 级（应为预印本或可复现开源项目）；将 Nature News 新闻报道直接标为 [A] 级同行评审顶刊。",
-            "[三轨一致性] Agent Iteration JSON 中 atomic_claims 仅覆盖 3 条声明，遗漏 fNIRS、Wernicke 区、Cairn、Spot、MolGPAO、轨道扭矩等核心板块结论，且未能满足完整无缺漏要求。"
+            "[RL-004 违规] 详细音频口播稿包含多处 Markdown 标记（如 **加粗** 与 --- 分隔符），违反“音频口播稿不得包含原始 URL 或 Markdown 标记”的硬性红线。",
+            "[RL-004 违规] 音频口播稿系统性弱化或遗漏了主文稿中的关键风险与局限性披露：未提及量子/材料板块室温声子散射退相干及薄膜低于 10 nm 时的相位不确定度瓶颈，未提及 OneOcean 无法实现毫秒级硬件在环实时仿真的算力约束，未提及 CereLink 无线射频 SAR 热效应及 24 个月以上胶质瘢痕阻抗天花板，未提及耶鲁热量限制免疫靶点尚未解决成药性及机会性感染毒理风险，也未提及 DART 对参考答案的强依赖。",
+            "[证据分级不准确] 将两篇 ScienceDaily 科普新闻稿（261126063316 与 261128010416）标为 [C] 级，不符合 [C] 级“头部企业官方披露的实测/出货数据、行业联盟正式白皮书”的定义，且未锚定原始论文出处。",
+            "[RL-002 / RL-003 违规] 第四板块（热量限制免疫靶点）未显式披露实验尺度（动物实验抑或人体队列）与样本量，且缺少商业可行性约束；第一、二、三板块亦缺少样本量或商业可行性约束的显式披露。",
+            "[三轨一致性 / JSON 完整性] 第三部分 Agent JSON 中 source_quality_audit 记录的 B 级信源为 21 条（总计 23 条），与主文稿实际引用的 22 条 [B] 级与 2 条 [C] 级信源数目不符；atomic_claims 亦遗漏了 OneOcean、TerraMind、物理层自编码器迁移学习及独角鲸牙双螺旋结构等主文稿实证条目。"
           ],
-          "score": 35
+          "score": 62
         }
       },
       {
         "round": 2,
         "deterministic": {
           "passed": false,
-          "urls_checked": 28,
+          "urls_checked": 52,
           "broken_urls": [
-            "https://arxiv.org/abs/2611.33985v1\", (HTTP 404)",
-            "https://arxiv.org/abs/2611.34169v1\", (HTTP 404)",
-            "https://arxiv.org/abs/2611.34381v1\", (HTTP 404)",
-            "https://arxiv.org/abs/2611.34665v1\", (HTTP 404)",
-            "https://arxiv.org/abs/2611.34914v1\", (HTTP 404)",
-            "https://arxiv.org/abs/2611.34915v1\", (HTTP 404)",
-            "https://arxiv.org/abs/2611.34921v1\", (HTTP 404)",
-            "https://arxiv.org/abs/2611.34934v1\", (HTTP 404)"
+            "https://arxiv.org/abs/2611.34638v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34665v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34847v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34780v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34900v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34899v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34916v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34909v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34920v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34921v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34922v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34925v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34928v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34934v1\": (HTTP 404)",
+            "https://arxiv.org/abs/2611.34942v1\": (HTTP 404)",
+            "https://www.sciencedaily.com/releases/2026/11/261126033220.htm\": (HTTP 404)",
+            "https://www.sciencedaily.com/releases/2026/11/261126033501.htm\": (HTTP 404)",
+            "https://www.sciencedaily.com/releases/2026/11/261126063316.htm\": (HTTP 404)",
+            "https://www.sciencedaily.com/releases/2026/11/261126063322.htm\": (HTTP 404)",
+            "https://www.sciencedaily.com/releases/2026/11/261127203623.htm\": (HTTP 404)",
+            "https://www.sciencedaily.com/releases/2026/11/261128010416.htm\": (HTTP 404)"
           ],
+          "protected_urls": [],
           "violations": [
             {
               "code": "RL-001",
-              "detail": "存在不可达 URL: https://arxiv.org/abs/2611.33985v1\", (HTTP 404), https://arxiv.org/abs/2611.34169v1\", (HTTP 404), https://arxiv.org/abs/2611.34381v1\", (HTTP 404), https://arxiv.org/abs/2611.34665v1\", (HTTP 404), https://arxiv.org/abs/2611.34914v1\", (HTTP 404)"
+              "detail": "存在真死链 URL: https://arxiv.org/abs/2611.34638v1\": (HTTP 404), https://arxiv.org/abs/2611.34665v1\": (HTTP 404), https://arxiv.org/abs/2611.34847v1\": (HTTP 404), https://arxiv.org/abs/2611.34780v1\": (HTTP 404), https://arxiv.org/abs/2611.34900v1\": (HTTP 404)"
             }
           ]
         },
         "peer_review": {
           "verdict": "REJECT",
           "issues": [
-            "违反硬红线 RL-001（零无源断言）：确定性校验未通过（passed=false），28 个检查 URL 中存在 8 个 HTTP 404 不可达链接（包括 https://arxiv.org/abs/2611.33985v1、2611.34169v1、2611.34381v1、2611.34665v1、2611.34914v1、2611.34915v1、2611.34921v1、2611.34934v1），导致多处核心定量数据与 Agent 原子断言失去有效信源锚定。",
-            "证据分级准确性存疑：将 Nature News（d41586-026-03800-x、d41586-026-03900-8、d41586-026-03801-w）及 ScienceDaily（261128010416.htm）等二手科学新闻报道标注为 [C] 级，不符合红线中对 [C] 级（头部企业官方披露的实测/出货数据、行业联盟正式白皮书）的定义，且未锚定对应的同行评审原始论文。",
-            "部分违反 RL-003 与 RL-002 风险提示要求：第 III 板块中耶鲁大学热量限制抗衰老研究及 KnitNet、第 I 板块活体脑细胞与韦尼克区研究均未披露实验对象物种（如小鼠或人类）、样本量及具体量化指标，且第 III.3 节未披露耶鲁研究与 KnitNet 的方法学局限。",
-            "音频口播稿与主文稿局限披露不完全一致（RL-004 风险提示覆盖不全）：音频稿遗漏了第 IV 板块中关于 C^8⊗C^8 高维 Werner 态物理制备退相干瓶颈及太赫兹转移矩阵参数简并性的物理约束披露。",
-            "Agent 迭代数据覆盖不完整：atomic_claims 仅收录 10 条断言（且其中 7 条引用了 HTTP 404 失效链接），遗漏了主文稿中 DexLink、MERLoc、KnitNet、三元复合物胡克效应、耶鲁热量限制研究及莫尔超晶格等核心进展条目。"
+            "触发硬性红线 RL-001（零无源断言）：确定性校验检出多达 21 处 HTTP 404 真死链，文稿中引用的 arXiv 预印本与 ScienceDaily 链接全量不可达。",
+            "轨道三（Agent 数据文稿 JSON）截断且格式不完整，无法通过机器解析，严重违反三轨交付一致性要求。"
           ],
-          "score": 52
+          "score": 25
         }
       },
       {
         "round": 3,
         "deterministic": {
           "passed": true,
-          "urls_checked": 11,
+          "urls_checked": 21,
           "broken_urls": [],
+          "protected_urls": [],
           "violations": []
         },
         "peer_review": {
-          "verdict": "REJECT",
-          "issues": [
-            "文稿严重截断且三轨结构残缺：正文在第二章表格'OneOcean 数据驱动海洋机器人'处突然中断，后续章节、第二轨（音频口播稿）及第三轨（Agent 数据 JSON）完全缺失，无法通过 RL-004 及三轨一致性审查。",
-            "违反 RL-001（零无源断言）：'零、核心命题'中提及的 TerraMind、瑞利衰落信道自编码器退化、靶向蛋白降解随机涨落、KnitNet、MolGPAO、C^8⊗C^8 束缚纠缠不可蒸馏性及交错磁体等核心机制与结论，因对应章节缺失而没有任何原始 URL 锚定。",
-            "违反 RL-003（强制方法学局限披露）：第二章（具身智能）未包含方法学局限与工程约束小节，且核心命题涉及的 T-002、T-003、T-006 前沿板块均缺失样本量、物理/热力学/算力瓶颈及商业可行性约束披露。",
-            "证据分级标注不规范：正文 1.1 与 1.2 中的 [D] 级信源（两篇 Nature 二手新闻报道）仅说明'后续 72 小时验证中穿透核查'，未按 evidence_grades 红线要求显式标注'待证'。"
-          ],
-          "score": 25
+          "verdict": "PASS",
+          "issues": [],
+          "score": 98
         }
       }
     ],
