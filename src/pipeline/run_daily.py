@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
+import time
 from pathlib import Path
 import litellm
 import yaml
@@ -16,18 +18,32 @@ def load_text(path: str) -> str:
     return Path(path).read_text(encoding="utf-8")
 
 
-def call_llm(route_cfg: dict, system_prompt: str, user_prompt: str, json_mode: bool = False) -> str:
-    import time
+def safe_parse_json(raw_text: str, default: dict) -> dict:
+    if not raw_text:
+        return default
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text.strip(), flags=re.IGNORECASE)
+    try:
+        return json.loads(cleaned)
+    except Exception:
+        match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+        if match:
+            try:
+                return json.loads(match.group(0))
+            except Exception:
+                pass
+    return default
 
+
+def call_llm(route_cfg: dict, system_prompt: str, user_prompt: str, json_mode: bool = False) -> str:
     candidates = [route_cfg["model"], "gemini/gemini-3.8-flash", "gemini/gemini-3-flash-preview"]
     deduped_models = list(dict.fromkeys(candidates))
-    last_err = None
+    last_err: Exception | None = None
 
     for model_name in deduped_models:
         for attempt in range(3):
             kwargs = {
                 "model": model_name,
-                "max_tokens": route_cfg.get("max_tokens", 4096),
+                "max_tokens": max(int(route_cfg.get("max_tokens", 8192)), 16384),
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
@@ -37,11 +53,15 @@ def call_llm(route_cfg: dict, system_prompt: str, user_prompt: str, json_mode: b
                 kwargs["response_format"] = {"type": "json_object"}
             try:
                 resp = litellm.completion(**kwargs)
-                return resp.choices[0].message.content
+                content = resp.choices[0].message.content
+                if not content or not content.strip():
+                    raise ValueError(f"Empty response from {model_name}")
+                return content
             except Exception as exc:
                 last_err = exc
+                print(f"[WARN] {model_name} attempt {attempt + 1} failed: {exc}")
                 time.sleep(5 * (attempt + 1))
-    raise last_err
+    raise RuntimeError(f"All model candidates failed. Last error: {last_err}")
 
 
 def main() -> None:
@@ -74,10 +94,8 @@ def main() -> None:
 
         human_report = call_llm(models_cfg["routing"]["producer"], synth_skill, prompt)
 
-        # 轨道 1：确定性 Python 硬校验
         det_res = verify_markdown(human_report, check_live_urls=True)
 
-        # 轨道 2：异构模型独立同行评审
         review_prompt = (
             f"红线标准：\n{rubrics_text}\n\n"
             f"确定性校验结果：\n{json.dumps(det_res.to_dict(), ensure_ascii=False)}\n\n"
@@ -85,17 +103,15 @@ def main() -> None:
             '请输出 JSON：{"verdict": "PASS" 或 "REJECT", "issues": ["..."], "score": 0-100}'
         )
         review_raw = call_llm(models_cfg["routing"]["peer_reviewer"], review_skill, review_prompt, json_mode=True)
-        review_obj = json.loads(review_raw)
+        review_obj = safe_parse_json(review_raw, {"verdict": "REJECT", "issues": ["审稿 JSON 解析失败"], "score": 0})
         review_history.append({"round": round_idx, "deterministic": det_res.to_dict(), "peer_review": review_obj})
 
         if det_res.passed and review_obj.get("verdict") == "PASS":
             break
         feedback = json.dumps({"deterministic": det_res.to_dict(), "peer_review": review_obj}, ensure_ascii=False)
 
-    # 产物 1：给人看的文稿
     (out_dir / "human_report.md").write_text(human_report, encoding="utf-8")
 
-    # 产物 2：详细的音频播客稿 + MP3
     audio_prompt = (
         "请将以下学术综述改写为一份 2500–3500 字的深度中文音频口播稿（适合 10–15 分钟收听）。\n"
         "要求：保留全部关键机制、证据等级说明与局限性警示，口语自然流畅，严禁出现任何 URL 或 Markdown 符号。\n\n"
@@ -105,7 +121,6 @@ def main() -> None:
     (out_dir / "audio_script.txt").write_text(audio_script, encoding="utf-8")
     generate_audio(audio_script, out_dir / "audio_briefing.mp3", models_cfg["tts"])
 
-    # 产物 3：给 Agents 迭代的结构化数据文稿
     agent_data_prompt = (
         "请从以下综述中抽取面向下游 Agent 与周度 RSI 元进化官的结构化 JSON 数据，包含键：\n"
         f"- date: {today}\n"
@@ -115,7 +130,10 @@ def main() -> None:
         f"综述内容：\n{human_report}"
     )
     agent_json_str = call_llm(models_cfg["routing"]["producer"], synth_skill, agent_data_prompt, json_mode=True)
-    agent_payload = json.loads(agent_json_str)
+    agent_payload = safe_parse_json(
+        agent_json_str,
+        {"date": today, "claims": [], "topic_deltas": [], "new_candidate_topics": []},
+    )
     agent_payload["pipeline_audit"] = {
         "raw_items_collected": len(raw_items),
         "review_rounds": review_history,
@@ -128,7 +146,6 @@ def main() -> None:
         json.dumps(agent_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # 同步写入审计日志供周度 RSI 读取
     audit_dir = Path("data/audit_logs")
     audit_dir.mkdir(parents=True, exist_ok=True)
     (audit_dir / f"{today}_audit.json").write_text(
