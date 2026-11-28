@@ -28,6 +28,7 @@ jobs:
 
       - name: Run Meta-Evolver on 7-Day Agent Iteration Data
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m src.evolver.run_weekly_rsi --days 7
@@ -35,6 +36,7 @@ jobs:
       - name: Open RSI Evolution Pull Request
         uses: peter-evans/create-pull-request@v7
         with:
+          token: ${{ secrets.PAT_TOKEN || secrets.GITHUB_TOKEN }}
           branch: rsi/weekly-evolution
           commit-message: "chore(rsi): weekly skill, source & rubric evolution"
           title: "[RSI 自动进化提案] 本周信源、审稿红线与 Skill 迭代"

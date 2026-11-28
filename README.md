@@ -22,7 +22,7 @@
    git push -u origin main
    ```
 2. 在仓库 **Settings → Secrets and variables → Actions** 配置密钥：
-   - `OPENROUTER_API_KEY`（推荐，一个密钥即可自由组合 Gemini / Claude / GPT / DeepSeek 实现异构互审）
+   - `GEMINI_API_KEY`（**唯一必填**：直接从 Google AI Studio 复制你的 Gemini API 密钥即可运行全部每日综述、音频与迭代数据生成）
    - （可选）`GOOGLE_SERVICE_ACCOUNT_JSON` + `GOOGLE_DRIVE_FOLDER_ID`（同步每日文稿与音频至 Google Drive）
 3. 在 **Settings → Actions → General → Workflow permissions** 开启 **Read and write permissions** 与 **Allow GitHub Actions to create and approve pull requests**。
 4. 进入 **Actions** 标签页，手动点击 `Daily Frontier Survey & Tri-Track Production` 的 **Run workflow** 即可立即试跑首期三轨产物。
