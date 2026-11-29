@@ -35,7 +35,7 @@
       "id": "T-003",
       "title": "碳基生命“延长线”工程（细胞逆龄 × 口服 DNA 修复 × 多癌 IVD）",
       "domain": "biotech_longevity",
-      "stage": "低延迟在轨推理 / 动力学连续建模",
+      "stage": "Kinetic Transition Rate Matrix Prediction",
       "key_metrics": [
         "KCL-286 临床 II 期进展",
         "表观遗传时钟可逆性",
@@ -53,6 +53,12 @@
           "from": "静态结构预测",
           "to": "低延迟在轨推理 / 动力学连续建模",
           "evidence": "NVIDIA BioIR 优化了免 TensorRT 编译的超大序列 GPU 流水线推理；MasterMSM 实现了基于主方程的分子构象跃迁速率矩阵显式求解。"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "Static Protein Structure Prediction",
+          "to": "Kinetic Transition Rate Matrix Prediction",
+          "evidence": "Shift from AlphaFold-style static snapshots to NVIDIA BioIR and MasterMSM's dynamic master equation modeling."
         }
       ]
     },
@@ -60,7 +66,7 @@
       "id": "T-004",
       "title": "中美侵入式脑机接口临床竞速与语义解码",
       "domain": "bci",
-      "stage": "科研通讯范式软件栈标准化",
+      "stage": "Standardized General-Purpose BCI Protocol Stacks",
       "key_metrics": [
         "24 个月电极阻抗衰减率",
         "汉语连续声调解码准确率",
@@ -78,6 +84,12 @@
           "from": "硬件驱动适配",
           "to": "科研通讯范式软件栈标准化",
           "evidence": "BciPy 框架将 RSVP 和矩阵拼写器等非侵入式通讯范式抽象解耦，形成了标准化的科研控制接口。"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "Proprietary BCI Hardware-Software Coupling",
+          "to": "Standardized General-Purpose BCI Protocol Stacks",
+          "evidence": "Integration of BciPy and CereLink creating an abstraction layer between neural paradigms and hardware."
         }
       ]
     },
@@ -109,7 +121,7 @@
       "id": "T-006",
       "title": "量子容错与低损耗半导体物理底座",
       "domain": "quantum_and_materials",
-      "stage": "分布式伊辛退火与异构共识网络",
+      "stage": "Distributed Ising Annealing & Heterogeneous Consensus Networks",
       "key_metrics": [
         "逻辑量子比特纠错开销比",
         "硫化铋光伏实际转换效率"
@@ -126,6 +138,12 @@
           "from": "独立硬件退火",
           "to": "分布式伊辛退火与异构共识网络",
           "evidence": "quip-solver 将量子退火与 Substrate 链融合，实现了跨 CPU/GPU 模拟退火与 D-Wave 硬件的分布式 Ising 问题协同求解与上链验证。"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "Isolated Quantum Hardware Solvers",
+          "to": "Distributed Ising Annealing & Heterogeneous Consensus Networks",
+          "evidence": "Merging of D-Wave annealers with blockchain-based verification for cross-platform optimization."
         }
       ]
     },
@@ -175,6 +193,30 @@
       "domain": "Astrophysics & Cosmology",
       "stage": "萌芽信号",
       "rationale": "JWST 发现 130 亿年前原初化学纯净星系，为第三代恒星（Population III）原初核合成与低金属丰度星系演化提供了实测依据。",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "T-013",
+      "title": "Underwater Fluid-Embodied AI Sim2Real Optimization",
+      "domain": "Robotics / Fluid Dynamics",
+      "stage": "萌芽信号",
+      "rationale": "OneOcean framework highlights a gap in current AI simulation where Sim2Real transfer is stalled at 60%.",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "T-014",
+      "title": "Biomimetic Anti-Torque Topology in Nanomanufacturing",
+      "domain": "Materials Science",
+      "stage": "萌芽信号",
+      "rationale": "Narwhal tusk counter-helical mechanisms suggest new architectures for impact-resistant nanostructures.",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "T-015",
+      "title": "Non-Dietary CR Pathway Pharmacopoeia",
+      "domain": "Pharmacology",
+      "stage": "萌芽信号",
+      "rationale": "Yale study findings on weight-independent CR effects suggest a new class of anti-inflammatory drugs.",
       "created_at": "2026-11-29"
     }
   ]

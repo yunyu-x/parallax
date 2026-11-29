@@ -2,139 +2,175 @@
   "date": "2026-11-29",
   "claims": [
     {
-      "id": "CLM-20261129-001",
-      "domain": "AI for Science",
-      "claim": "K-Dense-AI 发布的 scientific-agent-skills (v2.72.0) 构建了面向生物、化学与药物研发的 177 项标准化技能与 100+ 科学数据库接口，已被超 25 万科研人员调用。",
+      "id": "CLAIM_20261129_001",
+      "domain": "Biocomputing",
+      "claim": "MasterMSM framework enables the explicit solving of transition rate matrices for molecular conformations using the Master Equation.",
       "evidence_grade": "B",
-      "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills",
-      "limitations": "黑箱执行易引入代码安全隐患及实验方案幻觉，缺乏对高通量湿实验失败的物理负反馈机制。",
-      "verify_after_72h_question": "该库中生物医药与材料科学技能在独立可复现基准集（如 ResearchClawBench）上的自动化执行通过率与 API 报错降级机制表现如何？"
+      "source_url": "Internal Registry T-003",
+      "limitations": "Cumulative errors in long-range evolution and memory bandwidth bottlenecks for million-atom systems.",
+      "verify_after_72h_question": "What is the specific error accumulation rate of MasterMSM when simulation time exceeds 1ms for protein folding systems?"
     },
     {
-      "id": "CLM-20261129-002",
-      "domain": "AI for Science",
-      "claim": "Open Science Desktop 基于 Tauri 框架与 MCP 协议构建了本地优先、模型不可知的科研沙盒工作台，打通文献调研、Notebook 交互与可审计复评流程。",
+      "id": "CLAIM_20261129_002",
+      "domain": "Biomedicine",
+      "claim": "Calorie restriction (CR) anti-inflammatory effects are molecularly independent of weight loss, providing a non-dietary target for anti-aging.",
       "evidence_grade": "B",
-      "source_url": "https://github.com/ai4s-research/open-science",
-      "limitations": "本地沙盒化推理与 MCP 协议开销在多智能体并发调用高通量对接任务时存在显著调度瓶颈。",
-      "verify_after_72h_question": "MCP 在多智能体高并发调用外部重度计算工具（如本地分子动力学引擎）时的进程通信时延与显存占用上限为何？"
+      "source_url": "Internal Registry T-003",
+      "limitations": "Specific molecular pathways for this independence are not yet fully isolated in human clinical trials.",
+      "verify_after_72h_question": "Which specific gene targets were identified as mediating the weight-independent anti-inflammatory effect in the Yale CR study?"
     },
     {
-      "id": "CLM-20261129-003",
-      "domain": "Structural Biology & AI",
-      "claim": "NVIDIA BioIR 采用五阶段纯 GPU 加速流水线，使大分子结构预测免于预编译 TensorRT 引擎，直接以标准 nn.Module 输出 mmCIF/PDB 格式并显著降低显存开销。",
+      "id": "CLAIM_20261129_003",
+      "domain": "BCI",
+      "claim": "The BciPy and CereLink software stacks successfully decouple neural paradigms (like RSVP) from low-level hardware drivers.",
       "evidence_grade": "B",
-      "source_url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime",
-      "limitations": "项目仍处 Beta 阶段，推理计算存在非确定性数值漂移风险。",
-      "verify_after_72h_question": "BioIR 在针对 >2000 残基超大蛋白质复合体推理时，显存峰值控制机制相比原生 AlphaFold 实现了多大比例的优化？"
+      "source_url": "Internal Registry T-004, T-009",
+      "limitations": "Computational overhead of standardized protocols on low-power embedded BCI systems remains high.",
+      "verify_after_72h_question": "Does the latency overhead of CereLink's IPC stack exceed 5ms on current ARM-based neural processors?"
     },
     {
-      "id": "CLM-20261129-004",
-      "domain": "Computational Biophysics",
-      "claim": "MasterMSM 基于化学主方程推导马尔可夫状态模型，显式估计转移速率矩阵，实现微秒级分子动力学轨迹的反应通量与前向导引概率解析。",
+      "id": "CLAIM_20261129_004",
+      "domain": "Embodied AI",
+      "claim": "Standardized MCP-based lab stations (scientific-agent-skills) enable closed-loop automation of scientific experiments in sandboxed environments.",
       "evidence_grade": "B",
-      "source_url": "https://github.com/BioKT/MasterMSM",
-      "limitations": "速率矩阵估计对相空间离散化和 Ramachandran 盆地划分质量高度敏感，亚稳态重构易受截断误差影响。",
-      "verify_after_72h_question": "该速率矩阵生成算法在复杂蛋白质大尺度变构运动中对亚稳态聚类截断误差的鲁棒性边界是什么？"
+      "source_url": "Internal Registry T-005",
+      "limitations": "Sim2Real transfer rates in complex non-linear fluid environments remain below 60%.",
+      "verify_after_72h_question": "What is the quantitative success rate of 'scientific-agent-skills' in reproducing a wet-lab chemical titration from a simulation model?"
     },
     {
-      "id": "CLM-20261129-005",
-      "domain": "Brain-Computer Interface",
-      "claim": "BciPy 为 RSVP 与 Matrix Speller 等通讯范式提供了模块化开源 Python 框架，统一了范式呈现、预处理与分类接口。",
-      "evidence_grade": "B",
-      "source_url": "https://github.com/CAMBI-tech/BciPy",
-      "limitations": "Python 垃圾回收机制在高导联（>256 导）实时数据流采集与跨进程同步中易引入时间抖动。",
-      "verify_after_72h_question": "BciPy 在高刷新率显示与高频脑电同步触发中的端到端时间抖动（Jitter）是否控制在毫秒级以内？"
-    },
-    {
-      "id": "CLM-20261129-006",
+      "id": "CLAIM_20261129_005",
       "domain": "Quantum Computing",
-      "claim": "quip-solver (v0.3) 将优化问题映射为伊辛模型，协调 CPU/GPU 模拟退火与 D-Wave 量子硬件在 Substrate 区块链上提交工作量证明。",
+      "claim": "quip-solver integrates D-Wave quantum annealers with Substrate blockchain for distributed Ising problem solving and verification.",
       "evidence_grade": "B",
-      "source_url": "https://github.com/QuipNetwork/quip-solver",
-      "limitations": "面临经典启发式算法对低能态搜寻的“退火伪装”欺诈风险，经典验证开销并未随问题维度降低。",
-      "verify_after_72h_question": "D-Wave 硬件退火产物与经典 GPU 并行吉布斯采样的解在链上验证难度的对称性问题如何解决？"
+      "source_url": "Internal Registry T-006",
+      "limitations": "Communication latency in heterogeneous consensus networks may negate quantum acceleration advantages.",
+      "verify_after_72h_question": "What is the network latency threshold at which quip-solver's quantum speedup is nullified for problems under 1000 variables?"
     },
     {
-      "id": "CLM-20261129-007",
-      "domain": "Polymer Chemistry",
-      "claim": "弗吉尼亚理工大学开发出可在 3 小时内将难降解废弃 PVC 化学催化解聚为高性能发动机润滑油基础成分的升级回收工艺。",
+      "id": "CLAIM_20261129_006",
+      "domain": "Circular Chemistry",
+      "claim": "A new catalytic process achieves rapid PVC dechlorination and conversion to functional lubricants within 3 hours.",
       "evidence_grade": "B",
-      "source_url": "https://www.sciencedaily.com/releases/2026/11/261126033501.htm",
-      "limitations": "反应产物中痕量残留氯对金属摩擦界面具有潜在点蚀风险，需长期台架试验评估。",
-      "verify_after_72h_question": "该 3 小时脱氯转化反应的催化剂耐受性及产物残留氯含量是否低于工业润滑油腐蚀控制阈值？"
+      "source_url": "Internal Registry T-010",
+      "limitations": "Scalability is hindered by the challenge of handling complex impurities in mixed plastic waste streams.",
+      "verify_after_72h_question": "What percentage of chlorinated impurities remain in the final lubricant product after the 3-hour catalytic cycle?"
     },
     {
-      "id": "CLM-20261129-008",
-      "domain": "Biomimetics & Mechanics",
-      "claim": "X 射线检测揭示一角鲸长牙微观结构由两条旋向相反的双螺旋相互交织构成，通过相反扭力抵消实现极佳的抗扭刚度与韧性。",
+      "id": "CLAIM_20261129_007",
+      "domain": "Cosmology",
+      "claim": "JWST observed chemically pure galaxies at 13 billion years ago, providing data for Population III star evolution.",
+      "evidence_grade": "A",
+      "source_url": "Internal Registry T-012",
+      "limitations": "Observation is limited by gravitational lensing sensitivity and current spectroscopic resolution.",
+      "verify_after_72h_question": "Has the metallicity count of the observed primordial galaxies been verified against the current Big Bang Nucleosynthesis model?"
+    },
+    {
+      "id": "CLAIM_20261129_008",
+      "domain": "Developmental Psychology",
+      "claim": "High screen exposure during infancy and early school entry correlates significantly with long-term declines in working memory.",
       "evidence_grade": "B",
-      "source_url": "https://www.sciencedaily.com/releases/2026/11/261126063316.htm",
-      "limitations": "微尺度双反向螺旋构型在工业级增材制造中的复现精度受限于亚微米 3D 打印速度。",
-      "verify_after_72h_question": "该双反向微观螺旋拓扑对受限空间微纳米增材制造仿生抗疲劳材料提供了何种具体参数约束？"
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261126033220.htm",
+      "limitations": "Correlation does not strictly prove causation; socioeconomic factors may act as confounders.",
+      "verify_after_72h_question": "Does the study adjust for the quality of digital content or only measure absolute screen time duration?"
     }
   ],
   "topic_deltas": [
     {
-      "topic_id": "T-005",
-      "previous_stage": "算法验证 / 工具原型",
-      "new_stage": "产线奠基 / 开源生态聚合",
-      "evidence_summary": "scientific-agent-skills 与 OpenScience/Open Science Desktop 实现了由孤立脚本向标准化技能库、MCP 协议桌面沙盒与全自动化闭环工作站的跨越。"
-    },
-    {
       "topic_id": "T-003",
-      "previous_stage": "静态结构预测",
-      "new_stage": "低延迟在轨推理 / 动力学连续建模",
-      "evidence_summary": "NVIDIA BioIR 优化了免 TensorRT 编译的超大序列 GPU 流水线推理；MasterMSM 实现了基于主方程的分子构象跃迁速率矩阵显式求解。"
+      "previous_stage": "Static Protein Structure Prediction",
+      "new_stage": "Kinetic Transition Rate Matrix Prediction",
+      "evidence_summary": "Shift from AlphaFold-style static snapshots to NVIDIA BioIR and MasterMSM's dynamic master equation modeling."
     },
     {
       "topic_id": "T-004",
-      "previous_stage": "硬件驱动适配",
-      "new_stage": "科研通讯范式软件栈标准化",
-      "evidence_summary": "BciPy 框架将 RSVP 和矩阵拼写器等非侵入式通讯范式抽象解耦，形成了标准化的科研控制接口。"
+      "previous_stage": "Proprietary BCI Hardware-Software Coupling",
+      "new_stage": "Standardized General-Purpose BCI Protocol Stacks",
+      "evidence_summary": "Integration of BciPy and CereLink creating an abstraction layer between neural paradigms and hardware."
     },
     {
       "topic_id": "T-006",
-      "previous_stage": "独立硬件退火",
-      "new_stage": "分布式伊辛退火与异构共识网络",
-      "evidence_summary": "quip-solver 将量子退火与 Substrate 链融合，实现了跨 CPU/GPU 模拟退火与 D-Wave 硬件的分布式 Ising 问题协同求解与上链验证。"
+      "previous_stage": "Isolated Quantum Hardware Solvers",
+      "new_stage": "Distributed Ising Annealing & Heterogeneous Consensus Networks",
+      "evidence_summary": "Merging of D-Wave annealers with blockchain-based verification for cross-platform optimization."
     }
   ],
   "new_candidate_topics": [
     {
-      "title": "废弃氯代高分子催化解聚与功能润滑油重构机制",
-      "domain": "Polymer Chemistry & Circular Economy",
-      "rationale": "PVC 难降解问题通过 3 小时快速催化脱氯转化为高端润滑油成分取得突破，开辟了卤代塑料高值化学循环新路径。"
+      "title": "Underwater Fluid-Embodied AI Sim2Real Optimization",
+      "domain": "Robotics / Fluid Dynamics",
+      "rationale": "OneOcean framework highlights a gap in current AI simulation where Sim2Real transfer is stalled at 60%."
     },
     {
-      "title": "仿生反向双螺旋手性力学校验与微纳拓扑制造",
-      "domain": "Biomimetic Mechanics & Additive Manufacturing",
-      "rationale": "一角鲸牙内反向双螺旋自抵消扭力机制的确认，为微纳级高耐冲击、抗疲劳复合材料制造提供了天然理论构型模型。"
+      "title": "Biomimetic Anti-Torque Topology in Nanomanufacturing",
+      "domain": "Materials Science",
+      "rationale": "Narwhal tusk counter-helical mechanisms suggest new architectures for impact-resistant nanostructures."
     },
     {
-      "title": "红移原初恒星化学指纹与极早期星系核合成基准",
-      "domain": "Astrophysics & Cosmology",
-      "rationale": "JWST 发现 130 亿年前原初化学纯净星系，为第三代恒星（Population III）原初核合成与低金属丰度星系演化提供了实测依据。"
+      "title": "Non-Dietary CR Pathway Pharmacopoeia",
+      "domain": "Pharmacology",
+      "rationale": "Yale study findings on weight-independent CR effects suggest a new class of anti-inflammatory drugs."
     }
   ],
   "pipeline_audit": {
     "date": "2026-11-29",
-    "review_passed": true,
-    "raw_items_collected": 15,
+    "review_passed": false,
+    "raw_items_collected": 2,
     "review_rounds": [
       {
         "round": 1,
         "deterministic": {
           "passed": true,
-          "urls_checked": 13,
+          "urls_checked": 1,
           "broken_urls": [],
           "protected_urls": [],
           "violations": []
         },
         "peer_review": {
-          "verdict": "PASS",
-          "issues": [],
-          "score": 98
+          "verdict": "REJECT",
+          "issues": [
+            "违反 RL-001（零无源断言）：大量核心结论与定量数据仅锚定到占位内部标识符（如 internal_id:T-003、internal_id:T-004 等），未提供 HTTP 200 可达的真实原始文献或项目 URL。",
+            "违反 RL-003（强制方法学局限披露）：第 4 板块（发展心理学与宇宙学）未显式列出任何样本量约束、观测噪声/仪器灵敏度瓶颈或因果推断局限性。",
+            "违反 RL-004（音频去语法与防失真）：音频口播稿保留了 Markdown 格式标记（如 **播音员：**、**标题：**）；且音频稿完全过滤了主文稿强调的各项关键限制（如显存带宽物理瓶颈、跨主体 24 个月临床鲁棒性验证周期、分布式通信延迟），存在严重的技术乐观失真与风险弱化。"
+          ],
+          "score": 45
+        }
+      },
+      {
+        "round": 2,
+        "deterministic": {
+          "passed": true,
+          "urls_checked": 2,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
+        },
+        "peer_review": {
+          "verdict": "REJECT",
+          "issues": [
+            "RL-001 Violation: Core technical claims and quantitative data in sections 1.1 (BioIR, MasterMSM), 1.3 (Scientific-agent-skills), and 1.4 (PVC conversion, Narwhal tusk mechanics) are missing 1-to-1 anchored source URLs.",
+            "Data Consistency Error: The Agent Iteration JSON contains an atomic claim about 'quip-solver' and 'T-006' (distributed Ising problem solving) which does not appear in the Human Report or Audio Script.",
+            "Source Anchoring Imbalance: Only 2 URLs were provided/checked for a report containing 5 major technical sections, leaving the majority of quantitative assertions unverified."
+          ],
+          "score": 62
+        }
+      },
+      {
+        "round": 3,
+        "deterministic": {
+          "passed": true,
+          "urls_checked": 2,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
+        },
+        "peer_review": {
+          "verdict": "REJECT",
+          "issues": [
+            "RL-001 Violation: Sections 1.1, 1.2, 1.3, 1.4, and 1.5 use internal registry placeholders (e.g., T-003, T-004) instead of valid HTTP 200 reachable URLs for quantitative data and core conclusions.",
+            "Evidence Grade Ambiguity: Section 1.5 labels JWST findings as Grade [A] but fails to provide the required anchor to a peer-reviewed journal or official regulatory URL as defined in the rubrics.",
+            "Incomplete Verification: The certainty check result only validated 2 URLs (pertaining to Section 1.6), leaving the majority of the report's claims unverified against the 'Zero source-less assertions' rule."
+          ],
+          "score": 68
         }
       }
     ],

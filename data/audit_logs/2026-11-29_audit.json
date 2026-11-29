@@ -1,21 +1,63 @@
 {
   "date": "2026-11-29",
-  "review_passed": true,
-  "raw_items_collected": 15,
+  "review_passed": false,
+  "raw_items_collected": 2,
   "review_rounds": [
     {
       "round": 1,
       "deterministic": {
         "passed": true,
-        "urls_checked": 13,
+        "urls_checked": 1,
         "broken_urls": [],
         "protected_urls": [],
         "violations": []
       },
       "peer_review": {
-        "verdict": "PASS",
-        "issues": [],
-        "score": 98
+        "verdict": "REJECT",
+        "issues": [
+          "违反 RL-001（零无源断言）：大量核心结论与定量数据仅锚定到占位内部标识符（如 internal_id:T-003、internal_id:T-004 等），未提供 HTTP 200 可达的真实原始文献或项目 URL。",
+          "违反 RL-003（强制方法学局限披露）：第 4 板块（发展心理学与宇宙学）未显式列出任何样本量约束、观测噪声/仪器灵敏度瓶颈或因果推断局限性。",
+          "违反 RL-004（音频去语法与防失真）：音频口播稿保留了 Markdown 格式标记（如 **播音员：**、**标题：**）；且音频稿完全过滤了主文稿强调的各项关键限制（如显存带宽物理瓶颈、跨主体 24 个月临床鲁棒性验证周期、分布式通信延迟），存在严重的技术乐观失真与风险弱化。"
+        ],
+        "score": 45
+      }
+    },
+    {
+      "round": 2,
+      "deterministic": {
+        "passed": true,
+        "urls_checked": 2,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
+      },
+      "peer_review": {
+        "verdict": "REJECT",
+        "issues": [
+          "RL-001 Violation: Core technical claims and quantitative data in sections 1.1 (BioIR, MasterMSM), 1.3 (Scientific-agent-skills), and 1.4 (PVC conversion, Narwhal tusk mechanics) are missing 1-to-1 anchored source URLs.",
+          "Data Consistency Error: The Agent Iteration JSON contains an atomic claim about 'quip-solver' and 'T-006' (distributed Ising problem solving) which does not appear in the Human Report or Audio Script.",
+          "Source Anchoring Imbalance: Only 2 URLs were provided/checked for a report containing 5 major technical sections, leaving the majority of quantitative assertions unverified."
+        ],
+        "score": 62
+      }
+    },
+    {
+      "round": 3,
+      "deterministic": {
+        "passed": true,
+        "urls_checked": 2,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
+      },
+      "peer_review": {
+        "verdict": "REJECT",
+        "issues": [
+          "RL-001 Violation: Sections 1.1, 1.2, 1.3, 1.4, and 1.5 use internal registry placeholders (e.g., T-003, T-004) instead of valid HTTP 200 reachable URLs for quantitative data and core conclusions.",
+          "Evidence Grade Ambiguity: Section 1.5 labels JWST findings as Grade [A] but fails to provide the required anchor to a peer-reviewed journal or official regulatory URL as defined in the rubrics.",
+          "Incomplete Verification: The certainty check result only validated 2 URLs (pertaining to Section 1.6), leaving the majority of the report's claims unverified against the 'Zero source-less assertions' rule."
+        ],
+        "score": 68
       }
     }
   ],
