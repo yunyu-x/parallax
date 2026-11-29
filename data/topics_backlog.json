@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-29",
   "topics": [
     {
       "id": "T-001",
@@ -35,7 +35,7 @@
       "id": "T-003",
       "title": "碳基生命“延长线”工程（细胞逆龄 × 口服 DNA 修复 × 多癌 IVD）",
       "domain": "biotech_longevity",
-      "stage": "临床准入 / 机制突破",
+      "stage": "低延迟在轨推理 / 动力学连续建模",
       "key_metrics": [
         "KCL-286 临床 II 期进展",
         "表观遗传时钟可逆性",
@@ -47,6 +47,12 @@
           "from": "临床准入 / 机制突破",
           "to": "临床准入 / 机制突破",
           "evidence": "耶鲁热量限制独立于体重的抗炎靶点线索，为非节食依赖的细胞抗衰老工程提供了分子生物学新靶标。"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "静态结构预测",
+          "to": "低延迟在轨推理 / 动力学连续建模",
+          "evidence": "NVIDIA BioIR 优化了免 TensorRT 编译的超大序列 GPU 流水线推理；MasterMSM 实现了基于主方程的分子构象跃迁速率矩阵显式求解。"
         }
       ]
     },
@@ -54,7 +60,7 @@
       "id": "T-004",
       "title": "中美侵入式脑机接口临床竞速与语义解码",
       "domain": "bci",
-      "stage": "关键性临床（Pivotal Trial）启动",
+      "stage": "科研通讯范式软件栈标准化",
       "key_metrics": [
         "24 个月电极阻抗衰减率",
         "汉语连续声调解码准确率",
@@ -66,6 +72,12 @@
           "from": "关键性临床（Pivotal Trial）启动",
           "to": "关键性临床（Pivotal Trial）启动",
           "evidence": "CereLink 开源推动侵入式神经处理硬件通信栈向通用协议转型，MOABB 与 pyRiemann 进一步加固协方差算法评测基准。"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "硬件驱动适配",
+          "to": "科研通讯范式软件栈标准化",
+          "evidence": "BciPy 框架将 RSVP 和矩阵拼写器等非侵入式通讯范式抽象解耦，形成了标准化的科研控制接口。"
         }
       ]
     },
@@ -84,6 +96,12 @@
           "from": "产线奠基 / 开源生态聚合",
           "to": "产线奠基 / 开源生态聚合",
           "evidence": "哈佛 CS249r 与 RLinf 构建了分布式物理 AI 学习与基础设施栈；OneOcean 填补了海工具身仿真的流体数据驱动环境空白。"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "算法验证 / 工具原型",
+          "to": "产线奠基 / 开源生态聚合",
+          "evidence": "scientific-agent-skills 与 OpenScience/Open Science Desktop 实现了由孤立脚本向标准化技能库、MCP 协议桌面沙盒与全自动化闭环工作站的跨越。"
         }
       ]
     },
@@ -91,7 +109,7 @@
       "id": "T-006",
       "title": "量子容错与低损耗半导体物理底座",
       "domain": "quantum_and_materials",
-      "stage": "理论阈值突破 / 实验室验证",
+      "stage": "分布式伊辛退火与异构共识网络",
       "key_metrics": [
         "逻辑量子比特纠错开销比",
         "硫化铋光伏实际转换效率"
@@ -102,6 +120,12 @@
           "from": "理论阈值突破 / 实验室验证",
           "to": "理论阈值突破 / 实验室验证",
           "evidence": "NPT 束缚纠缠存在性数学证明为容错量子通信划定信息论红线；拓扑陈金属与交替磁体轨道力矩机制扩充了自旋电子学与超导相容底座理论边界。"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "独立硬件退火",
+          "to": "分布式伊辛退火与异构共识网络",
+          "evidence": "quip-solver 将量子退火与 Substrate 链融合，实现了跨 CPU/GPU 模拟退火与 D-Wave 硬件的分布式 Ising 问题协同求解与上链验证。"
         }
       ]
     },
@@ -128,6 +152,30 @@
       "stage": "萌芽信号",
       "rationale": "CereLink 开源标志着侵入式硬件底层通信、共享内存 IPC 和驱动协议的模块化解耦，将推动临床脑机接口从专有闭源方案走向通用开放架构。",
       "created_at": "2026-11-28"
+    },
+    {
+      "id": "T-010",
+      "title": "废弃氯代高分子催化解聚与功能润滑油重构机制",
+      "domain": "Polymer Chemistry & Circular Economy",
+      "stage": "萌芽信号",
+      "rationale": "PVC 难降解问题通过 3 小时快速催化脱氯转化为高端润滑油成分取得突破，开辟了卤代塑料高值化学循环新路径。",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "T-011",
+      "title": "仿生反向双螺旋手性力学校验与微纳拓扑制造",
+      "domain": "Biomimetic Mechanics & Additive Manufacturing",
+      "stage": "萌芽信号",
+      "rationale": "一角鲸牙内反向双螺旋自抵消扭力机制的确认，为微纳级高耐冲击、抗疲劳复合材料制造提供了天然理论构型模型。",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "T-012",
+      "title": "红移原初恒星化学指纹与极早期星系核合成基准",
+      "domain": "Astrophysics & Cosmology",
+      "stage": "萌芽信号",
+      "rationale": "JWST 发现 130 亿年前原初化学纯净星系，为第三代恒星（Population III）原初核合成与低金属丰度星系演化提供了实测依据。",
+      "created_at": "2026-11-29"
     }
   ]
 }

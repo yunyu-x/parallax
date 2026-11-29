@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-29",
+  "claims": [
+    {
+      "id": "CLM-20261129-001",
+      "domain": "AI for Science",
+      "claim": "K-Dense-AI 发布的 scientific-agent-skills (v2.72.0) 构建了面向生物、化学与药物研发的 177 项标准化技能与 100+ 科学数据库接口，已被超 25 万科研人员调用。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "limitations": "黑箱执行易引入代码安全隐患及实验方案幻觉，缺乏对高通量湿实验失败的物理负反馈机制。",
+      "verify_after_72h_question": "该库中生物医药与材料科学技能在独立可复现基准集（如 ResearchClawBench）上的自动化执行通过率与 API 报错降级机制表现如何？"
+    },
+    {
+      "id": "CLM-20261129-002",
+      "domain": "AI for Science",
+      "claim": "Open Science Desktop 基于 Tauri 框架与 MCP 协议构建了本地优先、模型不可知的科研沙盒工作台，打通文献调研、Notebook 交互与可审计复评流程。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/ai4s-research/open-science",
+      "limitations": "本地沙盒化推理与 MCP 协议开销在多智能体并发调用高通量对接任务时存在显著调度瓶颈。",
+      "verify_after_72h_question": "MCP 在多智能体高并发调用外部重度计算工具（如本地分子动力学引擎）时的进程通信时延与显存占用上限为何？"
+    },
+    {
+      "id": "CLM-20261129-003",
+      "domain": "Structural Biology & AI",
+      "claim": "NVIDIA BioIR 采用五阶段纯 GPU 加速流水线，使大分子结构预测免于预编译 TensorRT 引擎，直接以标准 nn.Module 输出 mmCIF/PDB 格式并显著降低显存开销。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime",
+      "limitations": "项目仍处 Beta 阶段，推理计算存在非确定性数值漂移风险。",
+      "verify_after_72h_question": "BioIR 在针对 >2000 残基超大蛋白质复合体推理时，显存峰值控制机制相比原生 AlphaFold 实现了多大比例的优化？"
+    },
+    {
+      "id": "CLM-20261129-004",
+      "domain": "Computational Biophysics",
+      "claim": "MasterMSM 基于化学主方程推导马尔可夫状态模型，显式估计转移速率矩阵，实现微秒级分子动力学轨迹的反应通量与前向导引概率解析。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/BioKT/MasterMSM",
+      "limitations": "速率矩阵估计对相空间离散化和 Ramachandran 盆地划分质量高度敏感，亚稳态重构易受截断误差影响。",
+      "verify_after_72h_question": "该速率矩阵生成算法在复杂蛋白质大尺度变构运动中对亚稳态聚类截断误差的鲁棒性边界是什么？"
+    },
+    {
+      "id": "CLM-20261129-005",
+      "domain": "Brain-Computer Interface",
+      "claim": "BciPy 为 RSVP 与 Matrix Speller 等通讯范式提供了模块化开源 Python 框架，统一了范式呈现、预处理与分类接口。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/CAMBI-tech/BciPy",
+      "limitations": "Python 垃圾回收机制在高导联（>256 导）实时数据流采集与跨进程同步中易引入时间抖动。",
+      "verify_after_72h_question": "BciPy 在高刷新率显示与高频脑电同步触发中的端到端时间抖动（Jitter）是否控制在毫秒级以内？"
+    },
+    {
+      "id": "CLM-20261129-006",
+      "domain": "Quantum Computing",
+      "claim": "quip-solver (v0.3) 将优化问题映射为伊辛模型，协调 CPU/GPU 模拟退火与 D-Wave 量子硬件在 Substrate 区块链上提交工作量证明。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/QuipNetwork/quip-solver",
+      "limitations": "面临经典启发式算法对低能态搜寻的“退火伪装”欺诈风险，经典验证开销并未随问题维度降低。",
+      "verify_after_72h_question": "D-Wave 硬件退火产物与经典 GPU 并行吉布斯采样的解在链上验证难度的对称性问题如何解决？"
+    },
+    {
+      "id": "CLM-20261129-007",
+      "domain": "Polymer Chemistry",
+      "claim": "弗吉尼亚理工大学开发出可在 3 小时内将难降解废弃 PVC 化学催化解聚为高性能发动机润滑油基础成分的升级回收工艺。",
+      "evidence_grade": "B",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261126033501.htm",
+      "limitations": "反应产物中痕量残留氯对金属摩擦界面具有潜在点蚀风险，需长期台架试验评估。",
+      "verify_after_72h_question": "该 3 小时脱氯转化反应的催化剂耐受性及产物残留氯含量是否低于工业润滑油腐蚀控制阈值？"
+    },
+    {
+      "id": "CLM-20261129-008",
+      "domain": "Biomimetics & Mechanics",
+      "claim": "X 射线检测揭示一角鲸长牙微观结构由两条旋向相反的双螺旋相互交织构成，通过相反扭力抵消实现极佳的抗扭刚度与韧性。",
+      "evidence_grade": "B",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261126063316.htm",
+      "limitations": "微尺度双反向螺旋构型在工业级增材制造中的复现精度受限于亚微米 3D 打印速度。",
+      "verify_after_72h_question": "该双反向微观螺旋拓扑对受限空间微纳米增材制造仿生抗疲劳材料提供了何种具体参数约束？"
+    }
+  ],
+  "topic_deltas": [
+    {
+      "topic_id": "T-005",
+      "previous_stage": "算法验证 / 工具原型",
+      "new_stage": "产线奠基 / 开源生态聚合",
+      "evidence_summary": "scientific-agent-skills 与 OpenScience/Open Science Desktop 实现了由孤立脚本向标准化技能库、MCP 协议桌面沙盒与全自动化闭环工作站的跨越。"
+    },
+    {
+      "topic_id": "T-003",
+      "previous_stage": "静态结构预测",
+      "new_stage": "低延迟在轨推理 / 动力学连续建模",
+      "evidence_summary": "NVIDIA BioIR 优化了免 TensorRT 编译的超大序列 GPU 流水线推理；MasterMSM 实现了基于主方程的分子构象跃迁速率矩阵显式求解。"
+    },
+    {
+      "topic_id": "T-004",
+      "previous_stage": "硬件驱动适配",
+      "new_stage": "科研通讯范式软件栈标准化",
+      "evidence_summary": "BciPy 框架将 RSVP 和矩阵拼写器等非侵入式通讯范式抽象解耦，形成了标准化的科研控制接口。"
+    },
+    {
+      "topic_id": "T-006",
+      "previous_stage": "独立硬件退火",
+      "new_stage": "分布式伊辛退火与异构共识网络",
+      "evidence_summary": "quip-solver 将量子退火与 Substrate 链融合，实现了跨 CPU/GPU 模拟退火与 D-Wave 硬件的分布式 Ising 问题协同求解与上链验证。"
+    }
+  ],
+  "new_candidate_topics": [
+    {
+      "title": "废弃氯代高分子催化解聚与功能润滑油重构机制",
+      "domain": "Polymer Chemistry & Circular Economy",
+      "rationale": "PVC 难降解问题通过 3 小时快速催化脱氯转化为高端润滑油成分取得突破，开辟了卤代塑料高值化学循环新路径。"
+    },
+    {
+      "title": "仿生反向双螺旋手性力学校验与微纳拓扑制造",
+      "domain": "Biomimetic Mechanics & Additive Manufacturing",
+      "rationale": "一角鲸牙内反向双螺旋自抵消扭力机制的确认，为微纳级高耐冲击、抗疲劳复合材料制造提供了天然理论构型模型。"
+    },
+    {
+      "title": "红移原初恒星化学指纹与极早期星系核合成基准",
+      "domain": "Astrophysics & Cosmology",
+      "rationale": "JWST 发现 130 亿年前原初化学纯净星系，为第三代恒星（Population III）原初核合成与低金属丰度星系演化提供了实测依据。"
+    }
+  ],
+  "pipeline_audit": {
+    "date": "2026-11-29",
+    "review_passed": true,
+    "raw_items_collected": 15,
+    "review_rounds": [
+      {
+        "round": 1,
+        "deterministic": {
+          "passed": true,
+          "urls_checked": 13,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
+        },
+        "peer_review": {
+          "verdict": "PASS",
+          "issues": [],
+          "score": 98
+        }
+      }
+    ],
+    "models": {
+      "producer": "gemini/gemini-4-hydrogen",
+      "peer_reviewer": "gemini/gemini-4-hydrogen"
+    }
+  }
+}

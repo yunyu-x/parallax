@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "review_passed": true,
+  "raw_items_collected": 15,
+  "review_rounds": [
+    {
+      "round": 1,
+      "deterministic": {
+        "passed": true,
+        "urls_checked": 13,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
+      },
+      "peer_review": {
+        "verdict": "PASS",
+        "issues": [],
+        "score": 98
+      }
+    }
+  ],
+  "models": {
+    "producer": "gemini/gemini-4-hydrogen",
+    "peer_reviewer": "gemini/gemini-4-hydrogen"
+  }
+}
