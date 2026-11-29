@@ -5,6 +5,7 @@ import html
 import json
 import os
 import re
+import shutil
 from email.utils import format_datetime
 from pathlib import Path
 
@@ -19,12 +20,6 @@ def _base_pages_url() -> str:
         owner, name = repo.split("/", 1)
         return f"https://{owner}.github.io/{name}"
     return "https://yunyu-x.github.io/parallax"
-
-
-def _release_mp3_url(date_str: str) -> str:
-    """指向 GitHub Release 永久音频直链，避免把大体积 MP3 提交进 Git 仓库导致体积膨胀。"""
-    repo = _repo_slug()
-    return f"https://github.com/{repo}/releases/download/daily-{date_str}/audio_briefing.mp3"
 
 
 def _inline_md(text: str) -> str:
@@ -80,12 +75,12 @@ def _md_to_html(md_text: str) -> str:
     return "\n".join(out)
 
 
-def _write_episode_report_html(ep_dir: Path, date_str: str, md_text: str, mp3_url: str) -> None:
+def _write_episode_report_html(ep_dir: Path, date_str: str, md_text: str, has_audio: bool) -> None:
     body_html = _md_to_html(md_text)
     audio_block = (
-        f'<audio controls preload="none" src="{html.escape(mp3_url)}"></audio>'
-        if mp3_url
-        else '<p style="color:#8b949e;font-size:0.85rem;margin:4px 0;">（本期音频合成跳过或暂不可用）</p>'
+        '<audio controls preload="metadata" src="audio_briefing.mp3" type="audio/mpeg"></audio>'
+        if has_audio
+        else '<p style="color:#8b949e;font-size:0.85rem;margin:4px 0;">（本期仅提供文字综述）</p>'
     )
     page = f"""<!doctype html>
 <html lang="zh-CN">
@@ -126,47 +121,68 @@ def _write_episode_report_html(ep_dir: Path, date_str: str, md_text: str, mp3_ur
     (ep_dir / "report.html").write_text(page, encoding="utf-8")
 
 
+def _prune_old_mp3s(episodes_root: Path, keep_days: int = 30) -> None:
+    if not episodes_root.exists():
+        return
+    dirs = sorted([d for d in episodes_root.iterdir() if d.is_dir()], reverse=True)
+    for old_dir in dirs[keep_days:]:
+        mp3 = old_dir / "audio_briefing.mp3"
+        if mp3.exists():
+            mp3.unlink()
+
+
 def publish_podcast_page(
     date_str: str,
     audio_path: Path | None,
     report_path: Path,
     docs_dir: Path = Path("docs"),
 ) -> Path:
-    """在 docs/ 仅写入轻量纯文本元信息与阅读页，音频流直接外链至 GitHub Release 防仓库膨胀。"""
     ep_dir = docs_dir / "episodes" / date_str
     ep_dir.mkdir(parents=True, exist_ok=True)
 
-    has_audio = bool(audio_path and audio_path.exists())
-    mp3_url = _release_mp3_url(date_str) if has_audio else ""
-    mp3_size = audio_path.stat().st_size if has_audio and audio_path else 0
+    target_mp3 = ep_dir / "audio_briefing.mp3"
+    has_audio = False
+    mp3_size = 0
+    if audio_path and audio_path.exists() and audio_path.stat().st_size > 1024:
+        shutil.copy2(audio_path, target_mp3)
+        has_audio = True
+        mp3_size = target_mp3.stat().st_size
 
     summary = ""
     if report_path.exists():
         md_text = report_path.read_text(encoding="utf-8")
         (ep_dir / "report.md").write_text(md_text, encoding="utf-8")
-        _write_episode_report_html(ep_dir, date_str, md_text, mp3_url)
+        _write_episode_report_html(ep_dir, date_str, md_text, has_audio)
         lines = [ln.strip() for ln in md_text.splitlines() if ln.strip()]
         summary = " ".join(lines[:6])[:320]
 
     meta = {
         "date": date_str,
-        "mp3_url": mp3_url,
+        "mp3_rel": f"episodes/{date_str}/audio_briefing.mp3" if has_audio else "",
         "size": mp3_size,
         "summary": summary,
         "has_report": (ep_dir / "report.html").exists(),
     }
     (ep_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    episodes = []
     episodes_root = docs_dir / "episodes"
+    _prune_old_mp3s(episodes_root, keep_days=30)
+
+    episodes = []
     if episodes_root.exists():
         for d in sorted(episodes_root.iterdir(), reverse=True):
             if not d.is_dir():
                 continue
             meta_file = d / "meta.json"
+            mp3_file = d / "audio_briefing.mp3"
             if meta_file.exists():
                 ep = json.loads(meta_file.read_text(encoding="utf-8"))
-                ep["report_rel"] = f"episodes/{d.name}/report.html" if ep.get("has_report") else ""
+            else:
+                ep = {"date": d.name, "summary": "", "has_report": (d / "report.html").exists()}
+            ep["mp3_rel"] = f"episodes/{d.name}/audio_briefing.mp3" if mp3_file.exists() else ""
+            ep["size"] = mp3_file.stat().st_size if mp3_file.exists() else 0
+            ep["report_rel"] = f"episodes/{d.name}/report.html" if (d / "report.html").exists() else ""
+            if ep["mp3_rel"] or ep["report_rel"]:
                 episodes.append(ep)
 
     base_url = _base_pages_url()
@@ -181,9 +197,9 @@ def publish_podcast_page(
             else ""
         )
         audio_html = (
-            f'<audio controls preload="none" src="{html.escape(ep["mp3_url"])}"></audio>'
-            if ep.get("mp3_url")
-            else '<p class="summary">（本期仅提供文字综述）</p>'
+            f'<audio controls preload="metadata" src="{html.escape(ep["mp3_rel"])}" type="audio/mpeg"></audio>'
+            if ep.get("mp3_rel")
+            else '<p class="summary">（本期仅提供文字综述，或音频已超过30天滚动保留期）</p>'
         )
         cards_html.append(
             f"""
@@ -239,7 +255,7 @@ def publish_podcast_page(
   <div class="wrap">
     <header>
       <h1>Parallax · 前沿科技每日学术播客与文稿</h1>
-      <p class="sub">碳基生命 → 碳硅融合 → 硅基智能与物理底座 · 每日 07:00 自动归档（音频直链 Release，零仓库膨胀）</p>
+      <p class="sub">碳基生命 → 碳硅融合 → 硅基智能与物理底座 · 每日 07:00 自动归档（近30天同源在线播客 + 永久全文库）</p>
       <a class="rss-btn" href="feed.xml" target="_blank">订阅 Podcast RSS</a>
     </header>
     {''.join(cards_html)}
@@ -257,8 +273,9 @@ def publish_podcast_page(
 
     rss_items = []
     for ep in episodes:
-        if not ep.get("mp3_url"):
+        if not ep.get("mp3_rel"):
             continue
+        ep_url = f"{base_url}/{ep['mp3_rel']}"
         try:
             pub_dt = dt.datetime.strptime(ep["date"], "%Y-%m-%d").replace(
                 hour=7, tzinfo=dt.timezone(dt.timedelta(hours=8))
@@ -271,7 +288,7 @@ def publish_podcast_page(
       <description>{html.escape(ep.get('summary', ''))}</description>
       <pubDate>{format_datetime(pub_dt)}</pubDate>
       <guid isPermaLink="false">parallax-{html.escape(ep['date'])}</guid>
-      <enclosure url="{html.escape(ep['mp3_url'])}" length="{ep.get('size', 0)}" type="audio/mpeg" />
+      <enclosure url="{html.escape(ep_url)}" length="{ep.get('size', 0)}" type="audio/mpeg" />
     </item>"""
         )
 
