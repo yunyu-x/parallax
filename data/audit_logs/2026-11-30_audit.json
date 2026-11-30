@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-30",
+  "review_passed": false,
+  "raw_items_collected": 14,
+  "review_rounds": [
+    {
+      "round": 1,
+      "deterministic": {
+        "passed": true,
+        "urls_checked": 15,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
+      },
+      "peer_review": {
+        "verdict": "REJECT",
+        "issues": [
+          "三轨一致性与数据结构严重违规：第三部分 Agent Iteration JSON 在 C-20261130-07 的 source_url 字段（\"https://github.com）处发生截断，导致 JSON 语法不完整、不可解析，且缺失后续核心主张（如 BciPy、大鼠致幻剂脑成像、深海“龙珠”细胞器、板块构造启动、千年前甜瓜种子及 50 万年前早期人类纪念物等）。",
+          "证据分级与信源表述不一致：主文稿将 5 篇 ScienceDaily 科学新闻简报均标注为 [B] 级，且在文首称之为“一手开源代码库与科学新闻简报”，但后文局限性披露中又明确指出其属于“二次新闻简报/二次摘要”，缺少原始同行评审论文链接、样本量及统计学检验细节，不符合 [B] 级（arXiv/bioRxiv 预印本或带可复现代码/公开基准的 GitHub 开源项目）的定义。"
+        ],
+        "score": 58
+      }
+    },
+    {
+      "round": 2,
+      "deterministic": {
+        "passed": true,
+        "urls_checked": 10,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
+      },
+      "peer_review": {
+        "verdict": "REJECT",
+        "issues": [
+          "违反 RL-001（零无源断言）：主文稿出现多处无对应原始 URL 支撑的定量断言与实体，包括“24 个月电极阻抗衰减”以及“OneOcean 覆盖的洋流动力学中仍有 40% 的损失空间”；音频稿第四部分新增“50 万年前古人类收集小石头和化石”的论断，既无信源 URL 也未在主文稿中出现。",
+          "违反 RL-004（音频去语法与防失真）：音频口播稿残留大量 Markdown 加粗标记（如 **[开头：引子]**）；完全删除了主文稿中的所有方法学局限、工程瓶颈与风险提示，并对技术能力进行夸大表述（如“门槛降到了地板上”“决定性的”“像安装驱动程序一样简单”）；结尾将主文稿的“25 亿年前”错误口播为“2.5 亿年前”。",
+          "违反 RL-002（严禁跨尺度外推）：主文稿将开源蛋白结构预测管线 nf-core/proteinfold 直接外推为“提升了临床药物筛选的通量”；音频稿将大鼠实验及考古推测外推为“写进基因了”及临床长效药物的“决定性”突破。",
+          "违反 RL-003（强制方法学局限披露）：各板块普遍缺失实验样本量披露（如致幻剂大鼠实验样本量、地质岩石样本量），板块三未披露 quip-solver 量子/分布式退火的物理能耗、退相干或区块链共识延迟瓶颈。",
+          "三轨一致性与证据分级缺陷：Agent 数据 JSON 遗漏了 nf-core/proteinfold、Scientific Agent Skills、Open Science Desktop 及地球板块构造演化等核心条目；source_stats 宣称 total_checked 为 15（B:9, C:6），与确定性校验（urls_checked: 10）及主文稿实际引用数（10 条：B 级 7 条、C 级 3 条）严重矛盾；此外将 ScienceDaily 新闻简报统一标为 [C] 级（企业实测/行业白皮书）与 rubrics 定义不符。"
+        ],
+        "score": 35
+      }
+    },
+    {
+      "round": 3,
+      "deterministic": {
+        "passed": true,
+        "urls_checked": 14,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
+      },
+      "peer_review": {
+        "verdict": "REJECT",
+        "issues": [
+          "轨道三（Agent Iteration JSON）文稿在输出过程中被严重截断：AC-20261130-12 的 limitations 字段仅写到'二次'即中断，完全缺失后续字段及 AC-20261130-13、AC-20261130-14 两条原子断言，JSON 结构未闭合，违反交付完整性与三轨一致性要求。"
+        ],
+        "score": 65
+      }
+    }
+  ],
+  "models": {
+    "producer": "gemini/gemini-4-hydrogen",
+    "peer_reviewer": "gemini/gemini-4-hydrogen"
+  }
+}

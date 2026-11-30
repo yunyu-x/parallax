@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "topics": [
     {
       "id": "T-001",
@@ -35,7 +35,7 @@
       "id": "T-003",
       "title": "碳基生命“延长线”工程（细胞逆龄 × 口服 DNA 修复 × 多癌 IVD）",
       "domain": "biotech_longevity",
-      "stage": "Kinetic Transition Rate Matrix Prediction",
+      "stage": "未披露",
       "key_metrics": [
         "KCL-286 临床 II 期进展",
         "表观遗传时钟可逆性",
@@ -59,6 +59,12 @@
           "from": "Static Protein Structure Prediction",
           "to": "Kinetic Transition Rate Matrix Prediction",
           "evidence": "Shift from AlphaFold-style static snapshots to NVIDIA BioIR and MasterMSM's dynamic master equation modeling."
+        },
+        {
+          "date": "2026-11-30",
+          "from": "未披露",
+          "to": "未披露",
+          "evidence": "新增 3 项 B 级开源工程线索：nf-core/proteinfold 标准化结构预测流、NVIDIA BioIR 原生 PyTorch 五阶段 GPU 推理运行时（Beta）及 MasterMSM 基于化学主方程的分子动力学状态模型构建工具，体现从静态结构预测向免编译加速与显式动力学建模延伸，但尚缺临床验证与完整性能对照基准。"
         }
       ]
     },
@@ -66,7 +72,7 @@
       "id": "T-004",
       "title": "中美侵入式脑机接口临床竞速与语义解码",
       "domain": "bci",
-      "stage": "Standardized General-Purpose BCI Protocol Stacks",
+      "stage": "未披露",
       "key_metrics": [
         "24 个月电极阻抗衰减率",
         "汉语连续声调解码准确率",
@@ -90,6 +96,12 @@
           "from": "Proprietary BCI Hardware-Software Coupling",
           "to": "Standardized General-Purpose BCI Protocol Stacks",
           "evidence": "Integration of BciPy and CereLink creating an abstraction layer between neural paradigms and hardware."
+        },
+        {
+          "date": "2026-11-30",
+          "from": "未披露",
+          "to": "未披露",
+          "evidence": "新增 3 项 B 级线索：CAMBI-tech/BciPy 模块化非侵入式脑机接口实验栈、南丹麦大学大鼠致幻剂（LSD/psilocybin/2C-B）给药一周后仍保留特异性脑活动模式扫描结果，以及 50 万年前古人类石器/化石收藏行为假说；动物研究与考古简报均缺样本量与统计显著性细节，不可外推至人类临床。"
         }
       ]
     },
@@ -97,7 +109,7 @@
       "id": "T-005",
       "title": "具身智能“自我复制”临界点（Physical AI 进驻制造现场）",
       "domain": "embodied_ai",
-      "stage": "产线奠基 / 开源生态聚合",
+      "stage": "未披露",
       "key_metrics": [
         "21 自由度灵巧手良品率",
         "Sim2Real 迁移率"
@@ -114,6 +126,12 @@
           "from": "算法验证 / 工具原型",
           "to": "产线奠基 / 开源生态聚合",
           "evidence": "scientific-agent-skills 与 OpenScience/Open Science Desktop 实现了由孤立脚本向标准化技能库、MCP 协议桌面沙盒与全自动化闭环工作站的跨越。"
+        },
+        {
+          "date": "2026-11-30",
+          "from": "未披露",
+          "to": "未披露",
+          "evidence": "新增 3 项 B 级科研智能体开源项目：K-Dense-AI/scientific-agent-skills 开放技能库、synthetic-sciences/openscience 全程可追溯 AI 工作台以及 ai4s-research/open-science 基于 Tauri 与 MCP 的本地优先桌面工作空间；普遍面临模型幻觉、沙盒安全及向湿实验迁移的可重复性验证缺口。"
         }
       ]
     },
@@ -121,7 +139,7 @@
       "id": "T-006",
       "title": "量子容错与低损耗半导体物理底座",
       "domain": "quantum_and_materials",
-      "stage": "Distributed Ising Annealing & Heterogeneous Consensus Networks",
+      "stage": "未披露",
       "key_metrics": [
         "逻辑量子比特纠错开销比",
         "硫化铋光伏实际转换效率"
@@ -144,6 +162,12 @@
           "from": "Isolated Quantum Hardware Solvers",
           "to": "Distributed Ising Annealing & Heterogeneous Consensus Networks",
           "evidence": "Merging of D-Wave annealers with blockchain-based verification for cross-platform optimization."
+        },
+        {
+          "date": "2026-11-30",
+          "from": "未披露",
+          "to": "未披露",
+          "evidence": "新增 2 项 B 级开源项目：Qiskit 引入 rustc 1.91+ 强化通用量子 SDK 底层编译，QuipNetwork/quip-solver（v0.3）试验性对接 CPU/CUDA/Metal 模拟退火及 D-Wave 量子退火至 Substrate 链工作量证明；两者均受制于 NISQ/退火硬件物理噪声瓶颈，后者仍属实验性软件且缺能效对比数据。"
         }
       ]
     },
@@ -218,6 +242,30 @@
       "stage": "萌芽信号",
       "rationale": "Yale study findings on weight-independent CR effects suggest a new class of anti-inflammatory drugs.",
       "created_at": "2026-11-29"
+    },
+    {
+      "id": "T-016",
+      "title": "深海极端低氧环境下的真核—原核内共生细胞器演化（“龙珠”细胞器）",
+      "domain": "细胞生物学 / 深海微生物共生",
+      "stage": "萌芽信号",
+      "rationale": "在深海生物体内发现寄宿产营养共生细菌的“龙珠”细胞器，为理解缺氧极端生境中真核细胞内共生向细胞器过渡机制提供了新模型，需进一步跟踪其物种分类、样本量及代谢通量原始论文数据。",
+      "created_at": "2026-11-30"
+    },
+    {
+      "id": "T-017",
+      "title": "古代作物驯化表型演化与跨区域传播史（中世纪南亚起源甜瓜）",
+      "domain": "农业考古 / 植物演化",
+      "stage": "萌芽信号",
+      "rationale": "中国古代港口出土千年前甜瓜种子揭示低甜度、南亚起源及翠绿果肉特征，将作物驯化基因组研究与古代贸易及艺术史联系起来，需补充古 DNA 覆盖度与碳十四定年置信区间数据。",
+      "created_at": "2026-11-30"
+    },
+    {
+      "id": "T-018",
+      "title": "太古宙—元古宙转折期地球早期地壳消失与板块构造启动机制",
+      "domain": "地球物理学 / 行星演化",
+      "stage": "萌芽信号",
+      "rationale": "岩石化学指纹指示约 25 亿年前地球最早期原始地壳记录骤然消失，涉及板块构造是开关式启动还是多阶段渐进演化的核心争议，需跟踪原始同位素示踪体系与采样偏差控制数据。",
+      "created_at": "2026-11-30"
     }
   ]
 }

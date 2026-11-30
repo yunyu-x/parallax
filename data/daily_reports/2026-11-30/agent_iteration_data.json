@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-30",
+  "claims": [
+    {
+      "id": "AC-20261130-01",
+      "domain": "生物计算",
+      "claim": "NVIDIA BioNeMo Inference Runtime (BioIR) 通过五阶段 GPU 流水线支持蛋白、核酸及配体全原子模型结构预测，保留普通 PyTorch nn.Module 而无需编译 TensorRT 引擎，当前处于 Beta 状态。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime",
+      "limitations": "处于 Beta 阶段，可能存在功能缺陷或设计错误；未公布与 TensorRT 编译方案的完整端到端显存和精度对照数字；无证据证明其直接提升临床药物筛选成功率。",
+      "verify_after_72h_question": "BioIR 仓库中 H100 推理流水线的实际序列长度、端到端加速比、显存占用及多配体全原子模型的精度对照基准数据是什么？"
+    },
+    {
+      "id": "AC-20261130-02",
+      "domain": "生物计算",
+      "claim": "nf-core/proteinfold 提供了基于 Nextflow (>=25.10.2) 的蛋白质三维结构预测标准化管线，集成自动化 CI（nf-test）、容器化部署并归档 Zenodo DOI（10.5281/zenodo.13135393）。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/nf-core/proteinfold",
+      "limitations": "属于计算结构预测工作流编排工具，无任何公开材料证明其直接提升了临床药物筛选成功率或动物/人体实验通量。",
+      "verify_after_72h_question": "nf-core/proteinfold 最新版本所支持的底层结构预测模型版本及其自动化 CI 测试的规模与资源开销是多少？"
+    },
+    {
+      "id": "AC-20261130-03",
+      "domain": "生物计算 / 分子动力学",
+      "claim": "BioKT/MasterMSM 基于化学主方程从分子动力学轨迹构建马尔可夫状态模型，支持 MDTraj 轨迹读取、PCA/TICA 降维及 Ramachandran 盆地离散化，直接求解转移速率矩阵、committors 与反应通量。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/BioKT/MasterMSM",
+      "limitations": "速率矩阵估计高度依赖上游 MD 轨迹对稀少跃迁态的充分采样及主方程近似下的马尔可夫无记忆滞后时间假设；社区关注规模较小（★17），缺乏大规模全原子药物靶点独立基准评测。",
+      "verify_after_72h_question": "MasterMSM 文档与关联文献中针对基准蛋白体系的速率矩阵估计误差范围及大规模全原子靶点测试表现如何？"
+    },
+    {
+      "id": "AC-20261130-04",
+      "domain": "科研智能体基础设施",
+      "claim": "K-Dense-AI/scientific-agent-skills（v2.72.0，MIT 协议）为 Cursor、Claude Code、Codex 等提供含 177 项技能与 100+ 数据库的开放科学技能库，关联 arXiv:2609.00065，项目方自述全球超 250,000 名科学家使用。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "limitations": "“250,000+ 科学家使用”与“177 项已验证技能”属于项目方自述统计，缺乏第三方独立审计与湿实验复现率验证。",
+      "verify_after_72h_question": "关联预印本 arXiv:2609.00065 中关于 177 项技能的自动化测试覆盖率、任务失败率及独立验证评估细节是什么？"
+    },
+    {
+      "id": "AC-20261130-05",
+      "domain": "科研智能体基础设施",
+      "claim": "synthetic-sciences/openscience（Apache-2.0 协议，npm 包 @synsci/openscience）开源 AI 工作台支持在给定目标后自动完成文献阅读、代码编写运行、实验执行与全程可追溯报告生成。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/synthetic-sciences/openscience",
+      "limitations": "全自动科研工作台仍面临大语言模型文献幻觉、代码沙盒安全边界以及计算结果向湿实验迁移时的可重复性漂移问题。",
+      "verify_after_72h_question": "@synsci/openscience 在科研基准任务中的人工介入率、文献引用幻觉率及计算结果可复现性表现如何？"
+    },
+    {
+      "id": "AC-20261130-06",
+      "domain": "科研智能体基础设施",
+      "claim": "ai4s-research/open-science（Open Science Desktop，MIT 协议）基于 Tauri、MCP 与 Agent Skills 构建本地优先、模型无关的跨平台科研工作台，将智能体、笔记本、图表与审阅整合进可审计流程并归档 Zenodo DOI（10.5281/zenodo.21351225）。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/ai4s-research/open-science",
+      "limitations": "面临大语言模型文献幻觉、代码沙盒安全边界及计算结果向湿实验迁移时的可重复性漂移问题，且可靠性受限于接入的外部基座模型。",
+      "verify_after_72h_question": "Zenodo DOI (10.5281/zenodo.21351225) 中披露的 Open Science Desktop 可审计流程评测结果及 MCP 工具沙盒安全隔离边界是什么？"
+    },
+    {
+      "id": "AC-20261130-07",
+      "domain": "神经科学 / 脑机接口",
+      "claim": "CAMBI-tech/BciPy（BSD-3-Clause 协议）提供基于 Python 的模块化非侵入式脑机接口实验软件，聚焦 RSVP 与 Matrix Speller 等通信控制范式并将实验控制层与信号处理模型解耦。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/CAMBI-tech/BciPy",
+      "limitations": "面向非侵入式科研范式构建，未提供针对侵入式神经电极的微秒级确定性硬件中断或长期在体临床解码准确率数据，不具备医疗器械级认证。",
+      "verify_after_72h_question": "BciPy 最新版本对主流开源非侵入式脑电采集设备的端到端事件触发延迟与解码稳定性实测数据是多少？"
+    },
+    {
+      "id": "AC-20261130-08",
+      "domain": "神经科学 / 神经药理学",
+      "claim": "南丹麦大学团队利用大鼠脑扫描对比 LSD、裸盖菇素（psilocybin）与 2C-B，发现三种致幻剂诱导了截然不同的脑活动空间模式，且差异在给药一周后依然可被检测。",
+      "evidence_grade": "B",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261129014716.htm",
+      "limitations": "仅在大鼠中进行，绝不可外推为人类临床长效精神治疗突破或改变基因表达；二次简报未披露实验动物样本量（n）、具体给药剂量、成像模态及组间统计显著性指标。",
+      "verify_after_72h_question": "南丹麦大学该项大鼠脑成像研究的原始同行评审论文中，实验大鼠样本量 n、给药剂量、成像模态分辨率及组间统计显著性指标分别是什么？"
+    },
+    {
+      "id": "AC-20261130-09",
+      "domain": "认知演化 / 史前考古",
+      "claim": "史前考古研究提出早至 500,000 年前早期人类收集彩色石头、化石与古老工具的行为可能作为个人纪念物塑造了人类记忆、社会关系与自我认同的演化基础。",
+      "evidence_grade": "B",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261128014244.htm",
+      "limitations": "简报未披露遗址发掘器物数量、地层年代测定误差及埋藏学对照数据；将非实用物品留存归因为“个人纪念物与自我认同起源”属于理论推论，难以排除原始工具材质筛选或自然搬运聚集的混杂因素。",
+      "verify_after_72h_question": "原始考古论文中 50 万年前遗址的出土器物数量、地层定年误差及排除自然搬运和实用采石混杂因素的埋藏学定量对照数据是什么？"
+    },
+    {
+      "id": "AC-20261130-10",
+      "domain": "量子计算",
+      "claim": "Qiskit/qiskit（Apache-2.0 协议，Zenodo DOI: 10.5281/zenodo.2583252）持续维护扩展量子电路、算符与原语开源量子计算 SDK，并引入 rustc 1.91 作为最低编译版本要求。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/Qiskit/qiskit",
+      "limitations": "软件栈本身无法消除当前 NISQ 硬件的物理门错误率与大规模容错纠错所需的物理比特冗余开销。",
+      "verify_after_72h_question": "Qiskit 基于 rustc 1.91+ 构建的底层编译器在大规模量子电路转译上的实际耗时降幅与基准评测表现如何？"
+    },
+    {
+      "id": "AC-20261130-11",
+      "domain": "量子计算 / 异构共识网络",
+      "claim": "QuipNetwork/quip-solver（v0.3）通过 Rust 协调器为 Substrate 链（quip-validator）分发 Ising 问题，联合 CPU/CUDA/Metal 模拟退火、吉布斯采样与 D-Wave 量子退火求解，达标后提交 QuantumPow.submit_proof 链上交易。",
+      "evidence_grade": "B",
+      "source_url": "https://github.com/QuipNetwork/quip-solver",
+      "limitations": "官方标注为实验性软件（无生产质保）；D-Wave 受限于物理量子比特稀疏拓扑连接、热噪声与退相干时间，尚无法证明稳定超越 GPU 模拟退火；区块链绑定引入链上同步延迟、难度门控额外开销与持续算力电力及硬件租赁成本，且未提供 D-Wave 真实求解占比及能效对比数据。",
+      "verify_after_72h_question": "quip-validator 网络运行中 D-Wave 量子退火硬件的实际出块求解占比及其与 GPU 模拟退火的单位能耗和效率对比数据是多少？"
+    },
+    {
+      "id": "AC-20261130-12",
+      "domain": "细胞生物学 / 深海共生演化",
+      "claim": "科研人员在深海生物体内发现被称为“龙珠（dragon ball）”的特殊细胞器，其内部寄宿可生产营养物质的共生细菌，支持宿主在几乎完全缺氧的深海极端环境中存活。",
+      "evidence_grade": "B",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261128014301.htm",
+      "limitations": "二次新闻简报未披露深海宿主具体分类学物种名、采样个体数（n）、细胞器基因组测序完整度及细菌—宿主间的代谢通量定量数据，尚不能确定该共生关系是否已达到完全遗传垂直传递的专性细胞器阶段。",
+      "verify_after_72h_question": "“龙珠”细胞器原始论文中深海宿主的具体分类学物种名、采样个体数 n、基因组测序完整度及细菌—宿主代谢通量定量数据是什么？"
+    },
+    {
+      "id": "AC-20261130-13",
+      "domain": "农业考古 / 作物驯化史",
+      "claim": "中国古代港口遗址出土的距今约 1,000 年甜瓜种子显示，古代甜瓜起源于南亚、含糖量远低于现代品种，且具翠绿果肉特征，揭示了作物表型演化与中国古代艺术传统间的潜在关联。",
+      "evidence_grade": "B",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261128014306.htm",
+      "limitations": "二次新闻简报未披露出土种子颗粒数（n）、古代 DNA 测序覆盖率及碳十四定年置信区间；“翠绿果肉与古代艺术传统关联”缺乏跨文化艺术史样本的定量对照。",
+      "verify_after_72h_question": "该千年前甜瓜种子原始研究中出土种子颗粒数 n、古代 DNA 测序覆盖率及碳十四定年置信区间具体是多少？"
+    },
+    {
+      "id": "AC-20261130-14",
+      "domain": "地球物理学 / 早期地球动力学",
+      "claim": "古老岩石中隐藏的化学指纹表明，地球最早期的原始地壳在约 25 亿年前从地质记录中骤然消失，标志着地球板块构造引擎可能于彼时启动并重塑地表。",
+      "evidence_grade": "B",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261128193114.htm",
+      "limitations": "二次新闻简报未披露古代岩石具体采样构造带、样品数量、同位素示踪体系及统计模型误差；将化学指纹消失解释为约 25 亿年前开关式启动仍面临区域性采样保存偏差与渐进式多阶段构造演化的学术争议。",
+      "verify_after_72h_question": "该 25 亿年前原始地壳消失研究的原始论文中，岩石采样构造带、样品数量、同位素示踪体系及统计模型误差范围是什么？"
+    }
+  ],
+  "topic_deltas": [
+    {
+      "topic_id": "T-003",
+      "previous_stage": "未披露",
+      "new_stage": "未披露",
+      "evidence_summary": "新增 3 项 B 级开源工程线索：nf-core/proteinfold 标准化结构预测流、NVIDIA BioIR 原生 PyTorch 五阶段 GPU 推理运行时（Beta）及 MasterMSM 基于化学主方程的分子动力学状态模型构建工具，体现从静态结构预测向免编译加速与显式动力学建模延伸，但尚缺临床验证与完整性能对照基准。"
+    },
+    {
+      "topic_id": "T-004",
+      "previous_stage": "未披露",
+      "new_stage": "未披露",
+      "evidence_summary": "新增 3 项 B 级线索：CAMBI-tech/BciPy 模块化非侵入式脑机接口实验栈、南丹麦大学大鼠致幻剂（LSD/psilocybin/2C-B）给药一周后仍保留特异性脑活动模式扫描结果，以及 50 万年前古人类石器/化石收藏行为假说；动物研究与考古简报均缺样本量与统计显著性细节，不可外推至人类临床。"
+    },
+    {
+      "topic_id": "T-005",
+      "previous_stage": "未披露",
+      "new_stage": "未披露",
+      "evidence_summary": "新增 3 项 B 级科研智能体开源项目：K-Dense-AI/scientific-agent-skills 开放技能库、synthetic-sciences/openscience 全程可追溯 AI 工作台以及 ai4s-research/open-science 基于 Tauri 与 MCP 的本地优先桌面工作空间；普遍面临模型幻觉、沙盒安全及向湿实验迁移的可重复性验证缺口。"
+    },
+    {
+      "topic_id": "T-006",
+      "previous_stage": "未披露",
+      "new_stage": "未披露",
+      "evidence_summary": "新增 2 项 B 级开源项目：Qiskit 引入 rustc 1.91+ 强化通用量子 SDK 底层编译，QuipNetwork/quip-solver（v0.3）试验性对接 CPU/CUDA/Metal 模拟退火及 D-Wave 量子退火至 Substrate 链工作量证明；两者均受制于 NISQ/退火硬件物理噪声瓶颈，后者仍属实验性软件且缺能效对比数据。"
+    }
+  ],
+  "new_candidate_topics": [
+    {
+      "title": "深海极端低氧环境下的真核—原核内共生细胞器演化（“龙珠”细胞器）",
+      "domain": "细胞生物学 / 深海微生物共生",
+      "rationale": "在深海生物体内发现寄宿产营养共生细菌的“龙珠”细胞器，为理解缺氧极端生境中真核细胞内共生向细胞器过渡机制提供了新模型，需进一步跟踪其物种分类、样本量及代谢通量原始论文数据。"
+    },
+    {
+      "title": "古代作物驯化表型演化与跨区域传播史（中世纪南亚起源甜瓜）",
+      "domain": "农业考古 / 植物演化",
+      "rationale": "中国古代港口出土千年前甜瓜种子揭示低甜度、南亚起源及翠绿果肉特征，将作物驯化基因组研究与古代贸易及艺术史联系起来，需补充古 DNA 覆盖度与碳十四定年置信区间数据。"
+    },
+    {
+      "title": "太古宙—元古宙转折期地球早期地壳消失与板块构造启动机制",
+      "domain": "地球物理学 / 行星演化",
+      "rationale": "岩石化学指纹指示约 25 亿年前地球最早期原始地壳记录骤然消失，涉及板块构造是开关式启动还是多阶段渐进演化的核心争议，需跟踪原始同位素示踪体系与采样偏差控制数据。"
+    }
+  ],
+  "pipeline_audit": {
+    "date": "2026-11-30",
+    "review_passed": false,
+    "raw_items_collected": 14,
+    "review_rounds": [
+      {
+        "round": 1,
+        "deterministic": {
+          "passed": true,
+          "urls_checked": 15,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
+        },
+        "peer_review": {
+          "verdict": "REJECT",
+          "issues": [
+            "三轨一致性与数据结构严重违规：第三部分 Agent Iteration JSON 在 C-20261130-07 的 source_url 字段（\"https://github.com）处发生截断，导致 JSON 语法不完整、不可解析，且缺失后续核心主张（如 BciPy、大鼠致幻剂脑成像、深海“龙珠”细胞器、板块构造启动、千年前甜瓜种子及 50 万年前早期人类纪念物等）。",
+            "证据分级与信源表述不一致：主文稿将 5 篇 ScienceDaily 科学新闻简报均标注为 [B] 级，且在文首称之为“一手开源代码库与科学新闻简报”，但后文局限性披露中又明确指出其属于“二次新闻简报/二次摘要”，缺少原始同行评审论文链接、样本量及统计学检验细节，不符合 [B] 级（arXiv/bioRxiv 预印本或带可复现代码/公开基准的 GitHub 开源项目）的定义。"
+          ],
+          "score": 58
+        }
+      },
+      {
+        "round": 2,
+        "deterministic": {
+          "passed": true,
+          "urls_checked": 10,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
+        },
+        "peer_review": {
+          "verdict": "REJECT",
+          "issues": [
+            "违反 RL-001（零无源断言）：主文稿出现多处无对应原始 URL 支撑的定量断言与实体，包括“24 个月电极阻抗衰减”以及“OneOcean 覆盖的洋流动力学中仍有 40% 的损失空间”；音频稿第四部分新增“50 万年前古人类收集小石头和化石”的论断，既无信源 URL 也未在主文稿中出现。",
+            "违反 RL-004（音频去语法与防失真）：音频口播稿残留大量 Markdown 加粗标记（如 **[开头：引子]**）；完全删除了主文稿中的所有方法学局限、工程瓶颈与风险提示，并对技术能力进行夸大表述（如“门槛降到了地板上”“决定性的”“像安装驱动程序一样简单”）；结尾将主文稿的“25 亿年前”错误口播为“2.5 亿年前”。",
+            "违反 RL-002（严禁跨尺度外推）：主文稿将开源蛋白结构预测管线 nf-core/proteinfold 直接外推为“提升了临床药物筛选的通量”；音频稿将大鼠实验及考古推测外推为“写进基因了”及临床长效药物的“决定性”突破。",
+            "违反 RL-003（强制方法学局限披露）：各板块普遍缺失实验样本量披露（如致幻剂大鼠实验样本量、地质岩石样本量），板块三未披露 quip-solver 量子/分布式退火的物理能耗、退相干或区块链共识延迟瓶颈。",
+            "三轨一致性与证据分级缺陷：Agent 数据 JSON 遗漏了 nf-core/proteinfold、Scientific Agent Skills、Open Science Desktop 及地球板块构造演化等核心条目；source_stats 宣称 total_checked 为 15（B:9, C:6），与确定性校验（urls_checked: 10）及主文稿实际引用数（10 条：B 级 7 条、C 级 3 条）严重矛盾；此外将 ScienceDaily 新闻简报统一标为 [C] 级（企业实测/行业白皮书）与 rubrics 定义不符。"
+          ],
+          "score": 35
+        }
+      },
+      {
+        "round": 3,
+        "deterministic": {
+          "passed": true,
+          "urls_checked": 14,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
+        },
+        "peer_review": {
+          "verdict": "REJECT",
+          "issues": [
+            "轨道三（Agent Iteration JSON）文稿在输出过程中被严重截断：AC-20261130-12 的 limitations 字段仅写到'二次'即中断，完全缺失后续字段及 AC-20261130-13、AC-20261130-14 两条原子断言，JSON 结构未闭合，违反交付完整性与三轨一致性要求。"
+          ],
+          "score": 65
+        }
+      }
+    ],
+    "models": {
+      "producer": "gemini/gemini-4-hydrogen",
+      "peer_reviewer": "gemini/gemini-4-hydrogen"
+    }
+  }
+}
