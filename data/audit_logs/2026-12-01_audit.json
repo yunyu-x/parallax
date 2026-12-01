@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-01",
+  "review_passed": false,
+  "raw_items_collected": 25,
+  "review_rounds": [
+    {
+      "round": 1,
+      "deterministic": {
+        "passed": true,
+        "urls_checked": 25,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
+      },
+      "peer_review": {
+        "verdict": "REJECT",
+        "issues": [
+          "RL-004 Violation: The audio script contains Markdown bolding syntax (**), which is explicitly prohibited by the rule '不得包含原始 URL 或 Markdown 标记'.",
+          "Evidence Grading Inaccuracy: ScienceDaily press releases (e.g., Princeton bio-computer, Metal foam) are mislabeled as Grade [B]. Per the rubrics, Grade [B] is reserved for preprints and open-source projects with code; press releases of lab prototypes should be Grade [C] or [D].",
+          "Integrity Error: The 'Second Track' (Audio Script) is truncated mid-sentence ('...直接用'), failing the consistency and completeness check.",
+          "Methodology Checklist: While risks are disclosed in the text, the audio script's truncation prevents a full assessment of whether it 'weakened' the limitations as specified in RL-004."
+        ],
+        "score": 76
+      }
+    },
+    {
+      "round": 2,
+      "deterministic": {
+        "passed": true,
+        "urls_checked": 10,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
+      },
+      "peer_review": {
+        "verdict": "REJECT",
+        "issues": [
+          "违反 RL-003（强制方法学局限披露）：第一轨第 3 板块（具身智能与精细操作）、第 4 板块（脑网络动力学）和第 5 板块（材料科学与安全工程）完全缺失方法学局限与工程约束披露，未列出样本量、物理/算力瓶颈及安全或商业可行性约束；第 1、2 板块亦未披露样本量。",
+          "违反 RL-004（音频去语法与防失真）：第二轨音频口播稿多处弱化主文稿风险并存在跨尺度外推，包括省略 STPx e-prop 在通用视觉任务上的精度赤字、完全省略 Muon 理论依赖正定性假设及尚待大规模实证的局限并夸大为“训练速度会再次提速”、将活体细胞芯片描述为“不是简单的实验室展示”，以及在主文稿未提及的情况下将脑网络霍奇涡流外推为“未来可能会成为精神疾病诊断的新标杆”（同时触及 RL-002）。",
+          "证据分级不准确：第一轨第 1、5 板块及第三轨将科普新闻稿来源 ScienceDaily 标注为 [C] 级（该级别定义为头部企业官方披露实测/出货数据或行业联盟正式白皮书），不符合分级标准。",
+          "三轨一致性与 RL-001 违规（第三轨 Agent 数据不完整且含无源实体）：第三轨 updated_topics_count 标注为 6，但 atomic_claims 仅覆盖 3 条（遗漏第 3、4、5 板块核心结论），topic_evolution 仅包含 3 项且 T-003 出现主文稿完全未提及且无 URL 锚定的“MasterMSM 与 BioIR”；source_quality_stats（0.72/0.20/0.08 且含 nature_news_context）与实际 10 条引文构成（8 条 arXiv、2 条 ScienceDaily）不符。"
+        ],
+        "score": 45
+      }
+    },
+    {
+      "round": 3,
+      "deterministic": {
+        "passed": true,
+        "urls_checked": 8,
+        "broken_urls": [],
+        "protected_urls": [],
+        "violations": []
+      },
+      "peer_review": {
+        "verdict": "REJECT",
+        "issues": [
+          "违反 RL-001（零无源断言）：第 2.III 节的 Art2Sim（含“10%-20% 性能退化”定量结论）与第 2.IV 节的 SelfGuard 均未提供任何原始 URL 锚定。",
+          "证据分级规范缺失：第 2.I 节（普林斯顿活体脑细胞计算机）与第 2.IV 节（金属泡沫仿真）均标注为 [D] 级，但未按 rubrics 要求显式标注“待证”。",
+          "数据自洽性错误：第 2.I 节核心机制称 STPx e-prop 准确率为“0.95 vs 0.96（BPTT）”，音频稿与 Agent JSON 亦为 0.95，但同节实证对比却写成“达到 0.96 准确率”。",
+          "违反 RL-004（音频去语法与防失真）：音频口播稿中仍包含 Markdown 加粗标记（如 **（开场）**）及非口语符号（Harness^2）；且口播稿漏掉了 Harness^2 仅在单台双臂机器人验证、Muon 在稀疏梯度场景失效等关键局限，并将主文稿中 Art2Sim 的退化问题混同于转笔研究（RoboPSer）。",
+          "违反三轨一致性与完整度要求：第 4 节 Agent JSON 遗漏了主文稿中的 RoboPSer、Art2Sim、SelfGuard 与 Nature 评论条目（导致 source_quality_stats 中的 nature_news: 0.16 与 atomic_claims 实际收录情况不符），却凭空新增了主文稿及音频中均未提及的“离散霍奇理论（2611.41630v1）”。",
+          "方法学局限披露不够完整（RL-003）：第 2.II 节未披露算力/显存等物理瓶颈，第 2.I 节与第 2.IV 节未明确给出关键实验的精确样本量约束。"
+        ],
+        "score": 48
+      }
+    }
+  ],
+  "models": {
+    "producer": "gemini/gemini-4-hydrogen",
+    "peer_reviewer": "gemini/gemini-4-hydrogen"
+  }
+}

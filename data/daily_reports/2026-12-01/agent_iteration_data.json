@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-01",
+  "claims": [
+    {
+      "id": "C-001",
+      "domain": "生物计算与神经动力学",
+      "claim": "普林斯顿大学团队将数万个活体脑细胞与微电子器件集成构建 3D 生物计算系统原型，实现了 3D 培养环境下的电信号模式分类。",
+      "evidence_grade": "D",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261128193125.htm",
+      "limitations": "单一样本的实验室原型，受限于外部灌注培养系统的体积，尚未解决大规模量产与长效稳定性问题。",
+      "verify_after_72h_question": "普林斯顿脑细胞计算机的突触可塑性是否支持持续在线学习？"
+    },
+    {
+      "id": "C-002",
+      "domain": "生物计算与神经动力学",
+      "claim": "STPx e-prop 衍生出双重有效性追踪机制，解决脉冲神经网络在延迟奖励任务中写内存的本地信度分配难题，在延迟 XOR 任务中达到 0.96 准确率，整体性能逼近 BPTT（0.95 vs 0.96）。",
+      "evidence_grade": "B",
+      "source_url": "https://arxiv.org/abs/2611.41080v1",
+      "limitations": "在复杂视觉基准测试（如 ImageNet）上仍存在精度赤字或性能未知，且依赖特定的突触短时可塑性（STP）模型假设。",
+      "verify_after_72h_question": "STPx e-prop 在大规模复杂视觉基准任务中的精度与能效表现与 BPTT 相比差距有多大？"
+    },
+    {
+      "id": "C-003",
+      "domain": "AI 优化理论",
+      "claim": "Muon 等矩阵记号优化器在算子范数下进行矩阵优化时，实现了对标准 SGD 的严格复杂度分离，在确定性项和随机项中均规避了欧几里得更新不可避免的维度惩罚 m 和 mχ(Σ)。",
+      "evidence_grade": "B",
+      "source_url": "https://arxiv.org/abs/2611.41906v1",
+      "limitations": "理论分离结论高度依赖于梯度噪声协方差的正定性假设（Σ^2），在极端稀疏梯度场景下可能失效，且缺乏万亿级参数大模型的全生命周期预训练实测数据。",
+      "verify_after_72h_question": "Muon 优化器在 FP8 或 INT8 量化训练中的稳定性表现如何？"
+    },
+    {
+      "id": "C-004",
+      "domain": "具身智能与精细操作",
+      "claim": "Harness^2 框架通过 VLM 驱动的编程智能体在模拟器中自动构建任务专属视觉定位器与视觉运动技能，在 8 个 RoboDojo 精细操作任务中将 VLM 平均成功率从 38.5% 提升至 69.0%（提升 30.5%）。",
+      "evidence_grade": "B",
+      "source_url": "https://arxiv.org/abs/2611.41846v1",
+      "limitations": "成功率仍有 31% 缺口，仅在 8 个特定任务上验证，且物理验证仅基于单台双臂机器人，缺乏多机型泛化数据。",
+      "verify_after_72h_question": "Harness^2 自动生成的代码在跨机型（如从双臂到多足）的迁移成功率是多少？"
+    },
+    {
+      "id": "C-005",
+      "domain": "具身智能与精细操作",
+      "claim": "RoboPSer 通过模型到策略的细化，实现了跨 10 项转笔任务的可靠执行。",
+      "evidence_grade": "B",
+      "source_url": "https://arxiv.org/abs/2611.41908v1",
+      "limitations": "存在计算延迟和物理模拟误差，在真实物理世界中面对极高频摩擦力变换（如快速转笔）或非刚体时仍有 10%-20% 的性能退化或失败概率。",
+      "verify_after_72h_question": "RoboPSer 在真实物理高频接触场景下的 10%-20% 性能退化能否通过在线力矩反馈进一步收敛？"
+    },
+    {
+      "id": "C-006",
+      "domain": "生物计算与神经动力学",
+      "claim": "离散霍奇理论可用于识别脑网络中的涡流动力学特征。",
+      "evidence_grade": "B",
+      "source_url": "https://arxiv.org/abs/2611.41630v1",
+      "limitations": "目前主要基于模拟数据和回顾性 fMRI，缺乏实时预测验证。",
+      "verify_after_72h_question": "离散霍奇理论识别的脑网络涡流动力学特征是否在前瞻性实时神经调控任务中具备可重复性？"
+    },
+    {
+      "id": "C-007",
+      "domain": "安全、治理与材料工程",
+      "claim": "新型金属泡沫在汽车碰撞仿真中可降低 94% 的撞击烈度，相比传统结构显著提升电池保护效能。",
+      "evidence_grade": "D",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261130004225.htm",
+      "limitations": "基于模拟数据，在大规模车架工业量产中的成本效益比与性能一致性尚未经过工业界验证。",
+      "verify_after_72h_question": "该新型金属泡沫是否已披露实车或台架物理碰撞测试的吸能实测对比数据？"
+    },
+    {
+      "id": "C-008",
+      "domain": "安全、治理与材料工程",
+      "claim": "监管机构必须在 AI 发布后进行持续测试，以应对不断演化的越狱攻击与衍生风险。",
+      "evidence_grade": "A",
+      "source_url": "https://www.nature.com/articles/d41586-026-03910-6",
+      "limitations": "属于监管策略评论观点，持续测试的具体技术审计标准与跨模态隐蔽语义微扰检测瓶颈尚待落地机制支撑。",
+      "verify_after_72h_question": "主流监管机构是否针对发布后持续测试发布了可执行的多模态越狱基准评测协议？"
+    }
+  ],
+  "topic_deltas": [
+    {
+      "topic_id": "T-001",
+      "previous_stage": "平面细胞培养与传统局部学习规则",
+      "new_stage": "实验室原型向多细胞集成演进",
+      "evidence_summary": "从平面培养向 3D 碳硅混合架构跨越，普林斯顿构建 3D 活体脑细胞计算机原型实现模式信号分类 [D]；算法端 STPx e-prop 在延迟任务中逼近 BPTT 准确率 [B]。"
+    },
+    {
+      "topic_id": "T-005",
+      "previous_stage": "纯软件级维度优化与基础 VLM 规划",
+      "new_stage": "算法优化向硬件感知与具身工程演进",
+      "evidence_summary": "Muon 在算子范数下建立矩阵级复杂度优势 [B]；Harness^2 引入 VLM 辅助代码生成脚手架将精细操作成功率提升至 69.0% [B]。"
+    }
+  ],
+  "new_candidate_topics": [
+    {
+      "title": "多模态 AI 发布后持续监管测试与自监督越狱防御",
+      "domain": "AI 安全与治理",
+      "rationale": "Nature 评论提出对已发布 AI 进行持续测试以应对演化风险 [A]，同时 SelfGuard 提出仅利用良性数据进行自监督偏差建模以识别多模态越狱攻击 [B]，构成从技术防御到治理闭环的新交叉方向。"
+    },
+    {
+      "title": "视频先验物理化与高频接触精细操作 Sim2Real",
+      "domain": "具身智能与机器人",
+      "rationale": "Art2Sim 将单目视频先验转化为人形机器人铰接物体交互技能，RoboPSer 在 10 项转笔任务中实现模型到策略细化 [B]，聚焦解决非刚体与高频摩擦下的 10%-20% 真实世界性能退化难题。"
+    }
+  ],
+  "pipeline_audit": {
+    "date": "2026-12-01",
+    "review_passed": false,
+    "raw_items_collected": 25,
+    "review_rounds": [
+      {
+        "round": 1,
+        "deterministic": {
+          "passed": true,
+          "urls_checked": 25,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
+        },
+        "peer_review": {
+          "verdict": "REJECT",
+          "issues": [
+            "RL-004 Violation: The audio script contains Markdown bolding syntax (**), which is explicitly prohibited by the rule '不得包含原始 URL 或 Markdown 标记'.",
+            "Evidence Grading Inaccuracy: ScienceDaily press releases (e.g., Princeton bio-computer, Metal foam) are mislabeled as Grade [B]. Per the rubrics, Grade [B] is reserved for preprints and open-source projects with code; press releases of lab prototypes should be Grade [C] or [D].",
+            "Integrity Error: The 'Second Track' (Audio Script) is truncated mid-sentence ('...直接用'), failing the consistency and completeness check.",
+            "Methodology Checklist: While risks are disclosed in the text, the audio script's truncation prevents a full assessment of whether it 'weakened' the limitations as specified in RL-004."
+          ],
+          "score": 76
+        }
+      },
+      {
+        "round": 2,
+        "deterministic": {
+          "passed": true,
+          "urls_checked": 10,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
+        },
+        "peer_review": {
+          "verdict": "REJECT",
+          "issues": [
+            "违反 RL-003（强制方法学局限披露）：第一轨第 3 板块（具身智能与精细操作）、第 4 板块（脑网络动力学）和第 5 板块（材料科学与安全工程）完全缺失方法学局限与工程约束披露，未列出样本量、物理/算力瓶颈及安全或商业可行性约束；第 1、2 板块亦未披露样本量。",
+            "违反 RL-004（音频去语法与防失真）：第二轨音频口播稿多处弱化主文稿风险并存在跨尺度外推，包括省略 STPx e-prop 在通用视觉任务上的精度赤字、完全省略 Muon 理论依赖正定性假设及尚待大规模实证的局限并夸大为“训练速度会再次提速”、将活体细胞芯片描述为“不是简单的实验室展示”，以及在主文稿未提及的情况下将脑网络霍奇涡流外推为“未来可能会成为精神疾病诊断的新标杆”（同时触及 RL-002）。",
+            "证据分级不准确：第一轨第 1、5 板块及第三轨将科普新闻稿来源 ScienceDaily 标注为 [C] 级（该级别定义为头部企业官方披露实测/出货数据或行业联盟正式白皮书），不符合分级标准。",
+            "三轨一致性与 RL-001 违规（第三轨 Agent 数据不完整且含无源实体）：第三轨 updated_topics_count 标注为 6，但 atomic_claims 仅覆盖 3 条（遗漏第 3、4、5 板块核心结论），topic_evolution 仅包含 3 项且 T-003 出现主文稿完全未提及且无 URL 锚定的“MasterMSM 与 BioIR”；source_quality_stats（0.72/0.20/0.08 且含 nature_news_context）与实际 10 条引文构成（8 条 arXiv、2 条 ScienceDaily）不符。"
+          ],
+          "score": 45
+        }
+      },
+      {
+        "round": 3,
+        "deterministic": {
+          "passed": true,
+          "urls_checked": 8,
+          "broken_urls": [],
+          "protected_urls": [],
+          "violations": []
+        },
+        "peer_review": {
+          "verdict": "REJECT",
+          "issues": [
+            "违反 RL-001（零无源断言）：第 2.III 节的 Art2Sim（含“10%-20% 性能退化”定量结论）与第 2.IV 节的 SelfGuard 均未提供任何原始 URL 锚定。",
+            "证据分级规范缺失：第 2.I 节（普林斯顿活体脑细胞计算机）与第 2.IV 节（金属泡沫仿真）均标注为 [D] 级，但未按 rubrics 要求显式标注“待证”。",
+            "数据自洽性错误：第 2.I 节核心机制称 STPx e-prop 准确率为“0.95 vs 0.96（BPTT）”，音频稿与 Agent JSON 亦为 0.95，但同节实证对比却写成“达到 0.96 准确率”。",
+            "违反 RL-004（音频去语法与防失真）：音频口播稿中仍包含 Markdown 加粗标记（如 **（开场）**）及非口语符号（Harness^2）；且口播稿漏掉了 Harness^2 仅在单台双臂机器人验证、Muon 在稀疏梯度场景失效等关键局限，并将主文稿中 Art2Sim 的退化问题混同于转笔研究（RoboPSer）。",
+            "违反三轨一致性与完整度要求：第 4 节 Agent JSON 遗漏了主文稿中的 RoboPSer、Art2Sim、SelfGuard 与 Nature 评论条目（导致 source_quality_stats 中的 nature_news: 0.16 与 atomic_claims 实际收录情况不符），却凭空新增了主文稿及音频中均未提及的“离散霍奇理论（2611.41630v1）”。",
+            "方法学局限披露不够完整（RL-003）：第 2.II 节未披露算力/显存等物理瓶颈，第 2.I 节与第 2.IV 节未明确给出关键实验的精确样本量约束。"
+          ],
+          "score": 48
+        }
+      }
+    ],
+    "models": {
+      "producer": "gemini/gemini-4-hydrogen",
+      "peer_reviewer": "gemini/gemini-4-hydrogen"
+    }
+  }
+}
