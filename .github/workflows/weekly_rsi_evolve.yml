@@ -1,9 +1,7 @@
 name: Weekly RSI Meta-Evolution
 
 on:
-  schedule:
-    # UTC 周日 12:00 = 北京/新加坡时间 周日 20:00
-    - cron: '0 12 * * 0'
+  # 定时触发已于 2026-12-02 移除：周度自进化已停用，本工作流仅保留手动触发备查。
   workflow_dispatch:
 
 permissions:

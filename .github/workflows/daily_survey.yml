@@ -1,9 +1,7 @@
 name: Daily Frontier Survey & Tri-Track Production
 
 on:
-  schedule:
-    # UTC 23:00 = 北京/新加坡时间 (UTC+8) 次日 07:00
-    - cron: '0 23 * * *'
+  # 定时触发已于 2026-12-02 移除：生产改由本机 parallax-daily 定时任务执行，本工作流仅保留手动触发备查。
   workflow_dispatch:
     inputs:
       lookback_hours:
