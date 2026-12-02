@@ -1,0 +1,45 @@
+# Parallax 本机版信源池（2026-11-30 扩容版）
+# 窗口: 前一自然日 (Asia/Shanghai)。去重: URL + 归一化标题, 窗口 3 天。
+# 分级按论断而非信源: 原始论文/官方文档=A, 机构报道=B, 二手/项目自述=C, 推测=D(只进锚点)
+
+arxiv:
+  categories: [cs.AI, cs.LG, cs.CL, cs.RO, q-bio.BM, q-bio.NC, cond-mat.mtrl-sci, physics.med-ph]
+  per_category: 8
+
+preprints_rss:
+  - name: bioRxiv
+    url: https://connect.biorxiv.org/biorxiv_xml.php?subject=all
+  - name: medRxiv
+    url: https://connect.medrxiv.org/medrxiv_xml.php?subject=all
+
+journals_rss:
+  - name: Nature
+    url: https://www.nature.com/nature.rss
+  - name: Science
+    url: https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science
+  - name: Nature Machine Intelligence
+    url: https://www.nature.com/natmachintell.rss
+
+official_blogs_rss:
+  - name: Google DeepMind
+    url: https://deepmind.google/blog/rss.xml
+  - name: OpenAI
+    url: https://openai.com/news/rss.xml
+  - name: Anthropic
+    url: https://www.anthropic.com/news/rss.xml
+  - name: NVIDIA Technical Blog
+    url: https://developer.nvidia.com/blog/feed/
+  - name: MIT News - AI
+    url: https://news.mit.edu/rss/topic/artificial-intelligence
+
+github:
+  topics: [llm, agents, robotics, brain-computer-interface, battery, materials]
+  pushed_within_days: 1        # 前一自然日有推送
+  per_topic: 5
+  sort: stars
+
+pool_rules:
+  min_items: 10                # 不足则扩窗到 72h 并告警, 仍不足只出地图版
+  deep_min_primary_sources: 2  # 深讲门槛: >=2 一手源
+  deep_min_counter_sources: 1  #        + >=1 反方/局限源
+  dedup_days: 3
