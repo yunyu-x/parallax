@@ -136,7 +136,11 @@ def finalize(date_str: str, workdir: Path, docs_dir: Path) -> dict:
     tts_local.to_site_mp3(audio, site_mp3)
     report = (workdir / "report.md").read_text(encoding="utf-8") \
         if (workdir / "report.md").exists() else script
-    pub.publish(date_str, site_mp3, report, docs_dir)
+    plan_f = workdir / "plan.json"
+    overview_md = ""
+    if plan_f.exists():
+        overview_md = json.loads(plan_f.read_text(encoding="utf-8")).get("overview_md", "")
+    pub.publish(date_str, site_mp3, report, docs_dir, overview_md=overview_md)
     for claim in adj.get("new_anchors", []):
         ms.add_anchor(claim, date_str)
     quota.log_usage({"event": "published", "date": date_str, **info})

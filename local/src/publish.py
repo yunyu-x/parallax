@@ -150,10 +150,11 @@ def _render_index_and_feed(docs: Path, base_url: str):
         else:
             player = ('<p class="archived">本期音频已超过 7 天滚动保留期，仅提供文字稿。</p>'
                       f'<div class="links"><a href="episodes/{e["date"]}/report.html">阅读文稿</a></div>')
+        sum_src = e.get("overview_text") or e.get("summary", "")
         cards.append(
             f'<section class="card"><div class="date">{e["date"]}{badge}</div>'
             f'<h2>前沿科技每日综述 · {e["date"]}</h2>'
-            f'<p class="sum">{html.escape(e.get("summary", "")[:220])}…</p>{player}</section>')
+            f'<p class="sum">{html.escape(sum_src[:260])}</p>{player}</section>')
     body = ('<header class="site"><h1>Parallax · 前沿科技每日综述</h1>'
             '<p>每天一期，约 20 分钟。由浅入深，讲清前沿科技的来龙去脉与证据边界。</p></header>'
             + "".join(cards)
@@ -212,16 +213,21 @@ def render_all_episode_pages(docs: Path):
 
 
 def publish(date_str: str, audio_mp3, report_md: str, docs_dir,
-            base_url: str = "https://yunyu-x.github.io/parallax") -> Path:
+            base_url: str = "https://yunyu-x.github.io/parallax",
+            overview_md: str = "") -> Path:
     docs = Path(docs_dir)
     ep = docs / "episodes" / date_str
     ep.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(audio_mp3, ep / "audio_briefing.mp3")
+    if overview_md:
+        report_md = overview_md.rstrip() + "\n\n---\n\n" + report_md
     (ep / "report.md").write_text(report_md, encoding="utf-8")
     summary = re.sub(r"\s+", " ", report_md).strip()[:400]
     meta = {"date": date_str, "mp3_rel": f"episodes/{date_str}/audio_briefing.mp3",
             "size": (ep / "audio_briefing.mp3").stat().st_size,
             "summary": summary, "has_report": True}
+    if overview_md:
+        meta["overview_text"] = re.sub(r"[#>*`\-]", "", re.sub(r"\s+", " ", overview_md)).strip()[:400]
     (ep / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     render_episode_page(docs, date_str)
     _prune_old_audio(docs)
