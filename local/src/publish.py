@@ -1,114 +1,233 @@
-#!/usr/bin/env python3
-"""Publisher: render the GitHub Pages podcast site into docs/.
+"""Publish one episode to the local docs/ tree (GitHub Pages source).
 
-Rules (2026-11-30): audio retained on a rolling 7-day cycle; reports are
-permanent. The publish gate lives in run_daily: this module is only called
-after review PASS + audio QC PASS (audit fix #7 - a rejected episode must
-never reach the site).
+Writes episodes/<date>/report.md + report.html (styled, UTF-8) +
+audio_briefing.mp3 + meta.json, regenerates index.html and feed.xml,
+and prunes audio older than AUDIO_KEEP_DAYS (text is kept forever).
+The actual git push goes through the custom.github-parallax connector
+helper, not from here.
 """
 from __future__ import annotations
 
 import html
 import json
+import re
 import shutil
-from email.utils import format_datetime
+from datetime import date
 from pathlib import Path
-import datetime as dt
 
 AUDIO_KEEP_DAYS = 7
-BASE_URL = "https://yunyu-x.github.io/parallax"
+
+CSS = """
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1c1a17;--muted:#6f6a61;--line:#e5e0d5;--accent:#b3541e;--accent-soft:#f3e2d3}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
+header.site p{margin:0;color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 20px}
+.card .date{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.08em}
+.card .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 10px;font-size:12px;margin-left:8px;vertical-align:1px}
+.card h2{font-size:21px;margin:8px 0 10px;line-height:1.45}
+.card p.sum{color:var(--muted);font-size:15px;margin:0 0 14px}
+.card audio{width:100%;margin:2px 0 10px}
+.card .links a{color:var(--accent);text-decoration:none;font-size:14px;margin-right:18px}
+.card .links a:hover{text-decoration:underline}
+.card .archived{color:var(--muted);font-size:14px}
+article.report{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 30px 12px}
+article.report h1{font-size:25px;line-height:1.4;margin:0 0 18px}
+article.report h2{font-size:20px;margin:26px 0 8px}
+article.report h3{font-size:17px;margin:20px 0 6px}
+article.report p{margin:0 0 14px;font-size:16px}
+article.report blockquote{margin:0 0 14px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+article.report blockquote p{margin:0}
+article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
+.back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
+footer a{color:var(--accent);text-decoration:none}
+"""
 
 
-def prune_old_audio(episodes_root, keep_days=AUDIO_KEEP_DAYS):
-    dirs = sorted([d for d in episodes_root.iterdir() if d.is_dir()],
-                  reverse=True)
-    for old in dirs[keep_days:]:
-        mp3 = old / "audio_briefing.mp3"
-        if mp3.exists():
-            mp3.unlink()
-            meta_f = old / "meta.json"
-            if meta_f.exists():
-                meta = json.loads(meta_f.read_text(encoding="utf-8"))
-                meta["mp3_rel"] = ""
-                meta["archived"] = True
-                meta_f.write_text(json.dumps(meta, ensure_ascii=False,
-                                             indent=2), encoding="utf-8")
+def _inline_md(text: str) -> str:
+    text = html.escape(text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    return text
 
 
-def publish(date_str, audio_path, report_md, docs_dir):
-    docs_dir = Path(docs_dir)
-    ep_dir = docs_dir / "episodes" / date_str
-    ep_dir.mkdir(parents=True, exist_ok=True)
-    has_audio = False
-    size = 0
-    if audio_path and Path(audio_path).exists():
-        shutil.copy2(audio_path, ep_dir / "audio_briefing.mp3")
-        has_audio = True
-        size = (ep_dir / "audio_briefing.mp3").stat().st_size
-    (ep_dir / "report.md").write_text(report_md, encoding="utf-8")
-    lines = [ln.strip() for ln in report_md.splitlines() if ln.strip()]
-    meta = {"date": date_str,
-            "mp3_rel": f"episodes/{date_str}/audio_briefing.mp3" if has_audio else "",
-            "size": size,
-            "summary": " ".join(lines[:6])[:320]}
-    (ep_dir / "meta.json").write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    prune_old_audio(docs_dir / "episodes")
-    _render_index_and_feed(docs_dir)
-    return ep_dir
+def md_to_html(md: str) -> str:
+    out, para, quote, lst = [], [], [], None
 
+    def flush_para():
+        if para:
+            out.append("<p>" + _inline_md("".join(para)) + "</p>")
+            para.clear()
 
-def _episodes(docs_dir):
-    root = docs_dir / "episodes"
-    eps = []
-    if not root.exists():
-        return eps
-    for d in sorted(root.iterdir(), reverse=True):
-        if not d.is_dir():
+    def flush_quote():
+        if quote:
+            out.append("<blockquote><p>" + _inline_md("".join(quote)) + "</p></blockquote>")
+            quote.clear()
+
+    def flush_list():
+        nonlocal lst
+        if lst:
+            tag, items = lst
+            out.append(f"<{tag}>" + "".join(f"<li>{_inline_md(i)}</li>" for i in items) + f"</{tag}>")
+            lst = None
+
+    for raw in md.splitlines():
+        line = raw.strip()
+        if not line:
+            flush_para(); flush_quote(); flush_list(); continue
+        m = re.match(r"^(#{1,4})\s+(.*)$", line)
+        if m:
+            flush_para(); flush_quote(); flush_list()
+            out.append(f"<h{len(m.group(1))}>{_inline_md(m.group(2))}</h{len(m.group(1))}>")
             continue
+        if line in ("---", "***"):
+            flush_para(); flush_quote(); flush_list()
+            out.append("<hr>")
+            continue
+        if line.startswith(">"):
+            flush_para(); flush_list()
+            quote.append(line.lstrip("> ").strip())
+            continue
+        m = re.match(r"^[-*]\s+(.*)$", line)
+        if m:
+            flush_para(); flush_quote()
+            if not lst or lst[0] != "ul":
+                flush_list(); lst = ("ul", [])
+            lst[1].append(m.group(1))
+            continue
+        m = re.match(r"^\d+[.、]\s+(.*)$", line)
+        if m:
+            flush_para(); flush_quote()
+            if not lst or lst[0] != "ol":
+                flush_list(); lst = ("ol", [])
+            lst[1].append(m.group(1))
+            continue
+        flush_quote(); flush_list()
+        para.append(line)
+    flush_para(); flush_quote(); flush_list()
+    return "\n".join(out)
+
+
+def _page(title: str, body: str) -> str:
+    return ("<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+            f"<title>{html.escape(title)}</title>\n<style>{CSS}</style>\n</head>\n"
+            f"<body>\n<div class=\"wrap\">\n{body}\n</div>\n</body>\n</html>\n")
+
+
+def _episodes(docs: Path):
+    eps = []
+    ep_dir = docs / "episodes"
+    if not ep_dir.exists():
+        return eps
+    for d in sorted(ep_dir.iterdir(), reverse=True):
         meta_f = d / "meta.json"
-        ep = (json.loads(meta_f.read_text(encoding="utf-8"))
-              if meta_f.exists() else {"date": d.name, "summary": ""})
+        if not meta_f.exists():
+            continue
+        meta = json.loads(meta_f.read_text(encoding="utf-8"))
         mp3 = d / "audio_briefing.mp3"
-        ep["mp3_rel"] = f"episodes/{d.name}/audio_briefing.mp3" if mp3.exists() else ""
-        ep["size"] = mp3.stat().st_size if mp3.exists() else 0
-        eps.append(ep)
+        meta["mp3_rel"] = f"episodes/{d.name}/audio_briefing.mp3" if mp3.exists() else None
+        meta["size"] = mp3.stat().st_size if mp3.exists() else meta.get("size", 0)
+        eps.append(meta)
     return eps
 
 
-def _render_index_and_feed(docs_dir):
-    eps = _episodes(docs_dir)
+def _render_index_and_feed(docs: Path, base_url: str):
+    eps = _episodes(docs)
     cards = []
-    for i, ep in enumerate(eps):
+    for i, e in enumerate(eps):
         badge = '<span class="badge">最新一期</span>' if i == 0 else ""
-        audio = (f'<audio controls preload="metadata" src="{html.escape(ep["mp3_rel"])}"></audio>'
-                 if ep.get("mp3_rel") else
-                 '<p class="summary">（音频已超过 7 天滚动保留期，文稿永久保留）</p>')
+        if e.get("mp3_rel"):
+            player = (f'<audio controls preload="none" src="{e["mp3_rel"]}"></audio>'
+                      f'<div class="links"><a href="{e["mp3_rel"]}">下载音频</a>'
+                      f'<a href="episodes/{e["date"]}/report.html">阅读文稿</a></div>')
+        else:
+            player = ('<p class="archived">本期音频已超过 7 天滚动保留期，仅提供文字稿。</p>'
+                      f'<div class="links"><a href="episodes/{e["date"]}/report.html">阅读文稿</a></div>')
         cards.append(
-            f'<article class="card"><div class="meta"><span>{ep["date"]}</span>{badge}</div>'
-            f'<h2>前沿科技每日综述 · {ep["date"]}</h2>'
-            f'<p class="summary">{html.escape(ep.get("summary", ""))}</p>{audio}</article>')
-    page = ("<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
-            "<title>Parallax · 前沿科技每日播客</title></head><body>"
-            "<h1>Parallax · 前沿科技每日播客与文稿</h1>"
-            "<p>每日 07:00 更新 · 音频滚动保留 7 天 · 文稿永久</p>"
-            + "".join(cards) + "</body></html>")
-    (docs_dir / "index.html").write_text(page, encoding="utf-8")
+            f'<section class="card"><div class="date">{e["date"]}{badge}</div>'
+            f'<h2>前沿科技每日综述 · {e["date"]}</h2>'
+            f'<p class="sum">{html.escape(e.get("summary", "")[:220])}…</p>{player}</section>')
+    body = ('<header class="site"><h1>Parallax · 前沿科技每日综述</h1>'
+            '<p>每天一期，约 20 分钟。由浅入深，讲清前沿科技的来龙去脉与证据边界。</p></header>'
+            + "".join(cards)
+            + '<footer>音频滚动保留 7 天，文稿永久保留 · <a href="feed.xml">RSS 订阅</a></footer>')
+    (docs / "index.html").write_text(_page("Parallax · 前沿科技每日综述", body), encoding="utf-8")
     items = []
-    for ep in eps:
-        if not ep.get("mp3_rel"):
+    for e in eps:
+        if not e.get("mp3_rel"):
             continue
-        pub = dt.datetime.strptime(ep["date"], "%Y-%m-%d").replace(
-            hour=7, tzinfo=dt.timezone(dt.timedelta(hours=8)))
         items.append(
-            f"<item><title>前沿科技每日综述 · {ep['date']}</title>"
-            f"<description>{html.escape(ep.get('summary', ''))}</description>"
-            f"<pubDate>{format_datetime(pub)}</pubDate>"
-            f"<guid isPermaLink=\"false\">parallax-{ep['date']}</guid>"
-            f"<enclosure url=\"{BASE_URL}/{ep['mp3_rel']}\" length=\"{ep['size']}\" "
-            "type=\"audio/mpeg\"/></item>")
-    feed = ('<?xml version="1.0" encoding="UTF-8"?>'
-            '<rss version="2.0"><channel><title>Parallax · 前沿科技每日播客</title>'
-            f"<link>{BASE_URL}</link><language>zh-cn</language>"
-            + "".join(items) + "</channel></rss>")
-    (docs_dir / "feed.xml").write_text(feed, encoding="utf-8")
+            "<item>"
+            f"<title>前沿科技每日综述 {e['date']}</title>"
+            f"<link>{base_url}/</link>"
+            f"<guid>{base_url}/{e['mp3_rel']}</guid>"
+            f"<pubDate>{e['date']}T07:00:00+08:00</pubDate>"
+            f"<description>{html.escape(e.get('summary', '')[:300])}</description>"
+            f'<enclosure url="{base_url}/{e["mp3_rel"]}" length="{e.get("size", 0)}" type="audio/mpeg"/>'
+            "</item>")
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0"><channel>'
+            "<title>Parallax 前沿科技每日综述</title>"
+            f"<link>{base_url}/</link>"
+            "<language>zh-CN</language>"
+            + "".join(items) +
+            "</channel></rss>\n")
+    (docs / "feed.xml").write_text(feed, encoding="utf-8")
+
+
+def _prune_old_audio(docs: Path):
+    eps = _episodes(docs)
+    for e in eps[AUDIO_KEEP_DAYS:]:
+        mp3 = docs / e["mp3_rel"] if e.get("mp3_rel") else None
+        if mp3 and mp3.exists():
+            mp3.unlink()
+            meta_f = docs / "episodes" / e["date"] / "meta.json"
+            meta = json.loads(meta_f.read_text(encoding="utf-8"))
+            meta["mp3_rel"] = None
+            meta["audio_archived"] = True
+            meta_f.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def render_episode_page(docs: Path, date_str: str):
+    ep = docs / "episodes" / date_str
+    md = (ep / "report.md").read_text(encoding="utf-8")
+    body = (f'<article class="report">{md_to_html(md)}</article>'
+            '<a class="back" href="../../index.html">← 返回全部期次</a>')
+    (ep / "report.html").write_text(_page(f"前沿科技每日综述 · {date_str}", body), encoding="utf-8")
+
+
+def render_all_episode_pages(docs: Path):
+    ep_dir = docs / "episodes"
+    if ep_dir.exists():
+        for d in ep_dir.iterdir():
+            if (d / "report.md").exists():
+                render_episode_page(docs, d.name)
+
+
+def publish(date_str: str, audio_mp3, report_md: str, docs_dir,
+            base_url: str = "https://yunyu-x.github.io/parallax") -> Path:
+    docs = Path(docs_dir)
+    ep = docs / "episodes" / date_str
+    ep.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(audio_mp3, ep / "audio_briefing.mp3")
+    (ep / "report.md").write_text(report_md, encoding="utf-8")
+    summary = re.sub(r"\s+", " ", report_md).strip()[:400]
+    meta = {"date": date_str, "mp3_rel": f"episodes/{date_str}/audio_briefing.mp3",
+            "size": (ep / "audio_briefing.mp3").stat().st_size,
+            "summary": summary, "has_report": True}
+    (ep / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    render_episode_page(docs, date_str)
+    _prune_old_audio(docs)
+    _render_index_and_feed(docs, base_url)
+    return ep
+
+
+if __name__ == "__main__":
+    print("publish module ok, AUDIO_KEEP_DAYS =", AUDIO_KEEP_DAYS, "| today:", date.today())

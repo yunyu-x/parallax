@@ -1,110 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>前沿科技每日学术综述 · 2026-11-28</title>
-  <style>
-    :root { color-scheme: dark; --bg: #0b0f17; --card: #131a26; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 72px; }
-    .topbar { position: sticky; top: 0; background: rgba(11,15,23,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #222c3c; padding: 12px 0; margin-bottom: 24px; z-index: 10; }
-    .back { color: var(--accent); text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 8px; }
-    audio { width: 100%; }
-    article { background: var(--card); border: 1px solid #222c3c; border-radius: 14px; padding: 24px; }
-    h1 { font-size: 1.5rem; margin-top: 0; }
-    h2 { font-size: 1.2rem; margin-top: 26px; color: #79c0ff; border-bottom: 1px solid #222c3c; padding-bottom: 6px; }
-    h3 { font-size: 1.05rem; margin-top: 18px; }
-    a { color: var(--accent); }
-    code { background: #1c2433; padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 8px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前沿科技每日综述 · 2026-11-28</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1c1a17;--muted:#6f6a61;--line:#e5e0d5;--accent:#b3541e;--accent-soft:#f3e2d3}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
+header.site p{margin:0;color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 20px}
+.card .date{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.08em}
+.card .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 10px;font-size:12px;margin-left:8px;vertical-align:1px}
+.card h2{font-size:21px;margin:8px 0 10px;line-height:1.45}
+.card p.sum{color:var(--muted);font-size:15px;margin:0 0 14px}
+.card audio{width:100%;margin:2px 0 10px}
+.card .links a{color:var(--accent);text-decoration:none;font-size:14px;margin-right:18px}
+.card .links a:hover{text-decoration:underline}
+.card .archived{color:var(--muted);font-size:14px}
+article.report{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 30px 12px}
+article.report h1{font-size:25px;line-height:1.4;margin:0 0 18px}
+article.report h2{font-size:20px;margin:26px 0 8px}
+article.report h3{font-size:17px;margin:20px 0 6px}
+article.report p{margin:0 0 14px;font-size:16px}
+article.report blockquote{margin:0 0 14px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+article.report blockquote p{margin:0}
+article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
+.back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
+footer a{color:var(--accent);text-decoration:none}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="../../index.html">← 返回 Parallax 历史播客与文稿目录</a>
-      <audio controls preload="none" src="https://github.com/yunyu-x/parallax/releases/download/daily-2026-11-28/audio_briefing.mp3"></audio>
-    </div>
-    <article>
-      <h1>前沿科技每日学术综述 (2026-11-28)</h1>
-<p>---</p>
+<div class="wrap">
+<article class="report"><h1>前沿科技每日学术综述 (2026-11-28)</h1>
+<hr>
 <h2>轨道一：给人看的文稿（Human Report）</h2>
 <h3>1. 核心命题</h3>
 <p>当前前沿科学与底层算力基础设施的演进正经历双向收敛：在微观物理尺度，非阿贝尔拓扑物态与束缚纠缠理论的边界推进，正在重塑容错量子信息处理与自旋电子学底座；在系统与智能尺度，物理AI（Physical AI）、脑机交互（BCI）与自主科学智能体（AI for Science）正从单点算法验证加速转向多维工程化基座沉降与开环/闭环评测标准化。</p>
-<p>---</p>
+<hr>
 <h3>2. 领域机制与实证对比</h3>
-<p>#### 2.1 量子容错、拓扑态与低损耗物理底座 (对应课题 T-006)</p>
-<ul>
-<li><strong>机制关联</strong>：</li>
-</ul>
-<p>量子信息基础理论与强关联多体系统的微观调制取得了数项决定性数学与唯象机制进展。在量子纠缠理论中，长期悬而未决的“负部分转置（NPT）束缚纠缠态存在性”得到构造性数学证明：针对 $\mathbb{C}^8 \otimes \mathbb{C}^8$ 维度的 Werner 态，理论证实其在具有负部分转置的同时无法通过任何 LOCC（局域操作与经典通信）协议提纯出纠缠态，两比特输出保真度在可分操作下严格受限于 $(1+\sqrt{2})/4 \approx 0.604$。这从数学上终结了纠缠可提纯性的加和性假说 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34921v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34921v1</a>）。在连续能谱尺度，真空三明治 Rényi 互信息（SRMI）被精确映射至拓扑流形 $\#^{n-1}(S^1 \times S^{d-1})$ 上的共形场论（CFT）配分函数，证明了 $n=2$ 时热配分函数构成冯·诺依曼互信息的严格上限 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34922v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34922v1</a>）。</p>
-<p>在拓扑物相与低损耗半导体界面，莫尔超晶格与几何晶格堆叠机制打破了传统能带受限态：在扭转过渡金属硫族化合物（TMD）双层体系（如扭转 $\mathrm{MoTe}_2/\mathrm{WSe}_2$）中，自旋-电荷分离的自旋子背景与移动空穴相互作用，引起非对称能带扭曲并关闭全局间接带隙，却在宽参数域内稳定了陈数 $C = \pm 1$ 的拓扑陈金属态（Chern metal），构筑了纯电子强关联耗散反常霍尔效应的唯象模型 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34780v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34780v1</a>）；在 3R-$\mathrm{MoS}_2$ 同质双层中，菱方堆叠打破了空间反演对称性，通过相干量子干涉成功“点亮”了自旋异态（spin-unlike）1s 与奇宇称 2p 激子态 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34900v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34900v1</a>）。在交替磁体（Altermagnets）界面全反射过程中，费米面各向异性产生的内禀轨道力矩在不依赖自旋轨道耦合的条件下，引起相反自旋通道的横向空间剥离 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34665v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34665v1</a>）。</p>
-<p>此外，在声子动力学高通量计算层面，通过将非对角超胞 Commensurate $\mathbf{q}$-点选取映射为集合覆盖问题（Set Covers），数学证明了最小化晶格超胞集合的最优解，大幅削减了从 Hellmann-Feynman 力计算力常数矩阵的开销 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34638v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34638v1</a>）。在非破坏性表征方面，基于精确三层传输矩阵分析的太赫兹时域光谱技术，实现了对碲（Te）保护层下外延 $\mathrm{Bi}_2\mathrm{Te}_3$ 薄膜的无损透射测量，测定 25 nm 保护层在 0.2–1.5 THz 频段具备 $1.00(4)$ 的光学透过率，为易氧化拓扑绝缘体的物理测量奠定了基准 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34847v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34847v1</a>）。</p>
-<ul>
-<li><strong>实证数据对比</strong>：</li>
-</ul>
-<p>| 体系 / 技术 | 核心参数指标 | 基准 / 对照组表现 | 物理/工程增益 | 证据级别与信源 |</p>
-<p>| :--- | :--- | :--- | :--- | :--- |</p>
-<p>| <strong>Werner 态 $\mathbb{C}^8 \otimes \mathbb{C}^8$ 纠缠提纯</strong> | 贝尔态最大输出保真度：$(1+\sqrt{2})/4 \approx 0.604$ | 自由纠缠态理论上限：$1.0$ | 证明 NPT 束缚纠缠存在，终结加和性猜想 | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34921v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34921v1</a> |</p>
-<p>| <strong>相干辐射自旋态 (CRSS) 临界计量</strong> | 参数估计误差标度：$\sim N^{-2/3}$ | 标准量子极限 (SQL)：$N^{-1/2}$ | 证明利用量子噪声抑制可跨越海森堡标度区域 | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34916v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34916v1</a> |</p>
-<p>| <strong>量子客观性热力学成本</strong> | 记录功耗标度：$W \ge R k_{\mathrm{B}} T \ln 2 (1-\delta) H(\varepsilon)$ | 经典朗道尔单比特极限：$k_{\mathrm{B}} T \ln 2$ | 给出量子测量记录冗余度 $R$ 的精确功耗约束 | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34909v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34909v1</a> |</p>
-<p>| <strong>Te 钝化层太赫兹透射测量</strong> | 透射振幅比：$1.00(4)$；90 nm 膜层透射分析偏差仅 3.6% | 传统破坏性去保护层接触测量 | 消除传统独立法布里-珀罗假说的多重反射误差 | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34847v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34847v1</a> |</p>
-<ul>
-<li><strong>方法学局限与工程约束</strong>：</li>
-</ul>
+<h4>2.1 量子容错、拓扑态与低损耗物理底座 (对应课题 T-006)</h4>
+<ul><li><strong>机制关联</strong>：</li></ul>
+<p>量子信息基础理论与强关联多体系统的微观调制取得了数项决定性数学与唯象机制进展。在量子纠缠理论中，长期悬而未决的“负部分转置（NPT）束缚纠缠态存在性”得到构造性数学证明：针对 $\mathbb{C}^8 \otimes \mathbb{C}^8$ 维度的 Werner 态，理论证实其在具有负部分转置的同时无法通过任何 LOCC（局域操作与经典通信）协议提纯出纠缠态，两比特输出保真度在可分操作下严格受限于 $(1+\sqrt{2})/4 \approx 0.604$。这从数学上终结了纠缠可提纯性的加和性假说 <code>[B]</code>（[arXiv:2611.34921v1](https://arxiv.org/abs/2611.34921v1)）。在连续能谱尺度，真空三明治 Rényi 互信息（SRMI）被精确映射至拓扑流形 $\#^{n-1}(S^1 \times S^{d-1})$ 上的共形场论（CFT）配分函数，证明了 $n=2$ 时热配分函数构成冯·诺依曼互信息的严格上限 <code>[B]</code>（[arXiv:2611.34922v1](https://arxiv.org/abs/2611.34922v1)）。</p>
+<p>在拓扑物相与低损耗半导体界面，莫尔超晶格与几何晶格堆叠机制打破了传统能带受限态：在扭转过渡金属硫族化合物（TMD）双层体系（如扭转 $\mathrm{MoTe}_2/\mathrm{WSe}_2$）中，自旋-电荷分离的自旋子背景与移动空穴相互作用，引起非对称能带扭曲并关闭全局间接带隙，却在宽参数域内稳定了陈数 $C = \pm 1$ 的拓扑陈金属态（Chern metal），构筑了纯电子强关联耗散反常霍尔效应的唯象模型 <code>[B]</code>（[arXiv:2611.34780v1](https://arxiv.org/abs/2611.34780v1)）；在 3R-$\mathrm{MoS}_2$ 同质双层中，菱方堆叠打破了空间反演对称性，通过相干量子干涉成功“点亮”了自旋异态（spin-unlike）1s 与奇宇称 2p 激子态 <code>[B]</code>（[arXiv:2611.34900v1](https://arxiv.org/abs/2611.34900v1)）。在交替磁体（Altermagnets）界面全反射过程中，费米面各向异性产生的内禀轨道力矩在不依赖自旋轨道耦合的条件下，引起相反自旋通道的横向空间剥离 <code>[B]</code>（[arXiv:2611.34665v1](https://arxiv.org/abs/2611.34665v1)）。</p>
+<p>此外，在声子动力学高通量计算层面，通过将非对角超胞 Commensurate $\mathbf{q}$-点选取映射为集合覆盖问题（Set Covers），数学证明了最小化晶格超胞集合的最优解，大幅削减了从 Hellmann-Feynman 力计算力常数矩阵的开销 <code>[B]</code>（[arXiv:2611.34638v1](https://arxiv.org/abs/2611.34638v1)）。在非破坏性表征方面，基于精确三层传输矩阵分析的太赫兹时域光谱技术，实现了对碲（Te）保护层下外延 $\mathrm{Bi}_2\mathrm{Te}_3$ 薄膜的无损透射测量，测定 25 nm 保护层在 0.2–1.5 THz 频段具备 $1.00(4)$ 的光学透过率，为易氧化拓扑绝缘体的物理测量奠定了基准 <code>[B]</code>（[arXiv:2611.34847v1](https://arxiv.org/abs/2611.34847v1)）。</p>
+<ul><li><strong>实证数据对比</strong>：</li></ul>
+<p>| 体系 / 技术 | 核心参数指标 | 基准 / 对照组表现 | 物理/工程增益 | 证据级别与信源 || :--- | :--- | :--- | :--- | :--- || <strong>Werner 态 $\mathbb{C}^8 \otimes \mathbb{C}^8$ 纠缠提纯</strong> | 贝尔态最大输出保真度：$(1+\sqrt{2})/4 \approx 0.604$ | 自由纠缠态理论上限：$1.0$ | 证明 NPT 束缚纠缠存在，终结加和性猜想 | <code>[B]</code> [arXiv:2611.34921v1](https://arxiv.org/abs/2611.34921v1) || <strong>相干辐射自旋态 (CRSS) 临界计量</strong> | 参数估计误差标度：$\sim N^{-2/3}$ | 标准量子极限 (SQL)：$N^{-1/2}$ | 证明利用量子噪声抑制可跨越海森堡标度区域 | <code>[B]</code> [arXiv:2611.34916v1](https://arxiv.org/abs/2611.34916v1) || <strong>量子客观性热力学成本</strong> | 记录功耗标度：$W \ge R k_{\mathrm{B}} T \ln 2 (1-\delta) H(\varepsilon)$ | 经典朗道尔单比特极限：$k_{\mathrm{B}} T \ln 2$ | 给出量子测量记录冗余度 $R$ 的精确功耗约束 | <code>[B]</code> [arXiv:2611.34909v1](https://arxiv.org/abs/2611.34909v1) || <strong>Te 钝化层太赫兹透射测量</strong> | 透射振幅比：$1.00(4)$；90 nm 膜层透射分析偏差仅 3.6% | 传统破坏性去保护层接触测量 | 消除传统独立法布里-珀罗假说的多重反射误差 | <code>[B]</code> [arXiv:2611.34847v1](https://arxiv.org/abs/2611.34847v1) |</p>
+<ul><li><strong>方法学局限与工程约束</strong>：</li></ul>
 <p>上述量子多体与拓扑理论目前主要依托二维纯净晶体材料（如 MBE 制备外延片）及解析场论模型。莫尔陈金属的稳定性极大依赖于扭转角精度的均一性；太赫兹三层反演在薄膜厚度低于极薄极限时截断误差显著增大；纠缠态提纯定理尚未推广至含非马尔可夫退相干噪声的开放量子系统。</p>
-<p>---</p>
-<p>#### 2.2 具身智能物理底座与海空遥感具身交互 (对应课题 T-005, T-002)</p>
-<ul>
-<li><strong>机制关联</strong>：</li>
-</ul>
-<p>具身智能（Physical AI）的演进正从二维视听感知跃迁至跨尺度物理世界交互与全状态空间控制。开源生态中，哈佛大学 CS249r 体系化公开了物理系统与大规模机器学习的软硬件栈 <code>[B]</code>（<a href="https://github.com/harvard-edge/cs249r_book" target="_blank" rel="noopener noreferrer">GitHub:cs249r_book</a>）；RLinf 提供了面向多智能体与物理具身强化的工业级统一分布式底座 <code>[B]</code>（<a href="https://github.com/RLinf/RLinf" target="_blank" rel="noopener noreferrer">GitHub:RLinf</a>）；中文社区亦形成了具身智能全生命周期认知索引 <code>[B]</code>（<a href="https://github.com/TianxingChen/Embodied-AI-Guide" target="_blank" rel="noopener noreferrer">GitHub:Embodied-AI-Guide</a>）。</p>
-<p>在海洋与遥感应用场景，环境真实性与高吞吐仿真的张力得到有效缓解：针对水动力学环境高保真模拟匮乏的瓶颈，数据驱动的仿真基准 OneOcean 统一了水深地形与流体潮汐场，构建支持 3–6 自由度（DoF）及 2–10 机器人协同的多层级海洋具身测试套件 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34925v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34925v1</a>）。在对地观测数据空间优化上，针对星载与边缘端“数据重力（Data Gravity）”吞吐瓶颈，TerraMind 架构验证了直接基于合成孔径雷达（SAR，Sentinel-1 GRD）压缩潜空间表征进行海况态势感知的可行性 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34899v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34899v1</a>）。</p>
-<ul>
-<li><strong>实证数据对比</strong>：</li>
-</ul>
-<p>| 任务 / 算法 | 核心评估指标 | 传统全图/基础算法基线 | 性能增益 / 物理表现 | 证据级别与信源 |</p>
-<p>| :--- | :--- | :--- | :--- | :--- |</p>
-<p>| <strong>TerraMind 潜空间船只检测</strong> | ROC-AUC: 0.95 | 原始大尺寸 SAR 图像端到端 CNN | 规避原始像素回传带宽，在隐空间实现亚千米级感知 | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34899v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34899v1</a> |</p>
-<p>| <strong>TerraMind 船位定位误差</strong> | 船长 &gt; 100 m 船舶定位中位误差约 300 m | 未校准轻量级遥感模型（&gt; 800 m） | 潜空间探针（Probing）保留宏观几何特征 | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34899v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34899v1</a> |</p>
-<p>| <strong>OneOcean 海洋机器人仿真</strong> | 支持 2–10 协同实体，3–6 自由度动力学闭环 | 传统简化的二维网格/无洋流仿真 | 实现洋流、潮汐与管线巡检多任务标准阶梯统一 | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34925v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34925v1</a> |</p>
-<ul>
-<li><strong>方法学局限与工程约束</strong>：</li>
-</ul>
+<hr>
+<h4>2.2 具身智能物理底座与海空遥感具身交互 (对应课题 T-005, T-002)</h4>
+<ul><li><strong>机制关联</strong>：</li></ul>
+<p>具身智能（Physical AI）的演进正从二维视听感知跃迁至跨尺度物理世界交互与全状态空间控制。开源生态中，哈佛大学 CS249r 体系化公开了物理系统与大规模机器学习的软硬件栈 <code>[B]</code>（[GitHub:cs249r_book](https://github.com/harvard-edge/cs249r_book)）；RLinf 提供了面向多智能体与物理具身强化的工业级统一分布式底座 <code>[B]</code>（[GitHub:RLinf](https://github.com/RLinf/RLinf)）；中文社区亦形成了具身智能全生命周期认知索引 <code>[B]</code>（[GitHub:Embodied-AI-Guide](https://github.com/TianxingChen/Embodied-AI-Guide)）。</p>
+<p>在海洋与遥感应用场景，环境真实性与高吞吐仿真的张力得到有效缓解：针对水动力学环境高保真模拟匮乏的瓶颈，数据驱动的仿真基准 OneOcean 统一了水深地形与流体潮汐场，构建支持 3–6 自由度（DoF）及 2–10 机器人协同的多层级海洋具身测试套件 <code>[B]</code>（[arXiv:2611.34925v1](https://arxiv.org/abs/2611.34925v1)）。在对地观测数据空间优化上，针对星载与边缘端“数据重力（Data Gravity）”吞吐瓶颈，TerraMind 架构验证了直接基于合成孔径雷达（SAR，Sentinel-1 GRD）压缩潜空间表征进行海况态势感知的可行性 <code>[B]</code>（[arXiv:2611.34899v1](https://arxiv.org/abs/2611.34899v1)）。</p>
+<ul><li><strong>实证数据对比</strong>：</li></ul>
+<p>| 任务 / 算法 | 核心评估指标 | 传统全图/基础算法基线 | 性能增益 / 物理表现 | 证据级别与信源 || :--- | :--- | :--- | :--- | :--- || <strong>TerraMind 潜空间船只检测</strong> | ROC-AUC: 0.95 | 原始大尺寸 SAR 图像端到端 CNN | 规避原始像素回传带宽，在隐空间实现亚千米级感知 | <code>[B]</code> [arXiv:2611.34899v1](https://arxiv.org/abs/2611.34899v1) || <strong>TerraMind 船位定位误差</strong> | 船长 &gt; 100 m 船舶定位中位误差约 300 m | 未校准轻量级遥感模型（&gt; 800 m） | 潜空间探针（Probing）保留宏观几何特征 | <code>[B]</code> [arXiv:2611.34899v1](https://arxiv.org/abs/2611.34899v1) || <strong>OneOcean 海洋机器人仿真</strong> | 支持 2–10 协同实体，3–6 自由度动力学闭环 | 传统简化的二维网格/无洋流仿真 | 实现洋流、潮汐与管线巡检多任务标准阶梯统一 | <code>[B]</code> [arXiv:2611.34925v1](https://arxiv.org/abs/2611.34925v1) |</p>
+<ul><li><strong>方法学局限与工程约束</strong>：</li></ul>
 <p>潜空间遥感表征分类 AIS 类别准确率仅 62%，且与船舶长度高度耦合，表明细粒度几何形态在极高压缩比下发生不可逆衰减；海洋仿真中非线性湍流与多航行器复杂流固耦合效应仍存在 Sim2Real 域间差距。</p>
-<p>---</p>
-<p>#### 2.3 侵入式/无创脑机接口与神经信号处理栈 (对应课题 T-004)</p>
-<ul>
-<li><strong>机制关联</strong>：</li>
-</ul>
-<p>脑机接口领域在硬件通讯低时延协议与跨受试者协方差流形建模层面呈现加速标准化态势。硬件抽象层方面，Blackrock Neurotech 正式开源 CereLink 架构，通过解耦 <code>cbproto</code>（协议解析）、<code>cbshm</code>（共享内存IPC）及 <code>cbdev</code>（UDP传输与时钟同步），提供原生支持 Central 监控与客户端并发绑定的神经信号通信底座 <code>[B]</code>（<a href="https://github.com/CerebusOSS/CereLink" target="_blank" rel="noopener noreferrer">GitHub:CereLink</a>）。</p>
-<p>算法生态方面，针对跨脑电（EEG）记录会话的高维非平稳性，pyRiemann 利用正定协方差矩阵的黎曼流形测地线度量与切空间投影，提供了鲁棒的协方差分类范式 <code>[B]</code>（<a href="https://github.com/pyRiemann/pyRiemann" target="_blank" rel="noopener noreferrer">GitHub:pyRiemann</a>）；结合 Mother of All BCI Benchmarks (MOABB) 构建的多中心公开数据集统一基准，规范了算法泛化能力的量化评价流程 <code>[B]</code>（<a href="https://github.com/NeuroTechX/moabb" target="_blank" rel="noopener noreferrer">GitHub:moabb</a>）。</p>
-<ul>
-<li><strong>方法学局限与工程约束</strong>：</li>
-</ul>
+<hr>
+<h4>2.3 侵入式/无创脑机接口与神经信号处理栈 (对应课题 T-004)</h4>
+<ul><li><strong>机制关联</strong>：</li></ul>
+<p>脑机接口领域在硬件通讯低时延协议与跨受试者协方差流形建模层面呈现加速标准化态势。硬件抽象层方面，Blackrock Neurotech 正式开源 CereLink 架构，通过解耦 <code>cbproto</code>（协议解析）、<code>cbshm</code>（共享内存IPC）及 <code>cbdev</code>（UDP传输与时钟同步），提供原生支持 Central 监控与客户端并发绑定的神经信号通信底座 <code>[B]</code>（[GitHub:CereLink](https://github.com/CerebusOSS/CereLink)）。</p>
+<p>算法生态方面，针对跨脑电（EEG）记录会话的高维非平稳性，pyRiemann 利用正定协方差矩阵的黎曼流形测地线度量与切空间投影，提供了鲁棒的协方差分类范式 <code>[B]</code>（[GitHub:pyRiemann](https://github.com/pyRiemann/pyRiemann)）；结合 Mother of All BCI Benchmarks (MOABB) 构建的多中心公开数据集统一基准，规范了算法泛化能力的量化评价流程 <code>[B]</code>（[GitHub:moabb](https://github.com/NeuroTechX/moabb)）。</p>
+<ul><li><strong>方法学局限与工程约束</strong>：</li></ul>
 <p>高密度电极阵列的阻抗衰减机制在软件抽象层无法被补偿；黎曼几何映射依赖连续协方差阵估算，在通道突发失步或肌电高伪影场景下运算开销陡增，限制了毫秒级闭环神经调控的端侧移植。</p>
-<p>---</p>
-<p>#### 2.4 自主智能体推理对齐与健康干预跨学科机制 (对应课题 T-003 与基础AI扩展)</p>
-<ul>
-<li><strong>机制关联</strong>：</li>
-</ul>
-<p>在健康延长线探索中，耶鲁大学最新机制研究揭示：中度热量限制能够在小鼠模型中独立于体重减轻下调衰老相关炎性免疫蛋白，为筛选非禁食依赖的口服小分子抗炎靶点提供了细胞分子生物学线索 <code>[B]</code>（<a href="https://www.sciencedaily.com/releases/2026/11/261128010416.htm" target="_blank" rel="noopener noreferrer">ScienceDaily:261128010416</a>）。</p>
-<p>在基座模型与自主科学研究基础设施层面，针对数学推理中蒙特卡洛（MC）独立采样难以命中有效推理链的缺陷，DART 方法提出利用位置加权不确定性分解失败解题路径，生成具差异化的候选思维片段 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34928v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34928v1</a>）。在多模态与安全评估维度，针对多用户共享语音交互提出的 $\mu$-Bench 揭示了现有模型在权限与归属控制上的严重脆弱性 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34920v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34920v1</a>）；针对 AI 行为监控器的红队评测证实，监控漏报率对攻击策略优化程度极度敏感（漏报率自 0.5% 跃升至 20.8%），显示出单一攻击代理评估具有强误导性 <code>[B]</code>（<a href="https://arxiv.org/abs/2611.34934v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34934v1</a>）。</p>
-<ul>
-<li><strong>实证数据对比</strong>：</li>
-</ul>
-<p>| 体系 / 技术 | 核心评估指标 | 基准 / 对照组表现 | 增益 / 局限性发现 | 证据级别与信源 |</p>
-<p>| :--- | :--- | :--- | :--- | :--- |</p>
-<p>| <strong>DART 推理轨迹挖掘</strong> | 难题求解覆盖率提升 37% | 等量生成的传统独立 MC 采样 | 获采推理轨迹生成成本降低 30% | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34928v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34928v1</a> |</p>
-<p>| <strong>OpenAI 监控器评测迁移</strong> | 攻击漏报率波动：0.5% 至 20.8% | 基础未经优化的红队对抗指令（0.5%） | 证实未充分优化的监控测试会虚高安全置信度 | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34934v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34934v1</a> |</p>
-<p>| <strong>$\mu$-Bench 多用户语音协作</strong> | 闭源专有模型最高 65.44%；开源模型 &lt; 20% | 单用户闭环控制场景 | 揭示开源系统在多轮对话意图归属（Attribution）存在断崖代差 | <code>[B]</code> <a href="https://arxiv.org/abs/2611.34920v1" target="_blank" rel="noopener noreferrer">arXiv:2611.34920v1</a> |</p>
-<ul>
-<li><strong>方法学局限与工程约束</strong>：</li>
-</ul>
+<hr>
+<h4>2.4 自主智能体推理对齐与健康干预跨学科机制 (对应课题 T-003 与基础AI扩展)</h4>
+<ul><li><strong>机制关联</strong>：</li></ul>
+<p>在健康延长线探索中，耶鲁大学最新机制研究揭示：中度热量限制能够在小鼠模型中独立于体重减轻下调衰老相关炎性免疫蛋白，为筛选非禁食依赖的口服小分子抗炎靶点提供了细胞分子生物学线索 <code>[B]</code>（[ScienceDaily:261128010416](https://www.sciencedaily.com/releases/2026/11/261128010416.htm)）。</p>
+<p>在基座模型与自主科学研究基础设施层面，针对数学推理中蒙特卡洛（MC）独立采样难以命中有效推理链的缺陷，DART 方法提出利用位置加权不确定性分解失败解题路径，生成具差异化的候选思维片段 <code>[B]</code>（[arXiv:2611.34928v1](https://arxiv.org/abs/2611.34928v1)）。在多模态与安全评估维度，针对多用户共享语音交互提出的 $\mu$-Bench 揭示了现有模型在权限与归属控制上的严重脆弱性 <code>[B]</code>（[arXiv:2611.34920v1](https://arxiv.org/abs/2611.34920v1)）；针对 AI 行为监控器的红队评测证实，监控漏报率对攻击策略优化程度极度敏感（漏报率自 0.5% 跃升至 20.8%），显示出单一攻击代理评估具有强误导性 <code>[B]</code>（[arXiv:2611.34934v1](https://arxiv.org/abs/2611.34934v1)）。</p>
+<ul><li><strong>实证数据对比</strong>：</li></ul>
+<p>| 体系 / 技术 | 核心评估指标 | 基准 / 对照组表现 | 增益 / 局限性发现 | 证据级别与信源 || :--- | :--- | :--- | :--- | :--- || <strong>DART 推理轨迹挖掘</strong> | 难题求解覆盖率提升 37% | 等量生成的传统独立 MC 采样 | 获采推理轨迹生成成本降低 30% | <code>[B]</code> [arXiv:2611.34928v1](https://arxiv.org/abs/2611.34928v1) || <strong>OpenAI 监控器评测迁移</strong> | 攻击漏报率波动：0.5% 至 20.8% | 基础未经优化的红队对抗指令（0.5%） | 证实未充分优化的监控测试会虚高安全置信度 | <code>[B]</code> [arXiv:2611.34934v1](https://arxiv.org/abs/2611.34934v1) || <strong>$\mu$-Bench 多用户语音协作</strong> | 闭源专有模型最高 65.44%；开源模型 &lt; 20% | 单用户闭环控制场景 | 揭示开源系统在多轮对话意图归属（Attribution）存在断崖代差 | <code>[B]</code> [arXiv:2611.34920v1](https://arxiv.org/abs/2611.34920v1) |</p>
+<ul><li><strong>方法学局限与工程约束</strong>：</li></ul>
 <p>耶鲁大学抗衰机制属于早期分子线索，尚未建立灵长类或人类临床安全性验证；DART 推理链挖掘依然依赖下游强判别 Verifier 的精准性；监控器评测尚无关于红队搜索空间饱和度的全局理论上限。</p>
-<p>---</p>
+<hr>
 <h2>轨道二：详细的音频口播稿（Audio Script）</h2>
 <p>大家好，今天是 2026 年 11 月 28 日，欢迎收听今天的前沿科技学术综述。在今天的 10 到 15 分钟深度追踪里，我们将把视线投向两个极具反差却在底层规律上互相映照的世界：一边是微观量子与拓扑凝聚态物理展现出的严谨与精妙，另一边是物理具身智能与脑机接口工程中正在沉降的标准化底座。</p>
 <p>我们首先从量子信息学界的一项重磅理论突破聊起。在量子物理中，有一个困扰了理论物理学家数十年的核心猜想：如果一个量子态的“部分转置”存在负特征值，也就是我们常说的负部分转置 NPT 态，它到底能不能提纯出纯净的贝尔纠缠态？长期以来，很多学者倾向于认为 NPT 态是可提纯的。然而，本周由理论物理学家给出的严密构造性证明，彻底否定了这一直觉。他们通过精确构建在八维乘八维复合空间中的一类特定魏尔纳态，明确推导出，尽管它的部分转置具有负值，但没有任何局域操作和经典通信，也就是 LOCC 协议，能从该状态的任意多份拷贝中提纯出纠缠；即便允许使用全局可分操作，其输出双比特与最大纠缠态的保真度也绝不会超过约 0.604。这个结论的工程含义非常深远：它不仅在数学上彻底粉碎了纠缠可提纯性的加和性假说，更意味着在构建大规模容错量子中继与分布式量子计算架构时，某些看似具备纠缠特征的量子信道，在热力学和信息论层面其实是存在无法逾越的“死区”的。</p>
@@ -113,137 +88,9 @@
 <p>最后，我们把目光聚焦到生命科学与神经工程。在脑机接口的前沿开发中，工程底座的透明化与开源化正在成为加速临床转化的催化剂。神经接口老牌先锋 Blackrock Neurotech 本周正式全面开源了他们的 CereLink 开发栈。他们将底层数据包协议解析、跨进程共享内存机制与以太网 UDP 硬件通信完全解耦，开发者和临床研究团队可以绕过繁琐的私有通信黑盒，直接在微秒级延迟下挂载第三方信号处理算法。而在上层算法端，基于黎曼流形对称正定矩阵的分类工具 pyRiemann 以及开源测试平台 MOABB，正在为跨被试者的神经信号解码制定坚实的数学与基准壁垒。</p>
 <p>至于很多人关心的抗衰老领域，耶鲁大学科学家在基础代谢机制上发现了一个引人瞩目的线索：中度热量限制所带来的健康收益，很大程度上是通过下调一种特定的炎性免疫蛋白实现的，更关键的是，这一分子机制在动物模型中表现出了独立于体重下降的特性。虽然这距离真正的口服分子临床应用还为时尚早，但它为人们寻找不必经历严苛饥饿就能模拟热量限制益处的靶向药物提供了全新的逻辑支点。</p>
 <p>纵观今天的科学突破，从不可提纯束缚纠缠的数学铁律，到陈金属的能带扭曲，再到海洋具身仿真的流体对齐，我们反复看到同一个趋势：任何先进技术的跨越，归根到底都建立在对底层物理约束与数学边界的诚实面对之上。以上就是今天的全部综述，感谢收听，我们明天见。</p>
-<p>---</p>
+<hr>
 <h2>轨道三：给 Agents 迭代的数据文稿（Agent Iteration JSON）</h2>
-<p>```json</p>
-<p>{</p>
-<p>&quot;snapshot_date&quot;: &quot;2026-11-28&quot;,</p>
-<p>&quot;version&quot;: &quot;v1.0.0&quot;,</p>
-<p>&quot;atomic_claims&quot;: [</p>
-<p>{</p>
-<p>&quot;claim_id&quot;: &quot;CLM-20261128-001&quot;,</p>
-<p>&quot;topic_id&quot;: &quot;T-006&quot;,</p>
-<p>&quot;statement&quot;: &quot;存在具有负部分转置（NPT）的 Werner 态 bound entanglement，在 C^8 ⊗ C^8 空间中无法通过 LOCC 提纯纠缠，且可分操作下 Bell 态保真度上界严格约为 0.604。&quot;,</p>
-<p>&quot;evidence_level&quot;: &quot;B&quot;,</p>
-<p>&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34921v1&quot;,</p>
-<p>&quot;verification_questions_72h&quot;: [</p>
-<p>&quot;该 Werner 态在引入局域去极化信道（Depolarizing Channel）噪声后，NPT 特性与非提纯性的保真度阈值边界是否依然闭合？&quot;,</p>
-<p>&quot;学术界是否有实验团队提出基于 8 维双光子轨道角动量（OAM）态制备该特定 NPT 态的光学验证方案？&quot;</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;claim_id&quot;: &quot;CLM-20261128-002&quot;,</p>
-<p>&quot;topic_id&quot;: &quot;T-006&quot;,</p>
-<p>&quot;statement&quot;: &quot;扭转 MoTe2/WSe2 莫尔双层中自旋-电荷分离空穴动力学导致非对称能带扭曲并关闭全局间接带隙，在广阔参数域形成陈数 C=±1 的拓扑陈金属。&quot;,</p>
-<p>&quot;evidence_level&quot;: &quot;B&quot;,</p>
-<p>&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34780v1&quot;,</p>
-<p>&quot;verification_questions_72h&quot;: [</p>
-<p>&quot;该非对称能带扭曲在微观角分辨光电子能谱（nano-ARPES）实验中是否观测到清晰的纵向费米面切断信号？&quot;,</p>
-<p>&quot;温度升高至 50 K 以上时，非量子化反常霍尔响应的耗散电导衰减率是否符合自旋子激发模型预测？&quot;</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;claim_id&quot;: &quot;CLM-20261128-003&quot;,</p>
-<p>&quot;topic_id&quot;: &quot;T-006&quot;,</p>
-<p>&quot;statement&quot;: &quot;基于时间门控衬底的三层传输矩阵模型可无损反演 Te 钝化层下 Bi2Te3 外延膜太赫兹透射率，25 nm Te 层在 0.2-1.5 THz 透射幅度比达 1.00(4)。&quot;,</p>
-<p>&quot;evidence_level&quot;: &quot;B&quot;,</p>
-<p>&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34847v1&quot;,</p>
-<p>&quot;verification_questions_72h&quot;: [</p>
-<p>&quot;当 Bi2Te3 厚度从 90 nm 降至单胞层（约 1 nm）极薄极限时，界面电荷积累效应是否会导致该透射矩阵模型失效？&quot;,</p>
-<p>&quot;该解析闭式反演公式在低温（4 K）磁场环境下的磁光太赫兹光谱中是否保持数值稳定性？&quot;</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;claim_id&quot;: &quot;CLM-20261128-004&quot;,</p>
-<p>&quot;topic_id&quot;: &quot;T-005&quot;,</p>
-<p>&quot;statement&quot;: &quot;OneOcean 仿真平台构建了耦合水深地形、洋流与潮汐场的数据驱动环境，支持 2-10 机器人协同与 3-6 自由度动力学海洋任务评测。&quot;,</p>
-<p>&quot;evidence_level&quot;: &quot;B&quot;,</p>
-<p>&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34925v1&quot;,</p>
-<p>&quot;verification_questions_72h&quot;: [</p>
-<p>&quot;OneOcean 平台在多航行器密集编队巡检时，近场水动力相互干扰（流固耦合）的 Sim2Real 误差量化值是多少？&quot;,</p>
-<p>&quot;该基准的代码库与流体预积分数据包是否已公开提供容器化 Docker 镜像复现？&quot;</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;claim_id&quot;: &quot;CLM-20261128-005&quot;,</p>
-<p>&quot;topic_id&quot;: &quot;T-002&quot;,</p>
-<p>&quot;statement&quot;: &quot;TerraMind 基于 Sentinel-1 SAR 压缩隐空间表征进行船只检测达到 ROC-AUC 0.95，大船（&gt;100m）中位定位误差约 300 米，有效降低星载数据传输重力。&quot;,</p>
-<p>&quot;evidence_level&quot;: &quot;B&quot;,</p>
-<p>&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34899v1&quot;,</p>
-<p>&quot;verification_questions_72h&quot;: [</p>
-<p>&quot;隐空间表征在极端海况（如海浪杂波大于 5 级）下的船只误报率与虚警抑制比表现如何？&quot;,</p>
-<p>&quot;该嵌入表征在星载 FPGA 或边缘 NPU 上的直接推理功耗与吞吐量实测数据是否达标？&quot;</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;claim_id&quot;: &quot;CLM-20261128-006&quot;,</p>
-<p>&quot;topic_id&quot;: &quot;T-004&quot;,</p>
-<p>&quot;statement&quot;: &quot;Blackrock Neurotech 开源 CereLink 底座，通过解耦 cbproto、cbshm 和 cbdev 模块实现神经信号处理硬件双向低延迟多进程共享访问。&quot;,</p>
-<p>&quot;evidence_level&quot;: &quot;B&quot;,</p>
-<p>&quot;source_url&quot;: &quot;https://github.com/CerebusOSS/CereLink&quot;,</p>
-<p>&quot;verification_questions_72h&quot;: [</p>
-<p>&quot;pycbsdk 在 128 通道 30kHz 采样率下的跨进程共享内存（cbshm）端到端数据抖动与延迟是否低于 1 毫秒？&quot;,</p>
-<p>&quot;CereLink 针对高密度探针（超过 1024 通道）并发通信时的 UDP 丢包率与重传开销表现如何？&quot;</p>
-<p>]</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;claim_id&quot;: &quot;CLM-20261128-007&quot;,</p>
-<p>&quot;topic_id&quot;: &quot;T-003&quot;,</p>
-<p>&quot;statement&quot;: &quot;中度热量限制在小鼠模型中能够独立于体重减轻下调与衰老和慢性炎症相关的免疫蛋白，提示潜在的模拟靶点途径。&quot;,</p>
-<p>&quot;evidence_level&quot;: &quot;B&quot;,</p>
-<p>&quot;source_url&quot;: &quot;https://www.sciencedaily.com/releases/2026/11/261128010416.htm&quot;,</p>
-<p>&quot;verification_questions_72h&quot;: [</p>
-<p>&quot;耶鲁团队对应机制论文中鉴定的关键免疫蛋白靶点分子具体为哪个通路基因（如 IL-1 家族或 NLRP3 相关）？&quot;,</p>
-<p>&quot;该蛋白下调对老年小鼠认知衰退和外周组织纤维化是否具有逆转效应？&quot;</p>
-<p>]</p>
-<p>}</p>
-<p>],</p>
-<p>&quot;source_quality_stats&quot;: {</p>
-<p>&quot;total_sources_ingested&quot;: 26,</p>
-<p>&quot;grade_distribution&quot;: {</p>
-<p>&quot;A&quot;: 0,</p>
-<p>&quot;B&quot;: 26,</p>
-<p>&quot;C&quot;: 0,</p>
-<p>&quot;D&quot;: 0</p>
-<p>},</p>
-<p>&quot;broken_urls_filtered&quot;: 0,</p>
-<p>&quot;validated_active_urls&quot;: 26</p>
-<p>},</p>
-<p>&quot;topic_evolution_deltas&quot;: [</p>
-<p>{</p>
-<p>&quot;topic_id&quot;: &quot;T-006&quot;,</p>
-<p>&quot;previous_stage&quot;: &quot;理论阈值突破 / 实验室验证&quot;,</p>
-<p>&quot;current_stage&quot;: &quot;理论阈值突破 / 实验室验证&quot;,</p>
-<p>&quot;delta_description&quot;: &quot;NPT 束缚纠缠存在性数学证明为容错量子通信划定信息论红线；拓扑陈金属与交替磁体轨道力矩机制扩充了自旋电子学与超导相容底座理论边界。&quot;</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;topic_id&quot;: &quot;T-005&quot;,</p>
-<p>&quot;previous_stage&quot;: &quot;产线奠基 / 开源生态聚合&quot;,</p>
-<p>&quot;current_stage&quot;: &quot;产线奠基 / 开源生态聚合&quot;,</p>
-<p>&quot;delta_description&quot;: &quot;哈佛 CS249r 与 RLinf 构建了分布式物理 AI 学习与基础设施栈；OneOcean 填补了海工具身仿真的流体数据驱动环境空白。&quot;</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;topic_id&quot;: &quot;T-004&quot;,</p>
-<p>&quot;previous_stage&quot;: &quot;关键性临床（Pivotal Trial）启动&quot;,</p>
-<p>&quot;current_stage&quot;: &quot;关键性临床（Pivotal Trial）启动&quot;,</p>
-<p>&quot;delta_description&quot;: &quot;CereLink 开源推动侵入式神经处理硬件通信栈向通用协议转型，MOABB 与 pyRiemann 进一步加固协方差算法评测基准。&quot;</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;topic_id&quot;: &quot;T-002&quot;,</p>
-<p>&quot;previous_stage&quot;: &quot;监管放行 / 工程验证前夜&quot;,</p>
-<p>&quot;current_stage&quot;: &quot;监管放行 / 工程验证前夜&quot;,</p>
-<p>&quot;delta_description&quot;: &quot;TerraMind 基于 SAR 潜空间表征规避星地回传数据重力，为低轨遥感在轨实时处理提供了边缘轻量化范式。&quot;</p>
-<p>},</p>
-<p>{</p>
-<p>&quot;topic_id&quot;: &quot;T-003&quot;,</p>
-<p>&quot;previous_stage&quot;: &quot;临床准入 / 机制突破&quot;,</p>
-<p>&quot;current_stage&quot;: &quot;临床准入 / 机制突破&quot;,</p>
-<p>&quot;delta_description&quot;: &quot;耶鲁热量限制独立于体重的抗炎靶点线索，为非节食依赖的细胞抗衰老工程提供了分子生物学新靶标。&quot;</p>
-<p>}</p>
-<p>]</p>
-<p>}</p>
-<p>```</p>
-    </article>
-  </div>
+<p>``<code>json{&quot;snapshot_date&quot;: &quot;2026-11-28&quot;,&quot;version&quot;: &quot;v1.0.0&quot;,&quot;atomic_claims&quot;: [{&quot;claim_id&quot;: &quot;CLM-20261128-001&quot;,&quot;topic_id&quot;: &quot;T-006&quot;,&quot;statement&quot;: &quot;存在具有负部分转置（NPT）的 Werner 态 bound entanglement，在 C^8 ⊗ C^8 空间中无法通过 LOCC 提纯纠缠，且可分操作下 Bell 态保真度上界严格约为 0.604。&quot;,&quot;evidence_level&quot;: &quot;B&quot;,&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34921v1&quot;,&quot;verification_questions_72h&quot;: [&quot;该 Werner 态在引入局域去极化信道（Depolarizing Channel）噪声后，NPT 特性与非提纯性的保真度阈值边界是否依然闭合？&quot;,&quot;学术界是否有实验团队提出基于 8 维双光子轨道角动量（OAM）态制备该特定 NPT 态的光学验证方案？&quot;]},{&quot;claim_id&quot;: &quot;CLM-20261128-002&quot;,&quot;topic_id&quot;: &quot;T-006&quot;,&quot;statement&quot;: &quot;扭转 MoTe2/WSe2 莫尔双层中自旋-电荷分离空穴动力学导致非对称能带扭曲并关闭全局间接带隙，在广阔参数域形成陈数 C=±1 的拓扑陈金属。&quot;,&quot;evidence_level&quot;: &quot;B&quot;,&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34780v1&quot;,&quot;verification_questions_72h&quot;: [&quot;该非对称能带扭曲在微观角分辨光电子能谱（nano-ARPES）实验中是否观测到清晰的纵向费米面切断信号？&quot;,&quot;温度升高至 50 K 以上时，非量子化反常霍尔响应的耗散电导衰减率是否符合自旋子激发模型预测？&quot;]},{&quot;claim_id&quot;: &quot;CLM-20261128-003&quot;,&quot;topic_id&quot;: &quot;T-006&quot;,&quot;statement&quot;: &quot;基于时间门控衬底的三层传输矩阵模型可无损反演 Te 钝化层下 Bi2Te3 外延膜太赫兹透射率，25 nm Te 层在 0.2-1.5 THz 透射幅度比达 1.00(4)。&quot;,&quot;evidence_level&quot;: &quot;B&quot;,&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34847v1&quot;,&quot;verification_questions_72h&quot;: [&quot;当 Bi2Te3 厚度从 90 nm 降至单胞层（约 1 nm）极薄极限时，界面电荷积累效应是否会导致该透射矩阵模型失效？&quot;,&quot;该解析闭式反演公式在低温（4 K）磁场环境下的磁光太赫兹光谱中是否保持数值稳定性？&quot;]},{&quot;claim_id&quot;: &quot;CLM-20261128-004&quot;,&quot;topic_id&quot;: &quot;T-005&quot;,&quot;statement&quot;: &quot;OneOcean 仿真平台构建了耦合水深地形、洋流与潮汐场的数据驱动环境，支持 2-10 机器人协同与 3-6 自由度动力学海洋任务评测。&quot;,&quot;evidence_level&quot;: &quot;B&quot;,&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34925v1&quot;,&quot;verification_questions_72h&quot;: [&quot;OneOcean 平台在多航行器密集编队巡检时，近场水动力相互干扰（流固耦合）的 Sim2Real 误差量化值是多少？&quot;,&quot;该基准的代码库与流体预积分数据包是否已公开提供容器化 Docker 镜像复现？&quot;]},{&quot;claim_id&quot;: &quot;CLM-20261128-005&quot;,&quot;topic_id&quot;: &quot;T-002&quot;,&quot;statement&quot;: &quot;TerraMind 基于 Sentinel-1 SAR 压缩隐空间表征进行船只检测达到 ROC-AUC 0.95，大船（&gt;100m）中位定位误差约 300 米，有效降低星载数据传输重力。&quot;,&quot;evidence_level&quot;: &quot;B&quot;,&quot;source_url&quot;: &quot;https://arxiv.org/abs/2611.34899v1&quot;,&quot;verification_questions_72h&quot;: [&quot;隐空间表征在极端海况（如海浪杂波大于 5 级）下的船只误报率与虚警抑制比表现如何？&quot;,&quot;该嵌入表征在星载 FPGA 或边缘 NPU 上的直接推理功耗与吞吐量实测数据是否达标？&quot;]},{&quot;claim_id&quot;: &quot;CLM-20261128-006&quot;,&quot;topic_id&quot;: &quot;T-004&quot;,&quot;statement&quot;: &quot;Blackrock Neurotech 开源 CereLink 底座，通过解耦 cbproto、cbshm 和 cbdev 模块实现神经信号处理硬件双向低延迟多进程共享访问。&quot;,&quot;evidence_level&quot;: &quot;B&quot;,&quot;source_url&quot;: &quot;https://github.com/CerebusOSS/CereLink&quot;,&quot;verification_questions_72h&quot;: [&quot;pycbsdk 在 128 通道 30kHz 采样率下的跨进程共享内存（cbshm）端到端数据抖动与延迟是否低于 1 毫秒？&quot;,&quot;CereLink 针对高密度探针（超过 1024 通道）并发通信时的 UDP 丢包率与重传开销表现如何？&quot;]},{&quot;claim_id&quot;: &quot;CLM-20261128-007&quot;,&quot;topic_id&quot;: &quot;T-003&quot;,&quot;statement&quot;: &quot;中度热量限制在小鼠模型中能够独立于体重减轻下调与衰老和慢性炎症相关的免疫蛋白，提示潜在的模拟靶点途径。&quot;,&quot;evidence_level&quot;: &quot;B&quot;,&quot;source_url&quot;: &quot;https://www.sciencedaily.com/releases/2026/11/261128010416.htm&quot;,&quot;verification_questions_72h&quot;: [&quot;耶鲁团队对应机制论文中鉴定的关键免疫蛋白靶点分子具体为哪个通路基因（如 IL-1 家族或 NLRP3 相关）？&quot;,&quot;该蛋白下调对老年小鼠认知衰退和外周组织纤维化是否具有逆转效应？&quot;]}],&quot;source_quality_stats&quot;: {&quot;total_sources_ingested&quot;: 26,&quot;grade_distribution&quot;: {&quot;A&quot;: 0,&quot;B&quot;: 26,&quot;C&quot;: 0,&quot;D&quot;: 0},&quot;broken_urls_filtered&quot;: 0,&quot;validated_active_urls&quot;: 26},&quot;topic_evolution_deltas&quot;: [{&quot;topic_id&quot;: &quot;T-006&quot;,&quot;previous_stage&quot;: &quot;理论阈值突破 / 实验室验证&quot;,&quot;current_stage&quot;: &quot;理论阈值突破 / 实验室验证&quot;,&quot;delta_description&quot;: &quot;NPT 束缚纠缠存在性数学证明为容错量子通信划定信息论红线；拓扑陈金属与交替磁体轨道力矩机制扩充了自旋电子学与超导相容底座理论边界。&quot;},{&quot;topic_id&quot;: &quot;T-005&quot;,&quot;previous_stage&quot;: &quot;产线奠基 / 开源生态聚合&quot;,&quot;current_stage&quot;: &quot;产线奠基 / 开源生态聚合&quot;,&quot;delta_description&quot;: &quot;哈佛 CS249r 与 RLinf 构建了分布式物理 AI 学习与基础设施栈；OneOcean 填补了海工具身仿真的流体数据驱动环境空白。&quot;},{&quot;topic_id&quot;: &quot;T-004&quot;,&quot;previous_stage&quot;: &quot;关键性临床（Pivotal Trial）启动&quot;,&quot;current_stage&quot;: &quot;关键性临床（Pivotal Trial）启动&quot;,&quot;delta_description&quot;: &quot;CereLink 开源推动侵入式神经处理硬件通信栈向通用协议转型，MOABB 与 pyRiemann 进一步加固协方差算法评测基准。&quot;},{&quot;topic_id&quot;: &quot;T-002&quot;,&quot;previous_stage&quot;: &quot;监管放行 / 工程验证前夜&quot;,&quot;current_stage&quot;: &quot;监管放行 / 工程验证前夜&quot;,&quot;delta_description&quot;: &quot;TerraMind 基于 SAR 潜空间表征规避星地回传数据重力，为低轨遥感在轨实时处理提供了边缘轻量化范式。&quot;},{&quot;topic_id&quot;: &quot;T-003&quot;,&quot;previous_stage&quot;: &quot;临床准入 / 机制突破&quot;,&quot;current_stage&quot;: &quot;临床准入 / 机制突破&quot;,&quot;delta_description&quot;: &quot;耶鲁热量限制独立于体重的抗炎靶点线索，为非节食依赖的细胞抗衰老工程提供了分子生物学新靶标。&quot;}]}</code>``</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+</div>
 </body>
 </html>
