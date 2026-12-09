@@ -1,8 +1,9 @@
 {
   "date": "2026-12-02",
-  "mp3_rel": "episodes/2026-12-02/audio_briefing.mp3",
+  "mp3_rel": null,
   "size": 2892365,
   "summary": "# 本期主题概览 主问题：当 AI 开始替我们做决定——打游戏、筛药物、帮科学家想点子——我们凭什么相信它做得对？ 深讲： - 智能体与自动化：智能体外壳的苦涩教训——越少管，模型干得越好？ 全景地图： - 智能体与自动化：英伟达太空计算平台把 AI 算力送上轨道；Groq 3 LPX 为智能体安全决策降延迟；OpenAI 与 AWS 扩大合作，Salesforce 的 dots 进入 ChatGPT。 - AI 与科学：58 万条 ChatGPT 消息揭示科学家怎么用 AI；预印本激增，科学界如何应对论文洪水。 - 生命健康：DeepMind 发布 CellGemma，预测细胞对候选疗法的反应；智能手表检测院外心脏骤停的 BECA-S1 研究；bioRxiv 提出为生命基础模型造一种细胞状态语言。 - 量子与材料：晶圆级 III-V 族 on 硅氮化物量子光子平台；Nature Mach",
   "has_report": true,
-  "overview_text": "本期主题概览 主问题：当 AI 开始替我们做决定——打游戏、筛药物、帮科学家想点子——我们凭什么相信它做得对？ 深讲：  智能体与自动化：智能体外壳的苦涩教训——越少管，模型干得越好？ 全景地图：  智能体与自动化：英伟达太空计算平台把 AI 算力送上轨道；Groq 3 LPX 为智能体安全决策降延迟；OpenAI 与 AWS 扩大合作，Salesforce 的 dots 进入 ChatGPT。  AI 与科学：58 万条 ChatGPT 消息揭示科学家怎么用 AI；预印本激增，科学界如何应对论文洪水。  生命健康：DeepMind 发布 CellGemma，预测细胞对候选疗法的反应；智能手表检测院外心脏骤停的 BECAS1 研究；bioRxiv 提出为生命基础模型造一种细胞状态语言。  量子与材料：晶圆级 IIIV 族 on 硅氮化物量子光子平台；Nature Machine Intel"
+  "overview_text": "本期主题概览 主问题：当 AI 开始替我们做决定——打游戏、筛药物、帮科学家想点子——我们凭什么相信它做得对？ 深讲：  智能体与自动化：智能体外壳的苦涩教训——越少管，模型干得越好？ 全景地图：  智能体与自动化：英伟达太空计算平台把 AI 算力送上轨道；Groq 3 LPX 为智能体安全决策降延迟；OpenAI 与 AWS 扩大合作，Salesforce 的 dots 进入 ChatGPT。  AI 与科学：58 万条 ChatGPT 消息揭示科学家怎么用 AI；预印本激增，科学界如何应对论文洪水。  生命健康：DeepMind 发布 CellGemma，预测细胞对候选疗法的反应；智能手表检测院外心脏骤停的 BECAS1 研究；bioRxiv 提出为生命基础模型造一种细胞状态语言。  量子与材料：晶圆级 IIIV 族 on 硅氮化物量子光子平台；Nature Machine Intel",
+  "audio_archived": true
 }
