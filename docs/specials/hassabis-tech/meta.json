@@ -1,0 +1,11 @@
+{
+  "slug": "hassabis-tech",
+  "title": "《谷歌AI之脑》第二期：技术线",
+  "subtitle": "同一套配方怎么从像素走到棋盘、蛋白质和语言",
+  "date": "2026-12-10",
+  "duration": "39:06",
+  "mp3_rel": "specials/hassabis-tech/audio.mp3",
+  "size": 18776677,
+  "summary": "39 分钟技术深讲：DQN 的经验回放与目标网络、AlphaGo 的直觉加搜索与第 37 手、AlphaFold 2/3 从 58.9 到 92.4 的三处关键改法、Transformer 与强化学习路线的分叉与汇合。",
+  "has_report": true
+}
