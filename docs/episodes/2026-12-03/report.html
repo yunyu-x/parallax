@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,17 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
-.xlatest{border-style:dashed}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h1>本期主题概览</h1>
+<nav class="top"><a class="on" href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h1>本期主题概览</h1>
 <p>主问题：当 AI 开始动手做事——替你操作电脑、替你证明定理、替你操纵量子比特——我们凭什么知道它做对了？</p>
 <p>深讲：</p>
 <ul><li>智能体与安全：电脑使用智能体——它到底看没看屏幕？</li><li>量子计算：超导量子比特——从“存得住”走到“算得动”。</li><li>数学与验证：黎曼证明之后——机器能证明，人还理解吗？</li></ul>
@@ -91,7 +101,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>分人群说几句。对普通人：你很快就会遇到替你操作电脑的 AI——订票、填表、发文件。记住今天那个数字：最强的模型面对一台正在被使用的电脑，成功率也只有 59.9%。别把没说出口的意思交给它，把要求说清楚，成功率能从 37.5% 升到 67.9%，说清意图更能升到 82.2%。对一线从业者：无论是写代码还是搭智能体，别只信测试通过——57 次智能体提交里藏着 95 处缺陷，多数不是测试能抓住的；多智能体交接时，让合并者重读原始请求，成本最低的做法往往是最稳的。对做决策、管资源的人：量子纠错与后量子密码这两条线要一起盯，前者决定威胁什么时候成真，后者决定你迁移的窗口有多宽；NSA 已经发声，8 家科技公司已经表态，迁移不是要不要做的问题，是排期问题。</p>
 <p>先说一下回访的事。今天到期的还有一个更早的锚点：丁型肝炎病毒基因组加载到量子比特上那件事。本期素材里没有它的新进展，既没有团队在真实量子硬件上跑出经典方法做不到的基因组组装子任务，也没有数据显示加载成本吞掉了量子优势，所以这个锚点保持开放，继续观察。上期登记的锚点，也就是精细预设外壳与极简自由外壳的大规模真实生产评测结论，到期日是后天，留到那天再回访。本期新登记一个锚点：超导表面码逻辑门的保真度，现在受控非门低至 55%，后续实验能不能把它推上去、超导路线能不能追上中性原子，我们三天后回来看。</p>
 <p>最后，把今天的关键数字再完整地说一遍：接地策略学习只用 1000 条演示，就把电脑操作基准上的成功率从 37.6% 提升到 48.0%；超导量子处理器在 107 量子比特上实现了逻辑门，但受控非门保真度低至 55%；1740 万行 Lean 代码的黎曼证明，不到 48 小时通过验证，但人类理解它为什么成立，还需要很长时间。</p>
-<p>所以，最后留给你一个问题：当机器做出的东西，人类越来越难直接看懂，我们最终要信任的，到底是机器本身，还是我们为它搭建的那套验证系统？</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>所以，最后留给你一个问题：当机器做出的东西，人类越来越难直接看懂，我们最终要信任的，到底是机器本身，还是我们为它搭建的那套验证系统？</p></article><a class="back" href="../../index.html">← 返回前沿科技综述</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

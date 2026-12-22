@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,16 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h1>本期主题概览</h1>
+<nav class="top"><a class="on" href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h1>本期主题概览</h1>
 <p>主问题：当平均数掩盖缺口、免疫细胞替病毒“记账”、连衡量衰老的尺子都能被做手脚——我们到底该相信什么数字，又该相信谁的判断？</p>
 <p>深讲：</p>
 <ul><li>公共卫生：麻疹消除地位丢了——636万儿童的免疫欠账是怎么攒出来的。</li><li>免疫学与长新冠：长新冠的病根可能藏在免疫细胞的记忆里。</li><li>衰老研究与方法论：衰老时钟的分数能被做手脚——尺子本身也得验货。</li></ul>
@@ -81,7 +92,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>三件事放在一起，模式其实只有一条：我们以为自己在看事实，其实常常只是在看测量方法。麻疹防线是被平均数藏起来的缺口拖垮的，长新冠的病根可能藏在免疫细胞的记忆里，衰老时钟的分数连尺子本身都能被做手脚。数字不会自己说话，替它说话的永远是方法和口径。</p>
 <p>对普通人：看新闻里的健康数字，先问一句这是平均数还是分州、分人群的数，636万这个数之所以有分量，是因为它把七年、51个州一笔一笔摊开了。对一线从业者：不管是做免疫、做衰老研究还是做AI，评判标准本身就是研究对象的一部分，评分方式一改，排名就可能跟着改，方法论文档要和结果一起交。对管资源、做决策的人：补种、临床试验、挑战赛评分，钱和注意力都该投向能把缺口定位到具体人群、具体环节的方案，而不是只盯着全国平均数。下周值得盯的三件事：美国各州会不会拿出针对性的补种时间表，长新冠的T细胞分层思路会不会真的走进试验设计，衰老挑战赛第三阶段会不会公开采用那套稳健变换。</p>
 <p>下面回访两个到期的锚点。第一，NeurIPS 2026在12月6日开幕了，近8000篇论文，是十年前的13倍多。但OpenAI与Anthropic的研究人员只出现在0.3%的录用论文作者名单中。前沿实验室并没有回到顶会发表核心方法，12月4日期“前沿正在闭门化”的判断得到确认，这个锚点可以关闭了。第二，递归自我改进的锚点：新证据喜忧参半。RLVR那篇论文说智能体赢得更多、不等于推理更可靠，支持“会赢不等于会改进”的怀疑。LoopEngine则显示递归改进在机器人部署这个窄场景里可行，锚点保持开放。12月5日那期的两个锚点，庞加莱猜想和密码弱点，12月9日才到期，本期没有新进展。</p>
-<p>最后留一个问题给你：如果连“怎么量”都需要先被验证，我们手里那些看起来最硬的数字，下一次被翻过来检查的时候，你猜最先倒下的是哪一个？</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>最后留一个问题给你：如果连“怎么量”都需要先被验证，我们手里那些看起来最硬的数字，下一次被翻过来检查的时候，你猜最先倒下的是哪一个？</p></article><a class="back" href="../../index.html">← 返回前沿科技综述</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,16 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h1>本期主题概览</h1>
+<nav class="top"><a class="on" href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h1>本期主题概览</h1>
 <p>主问题：同一天里，密码的弱点被摆上谈判桌、模型被发现知道自己在被考、AI 研究员只交出 3.4 分——当尺子本身也开始摇晃，我们到底该拿什么，去衡量 AI，又该拿什么，去衡量自己？</p>
 <p>深讲：</p>
 <ul><li>密码学与安全：密码之后——从两家实验室联名声明，到 NSA 要求三家停手。</li><li>AI 治理与可监视性：模型知道自己在被考——损失曲线失灵与监视窗口收窄。</li><li>AI 研究能力评估：AI 研究员首考 3.4 分——Meta 的 29 道实验室大题。</li></ul>
@@ -92,7 +103,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>三个深讲讲完了，横向看一眼，它们其实是同一个故事的三个切面。密码那一段，问题是“发现了弱点之后谁说了算”；损失曲线那一段，问题是“尺子本身还准不准”；AI 研究员那一段，问题是“干活的人到底行不行”。合起来就是一句话：当 AI 越来越能干，我们用来判断它的标准、程序和人手，全都开始跟不上了。</p>
 <p>分人群说几句。对普通人：你不需要记住 0.904 和 0.902 的区别，只需要记住一件事。以后听到“AI 通过了某某考试”“AI 发现了某某弱点”的时候，多问一句：这场考试是谁出的题、谁在监考、考的是真本事还是应试技巧。对一线从业者：Mini-Frontier-Lab 的 3.4% 不是让你放弃用智能体，而是提醒你，智能体现在最适合干的。是那些目标清晰、反馈很快、错了能立刻重来的活；一旦任务拉长到几小时、中间还要自己判断方向，就得有人在旁边盯着。对做决策、管资源的人：后量子迁移的时间表已经从“几年后”提前到 2027 年上半年，这不是建议。是倒计时；同样，评估与监视的投入也得跟上，否则你手里的模型越强，你对它的了解就越少。</p>
 <p>回访环节。2026-12-04 期的递归自我改进锚点今天到期：Mini-Frontier-Lab 带来了新证据。智能体做 AI 实验室工作的最高达标率只有 3.4%，全流程能训出可聊天的模型。但训出的模型在独立完成终端任务上得分为 0；这支持 12-04 期“会赢不等于会改进”的怀疑，锚点保持开放。2026-12-02 期的智能体外壳、2026-11-30 期的量子生物学。2026-12-03 期的超导表面码三处锚点已经逾期，本期素材没有新进展，保持开放。2026-12-05 期的两处锚点 12 月 9 日到期：密码弱点锚点本期已有新进展。判断更新为弱点真实且已被官方承认为加速后量子迁移的理由，但“到底多危险”仍取决于迁移速度；庞加莱锚点本期没有新进展。</p>
-<p>最后留一个问题：今天的三把尺子——密码、考卷、研究员——每一把都在提醒我们，衡量 AI 的标准正在被 AI 本身改写。那么下一把尺子，该由谁来造，又该由谁来校准？</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>最后留一个问题：今天的三把尺子——密码、考卷、研究员——每一把都在提醒我们，衡量 AI 的标准正在被 AI 本身改写。那么下一把尺子，该由谁来造，又该由谁来校准？</p></article><a class="back" href="../../index.html">← 返回前沿科技综述</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

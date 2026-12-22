@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,13 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
+nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h1>前沿科技每日综述 · 2026-12-01</h1>
+<nav class="top"><a class="on" href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h1>前沿科技每日综述 · 2026-12-01</h1>
 <h2>本期主题概览</h2>
 <p><strong>本期主问题</strong>：当 AI 的本事一天比一天响亮——能破密码、能造分子、甚至用人脑细胞算账——我们靠什么验货？</p>
 <p><strong>深讲三题</strong></p>
@@ -75,7 +89,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>把今天这三条深讲放在一起看，能发现一个共同的底色：技术演示和理论突破跑在最前面，但距离真实世界里稳定、可控的落地，中间都还隔着一道“验证的门槛”。先看安全领域，旧金山的 Anthropic 发布了原则上能破解两种“结构化格”加密系统的量子算法，听起来很惊悚，但 MIT 密码学研究者 Yael Kalai 直言它目前活在“理论国度”，实际破解需要宇宙尺度的时间，对互联网安全没有实际威胁。再看生物计算，澳大利亚墨尔本 Cortical Labs 公司推出的 CL1 处理单元已经包含了超过 200,000 个神经元，研究团队自述用“水库计算”框架只需几分钟就能训练它玩马里奥赛车，可它被寄予厚望的节能优势至今仍未实现，整体还处在早期。到了 AI 分子设计，Nature 评述也指出，生成式 AI 能画出漂亮的蛋白质结构，在计算基准上拿高分，但真正缺的是完整的发现漏斗和湿实验命中率。三件事都在提醒我们：跑通一个例子、写出一个理论，和在现实中长期管用，完全是两码事。</p>
 <p>那这波信息对不同位置的人意味着什么、又该盯紧什么呢？对普通人来说，不用被“加密被破解”或“人脑计算机”的传言吓到。正如伦敦大学学院数学物理学家 Toby Cubitt 所说，到目前为止，传言比现实吓人得多，当前已部署的混合加密体系并没有因此失效。你真正该盯的，是这些技术何时跨越理论和早期演示，拿出经过验证的安全与实用结果。对一线从业者来说，单点成功故事和静态计算基准已经不够用了。你更需要盯住全流程的真实表现，比如把实验失败分类记录成“失败本体”来沉淀高质量负数据，或者像密码学界看待“结构化格”那样，尽早摸清长处与弱点，为未来的系统升级留出余地。对做决策和管资源的人而言，评估前沿投入时，不能只看模型提出了多少候选物或演示有多惊艳。你该盯紧可比条件下的实验命中率、每个经验证候选物的真实成本与耗时，以及产品初次发布后持续测试这类长期保障机制，把资源花在经得起现实检验的环节上。</p>
 <p>最后例行说明一下回访环节，本期节目没有到期的验证锚点，因此暂不做对照复盘。</p>
-<p>当越来越多的突破率先发生在“理论国度”和演示台前，你认为下一次我们该拿什么尺子，去量出一项技术是不是真的走到了改变现实的那一步？</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>当越来越多的突破率先发生在“理论国度”和演示台前，你认为下一次我们该拿什么尺子，去量出一项技术是不是真的走到了改变现实的那一步？</p></article><a class="back" href="../../index.html">← 返回前沿科技综述</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

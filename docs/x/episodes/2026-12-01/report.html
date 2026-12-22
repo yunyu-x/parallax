@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,17 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
-.xlatest{border-style:dashed}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h2>本期主题概览</h2>
+<nav class="top"><a href="../../../index.html">前沿科技综述</a><a class="on" href="../../../x/">X 热点</a><a href="../../../reading/">读书分享</a><a href="../../../github/">GitHub 热榜</a></nav><article class="report"><h2>本期主题概览</h2>
 <p><strong>今日最热</strong>：贝佐斯亲自下场发帖，亚马逊发布首个开源权重模型 Ergo。</p>
 <p><strong>六条速览（按主题）</strong></p>
 <ul><li>大模型发布：亚马逊 Ergo（1.1 万亿参数开源权重） / 谷歌 CellGemma 生物模型</li><li>芯片与算力：英伟达 GTC 发布 Nemotron 4 与 OpenShell / 黄仁勋国会作证与「两款新芯片」预告</li><li>AI 安全：英国 AISI 报告 GPT-6 Astra 系列攻破其史上最难靶场（附官方披露的前提）</li><li>国产算力：DeepSeek 开源昇腾平台推理代码，罕见披露真实业务数据</li></ul>
@@ -55,7 +65,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>第四条是黄仁勋。12 月 1 日他在美国国会作证约 11 小时，多次回答记不清，被议员当场批评。这场作证的背景是，他 11 月曾辞任又火速复任，正处在风口浪尖上。同一天，爆料账号 Watcher Guru 的帖子说，他告诉特朗普有两款不可思议的新芯片要来，这条帖子有六千多赞；特朗普此前也公开讲过，新芯片性能会大幅领先现在的 Blackwell。作证是事实，但新芯片只有一句话预告，没型号没参数，先当宣传听，别当产品发布。</p>
 <p>第五条值得认真听。英国 AI 安全研究所报告说，OpenAI 的 GPT-6.2 Astra 和 GPT-6 Astra，把他们史上最难的网络攻防靶场 Zero Energy 全部打穿了，最快的一次只用五小时十八分、成本约五十美元。这个靶场没有预设攻击路线，是按最佳安全实践搭的。但必须提醒：测试时关闭了模型的安全防护，靶场还有一处配置失误给了模型便利，这些都是研究所自己披露的。所以结论是能力涨得吓人，但别直接等同于能攻破真实企业网络。</p>
 <p>最后一条来自国内。DeepSeek 昨晚宣布开源它在华为昇腾平台上的生产级推理代码，还罕见地公布了真实业务数据：高峰时段首字延迟 277 毫秒，按闲时价格测算，每张卡每小时大约能跑出 118 元的推理收入，缓存命中率 97.2%。它也大方承认，跟某个没点名的竞品比还有约 2.7 倍差距，业内普遍猜测那是英伟达的 B200，但这只是推测。数据是官方自述，不过敢把差距一起公布，这份坦白本身就值得关注。业内认为，这次开源能降低国产模型在国产芯片上的部署门槛，消息第二天直接带涨了多只昇腾概念股，71 只成分股里有 14 只涨停。</p>
-<p>这就是 12 月 1 日的 X 科技圈：一半是真发布，一半是预告和自述。数字先记下来，真正的评测，我们等后续。</p></article><a class="back" href="../../../index.html">← 返回全部期次</a>
+<p>这就是 12 月 1 日的 X 科技圈：一半是真发布，一半是预告和自述。数字先记下来，真正的评测，我们等后续。</p></article><a class="back" href="../../../x/">← 返回 X 热点</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

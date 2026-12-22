@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,17 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
-.xlatest{border-style:dashed}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h1>本期主题概览</h1>
+<nav class="top"><a class="on" href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h1>本期主题概览</h1>
 <p>主问题：当 AI 开始替我们做决定——打游戏、筛药物、帮科学家想点子——我们凭什么相信它做得对？</p>
 <p>深讲：</p>
 <ul><li>智能体与自动化：智能体外壳的苦涩教训——越少管，模型干得越好？</li></ul>
@@ -70,7 +80,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>对一线从业者来说，现在最该做的是重新审视弱模型时代留下的工程补丁。硬编码工作流和域内启发式规则，在强模型上很可能反成牢笼。接下来该盯紧干净的工具接口、长期记忆管理，以及真实分布下的误杀率与校准治理。毕竟连日常用 AI 的科研人员里，都还有约 45% 的受访者需要花时间检查或纠正模型回答。别再被单次跑分的标题数字牵着走了。</p>
 <p>对做决策、管资源的人来说，这是一份及时的降本与风控提示。与其在臃肿的定制外壳和多余的思考 token 上堆预算，不如直接评估极简外壳加前沿模型的性价比。更重要的是，在批准任何安全中间件或自动决策系统上线前，必须盯住分布偏移测试与假阳性代价。别只看域内验证集上好看的数字就拍板。</p>
 <p>顺带说一句回访：今天这期没有到期的预测锚点，就不做核对了。</p>
-<p>最后，回到我们开场抛出的那个问题，留给你一起琢磨。当模型越来越强、越来越不需要人类在外面替它“规定怎么做事”，我们自己最不该放手、必须牢牢握在手里的那部分决定权，究竟是什么？</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>最后，回到我们开场抛出的那个问题，留给你一起琢磨。当模型越来越强、越来越不需要人类在外面替它“规定怎么做事”，我们自己最不该放手、必须牢牢握在手里的那部分决定权，究竟是什么？</p></article><a class="back" href="../../index.html">← 返回前沿科技综述</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

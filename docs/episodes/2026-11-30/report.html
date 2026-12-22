@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,17 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
-.xlatest{border-style:dashed}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h1>本期主题概览</h1>
+<nav class="top"><a class="on" href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h1>本期主题概览</h1>
 <p>主问题：量子计算机搬进医院食堂，AI 替医生做决定，芯片学大脑记笔记——这一天的前沿都在向生命偷师。偷到的，是真本事还是形似？</p>
 <p>深讲：</p>
 <ul><li>量子与生命科学：量子计算机搬进医院食堂——生物学家为什么开始认真用它</li><li>医疗 AI：AI 不再只是答题——它开始替医生做决定</li><li>类脑计算：让脉冲网络学会用突触记笔记——局部学习规则的新一步</li></ul>
@@ -69,7 +79,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>最后收个尾。把今天三个深讲摆在一起，共同模式其实很清楚：这一天的前沿，不再只是让机器算得更快，而是把生命系统的工作方式直接搬进机器——量子系统“一动全动”的相互作用、临床决策里那种有边界、要校准、担得起责的判断方式、大脑用局部痕迹记事的学习规则。而三项工作不约而同做了同一件事：把失败也写出来。量子特稿自己写明尚无广泛实际优势，医学模型作者自己写明微调会掉点、筛查数字还没过同行评审，类脑研究自己承认尺子还没对齐。验货的意识，比任何单项成绩都更值得记下来。</p>
 <p>分人群说几句。如果你是普通人：AI 筛查、AI 分诊离你的生活已经不远了，今天那个一千多万人队列的筛查系统，瞄准的正是“高风险的人没走进筛查”这个真实缺口。但请记住今天这些数字全部来自预印本，离临床可用还隔着同行评审和前瞻验证，听到“准确率”先问一句：在谁身上测的、在哪个队列上验的。如果你是一线从业者：做医疗 AI，先建评测和校准，再谈上线；做类脑和智能体，先问你的学习规则能不能本地完成、你的评估噪声有多大——今天地图里那项自进化记忆的研究说，至少一半的“改进”可能只是噪声。如果你是做决策、管资源的人：量子生物学现在值得下注的是问题清单和人才，不是立刻采购机器；克利夫兰诊所把量子计算机摆进食堂，解决的正是“买回来没人用”这个最常见的问题。医疗 AI 这边，采购时别只看总分，要对方拿出分人群的校准报告；类脑和自进化系统这边，立项时先把评估噪声测出来，不然一半的“进展”都是幻觉。</p>
 <p>回访环节：本期没有到期的旧判断要回访，本期留一个新锚点——丁型肝炎病毒的基因组已经装进了 117 个量子比特，下一步就看有没有团队在真实量子硬件上跑出第一个经典方法做不到的组装子任务；如果后续工作显示数据加载的成本吞掉了全部优势，本期对量子生物学的乐观就要下修。</p>
-<p>回到开场的问题：偷到的，是真本事还是形似？今天的答案是：一半一半。手法是真的，胜势还没到。那么下一个问题留给你：当机器越来越像生命，我们验货的尺子，配不配得上它们变强的速度？</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>回到开场的问题：偷到的，是真本事还是形似？今天的答案是：一半一半。手法是真的，胜势还没到。那么下一个问题留给你：当机器越来越像生命，我们验货的尺子，配不配得上它们变强的速度？</p></article><a class="back" href="../../index.html">← 返回前沿科技综述</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

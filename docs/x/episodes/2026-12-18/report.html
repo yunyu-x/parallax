@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,7 +32,14 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
 section.col{scroll-margin-top:16px;margin:0 0 40px}
@@ -43,9 +50,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h1>X 热点 · 2026-12-18</h1>
+<nav class="top"><a href="../../../index.html">前沿科技综述</a><a class="on" href="../../../x/">X 热点</a><a href="../../../reading/">读书分享</a><a href="../../../github/">GitHub 热榜</a></nav><article class="report"><h1>X 热点 · 2026-12-18</h1>
 <p>今日最热：Air Katakana 的定时求救帖刷了五六百万浏览，本人现状未证实、指控被 KAIST 否认。</p>
 <ul><li><strong>模型与产品</strong>：Mistral 5 Nano/Flash 开源权重预览；Claude quick write 听写进任何应用 + 实时翻译；Perplexity 发布编码智能体；马斯克公布 Grok 路线图（下周 4.8、圣诞夜开训 3.6 万亿）。</li><li><strong>技术解析</strong>：DeepSeek 的 41 分公开对账——换外壳差几分，原生工具下反超 Kimi。</li><li><strong>资源帖</strong>：Anthropic AI 原生 SDLC 长文（先修瓶颈、速度+质量双指标）；Matt Shumer 的「先建模对方」沟通指令（收藏为点赞两倍多）。</li></ul>
 <hr>
@@ -67,7 +74,8 @@ footer a{color:var(--accent);text-decoration:none}
 <h2>8. 资源帖 · 一段让智能体「先建模对方」的沟通指令</h2>
 <p><strong>核心观点</strong>：Matt Shumer 12 月 18 日分享一段可直接粘进个人智能体的指令，收藏数是点赞的两倍多。骨架四层：沟通前先建模对方——他已知什么、需要知道什么、不该知道什么、会推断出什么；区分「帮你写」的信息和「该写进去」的信息，隐私上下文默认不进正文；以每字符的清晰度为优化目标；草稿交给一个没有上下文的新智能体审，迭代到它不用追问就懂，再压缩到清晰、完整、自然的临界点。<strong>可直接拿走的资源</strong>：这段指令本身，邮件、客服、跨团队协作都能套；配套动作是让新会话的智能体当收件人试读。<strong>提醒</strong>：这是经验方法，没有实验数据，别写成实测有效。原帖经第三方简报转录，未直读。链接：https://aitimeline.news/English-Topics/2026-12-18-X%E8%8B%B1%E6%96%87%E7%83%AD%E7%82%B9%E9%80%89%E9%A2%98%E7%AE%80%E6%8A%A5/</p>
 <hr>
-<p>说明：热度排名来自第三方 X 热帖汇总（GeekXiao AI Daily 12-18 与 AI Timeline 12-18），互动量为第三方转录、非 X 官方直读；第 1 条浏览量转录逾五百万、达到硬门槛，其余新闻条目以事件重要性与多源热议入选，资源帖按资源价值入选，均已注明。Anthropic 生物猜想目录为今日综述深讲题材，本期不重复展开。厂商自述与未证实说法带限定词。</p></article><a class="back" href="../../../index.html">← 返回全部期次</a>
+<p>说明：热度排名来自第三方 X 热帖汇总（GeekXiao AI Daily 12-18 与 AI Timeline 12-18），互动量为第三方转录、非 X 官方直读；第 1 条浏览量转录逾五百万、达到硬门槛，其余新闻条目以事件重要性与多源热议入选，资源帖按资源价值入选，均已注明。Anthropic 生物猜想目录为今日综述深讲题材，本期不重复展开。厂商自述与未证实说法带限定词。</p></article><a class="back" href="../../../x/">← 返回 X 热点</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

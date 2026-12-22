@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,16 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h1>Parallax 特别节目 · 《谷歌AI之脑》第二期：技术线</h1>
+<nav class="top"><a href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a class="on" href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h1>Parallax 特别节目 · 《谷歌AI之脑》第二期：技术线</h1>
 <p><strong>书：</strong> 塞巴斯蒂安·马拉比《The Infinity Machine》，中文版《哈萨比斯：谷歌AI之脑》（湛庐 / 浙江科学技术出版社，2026 年 3 月，周健工译）<strong>时长：</strong> 约 39 分钟 · <strong>主讲：</strong> Alex</p>
 <p><strong>主问题：</strong> 同一套配方（深度学习 + 强化学习）怎么从像素走到棋盘，从棋盘走到蛋白质，又从蛋白质走到语言？它每一次换赛道，到底换了什么、没换什么？而当它一路赢下来之后，它的边界到底画在哪里？</p>
 <p><strong>四段：</strong> DQN：像素如何变成动作 · AlphaGo/AlphaZero：直觉加搜索 · AlphaFold 2/3：从进化信息读结构 · 分叉与汇合：Transformer、Sparrow、RLHF 与「奖励就够了」</p>
@@ -112,7 +123,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>所以回到开头那个问题：同一套方法，怎么从雅达利一路赢到围棋、蛋白质、语言？答案是，这套东西其实是一条轴。轴的一端是「从数据里认模式」，另一端是「从奖励里学生存」。DQN 站在轴的中间偏右，AlphaGo 站得更右，AlphaFold 把轴拧向了进化数据，语言模型把轴拧向了人类文本。轴本身没变，变的是数据从哪来、奖励从哪来。</p>
 <p>而它的边界，也就画出来了：这套配方能赢的地方，是奖励清晰、反馈及时、环境可重复的地方；它赢不了的地方，是奖励模糊、反馈延迟、环境不配合的地方。围棋的奖励是胜负，蛋白质的奖励是结构，数学题的奖励是答案，都是干净的。真实世界里的大部分问题，奖励都不干净。所以这套方法真正的考验，不在它能赢多少场比赛，在它走出这些干净的试验场之后，还能不能找到下一个干净的奖励。</p>
 <p>临走之前，留三个问题给你。第一个：如果你只能给一个智能体定一条奖励规则，你会定什么，又怎么防止它为了拿分去钻空子？第二个：AlphaGo Zero 不需要人类棋谱，但它需要围棋的规则。你的工作里，有没有哪一部分的「规则」是写得下来、可以让机器自己练的？第三个：语言模型学会的是人类说过的话，强化学习学会的是做对了的事。你觉得，下一代真正有用的助手，应该先学会说话，还是先学会做对？</p>
-<p>今天的节目就到这里。上一期我们问的是，造机器的人到底在解开宇宙的谜，还是在给人类出最后一道题。这一期的答案是：机器本身没有答案，它只是一面镜子，照出我们给它的奖励是什么样。我们下期再见。</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>今天的节目就到这里。上一期我们问的是，造机器的人到底在解开宇宙的谜，还是在给人类出最后一道题。这一期的答案是：机器本身没有答案，它只是一面镜子，照出我们给它的奖励是什么样。我们下期再见。</p></article><a class="back" href="../../reading/">← 返回读书分享</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

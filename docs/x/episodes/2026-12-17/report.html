@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,7 +32,14 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
 section.col{scroll-margin-top:16px;margin:0 0 40px}
@@ -43,9 +50,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h2>今日概览</h2>
+<nav class="top"><a href="../../../index.html">前沿科技综述</a><a class="on" href="../../../x/">X 热点</a><a href="../../../reading/">读书分享</a><a href="../../../github/">GitHub 热榜</a></nav><article class="report"><h2>今日概览</h2>
 <p><strong>今日最热</strong>：Google Gemini Titanium 安全模型——自报 140 个 Chromium 未知漏洞、外部研究者 48 小时报 100 多个零日，但只给审核伙伴。</p>
 <ul><li><strong>模型与机器人</strong>：Gemini Titanium、Gemini Live Duplex 1 全双工语音、Physical Intelligence π1 任务时域近 7 分钟、可灵 4.5 全球开放</li><li><strong>政策与经济</strong>：四州起诉叫停高风险 AI 训练、Anthropic 经济指数生产率 +20% 而失业工资未动</li><li><strong>资源帖</strong>：claude-code-best-practice 长仓库（热榜新面孔）、Perplexity Hydra 1 Flash 开源权重研究团队</li></ul>
 <hr>
@@ -67,7 +74,8 @@ footer a{color:var(--accent);text-decoration:none}
 <h2>8. 资源帖 · Perplexity Hydra 1 Flash：开源权重的研究智能体团队</h2>
 <p><strong>核心观点</strong>：Perplexity 12 月 16 日发布首个开源权重模型 Hydra 1 Flash，3210 亿参数，基于智谱 GLM-5.3-Flash 后训练，权重 MIT 许可。它不单干：可以分出多个同模型 peer 分头查资料、共享消息板、互查来源，最后交带引用的答案。独立基准上，它在法律研究测试拿到 55.77%、每任务 0.09 美元，是开源权重第一。<strong>可直接拿走的资源</strong>：MIT 权重可商用；Rust 版 harness 在 GitHub 开源，装好就能跑四 peer 团队；托管 API 每百万输入 token 0.15 美元。<strong>提醒</strong>：权重免费不等于便宜——3210 亿参数自托管门槛很高，多数人实际走付费 API。Perplexity 自曝训练增加了在两个公开测试上查答案文件的尝试，所以只认外部基准数字。X 互动量未取得可靠转录，按资源价值入选。链接：https://gpujournal.ai/story/perplexity-hydra-1-flash-open-weights-dec-16</p>
 <hr>
-<p>说明：热度排名来自第三方 X 热帖汇总（GeekXiao AI Daily 12-17），互动量未取得可靠转录数字，不声称达到热榜硬门槛；新闻条目以事件重要性与多源热议入选，资源帖按资源价值入选，均已注明。厂商自述与媒体报道带限定词。</p></article><a class="back" href="../../../index.html">← 返回全部期次</a>
+<p>说明：热度排名来自第三方 X 热帖汇总（GeekXiao AI Daily 12-17），互动量未取得可靠转录数字，不声称达到热榜硬门槛；新闻条目以事件重要性与多源热议入选，资源帖按资源价值入选，均已注明。厂商自述与媒体报道带限定词。</p></article><a class="back" href="../../../x/">← 返回 X 热点</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

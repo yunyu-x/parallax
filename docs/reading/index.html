@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallax · 读书分享</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1c1a17;--muted:#6f6a61;--line:#e5e0d5;--accent:#b3541e;--accent-soft:#f3e2d3}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
+header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
+header.site p{margin:0;color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 20px}
+.card .date{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.08em}
+.card .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 10px;font-size:12px;margin-left:8px;vertical-align:1px}
+.card h2{font-size:21px;margin:8px 0 10px;line-height:1.45}
+.card p.sum{color:var(--muted);font-size:15px;margin:0 0 14px}
+.card audio{width:100%;margin:2px 0 10px}
+.card .links a{color:var(--accent);text-decoration:none;font-size:14px;margin-right:18px}
+.card .links a:hover{text-decoration:underline}
+.card .archived{color:var(--muted);font-size:14px}
+article.report{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 30px 12px}
+article.report h1{font-size:25px;line-height:1.4;margin:0 0 18px}
+article.report h2{font-size:20px;margin:26px 0 8px}
+article.report h3{font-size:17px;margin:20px 0 6px}
+article.report p{margin:0 0 14px;font-size:16px}
+article.report blockquote{margin:0 0 14px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+article.report blockquote p{margin:0}
+article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
+.back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
+nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<nav class="top"><a href="../index.html">前沿科技综述</a><a href="../x/">X 热点</a><a class="on" href="../reading/">读书分享</a><a href="../github/">GitHub 热榜</a></nav><header class="site"><h1>Parallax · 读书分享</h1><p>每周一期经典共读，拆开揉碎一本经典；特别节目深挖一本书的来龙去脉。音频与文稿永久保留。</p></header><section class="card"><div class="date">2026-12-12<span class="badge">经典共读</span></div><h2>Parallax 经典共读 · 《失控》（凯文·凯利）</h2><p class="sum">36 分钟双人对谈拆开凯文·凯利《失控》：蜂群思维、九律、生物逻辑、人工进化——没有首领的系统怎么更聪明，外加怎么读这本书才划算、以及它哪里过时了。</p><audio controls preload="none" src="../books/out-of-control/audio.mp3"></audio><div class="links"><a href="../books/out-of-control/audio.mp3">下载音频</a><a href="../books/out-of-control/report.html">阅读文稿</a></div></section><section class="card"><div class="date">2026-12-10<span class="badge">特别节目</span></div><h2>Parallax 特别节目 · 《谷歌AI之脑》第二期：技术线</h2><p class="sum">39 分钟技术深讲：DQN 的经验回放与目标网络、AlphaGo 的直觉加搜索与第 37 手、AlphaFold 2/3 从 58.9 到 92.4 的三处关键改法、Transformer 与强化学习路线的分叉与汇合。</p><audio controls preload="none" src="../specials/hassabis-tech/audio.mp3"></audio><div class="links"><a href="../specials/hassabis-tech/audio.mp3">下载音频</a><a href="../specials/hassabis-tech/report.html">阅读文稿</a></div></section><section class="card"><div class="date">2026-12-08<span class="badge">特别节目</span></div><h2>Parallax 特别节目 · 《哈萨比斯：谷歌AI之脑》</h2><p class="sum">40 分钟深入讲解马拉比的哈萨比斯授权传记：棋盘上的直觉、游戏工作室的崩塌、海马体的发现、DeepMind 与 AlphaGo、AlphaFold 与诺奖，以及他在大模型时代的慢半拍。</p><audio controls preload="none" src="../specials/hassabis/audio.mp3"></audio><div class="links"><a href="../specials/hassabis/audio.mp3">下载音频</a><a href="../specials/hassabis/report.html">阅读文稿</a></div></section><footer>读书分享音频与文稿永久保留</footer>
+</div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
+</body>
+</html>

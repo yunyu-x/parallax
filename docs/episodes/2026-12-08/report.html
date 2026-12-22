@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,16 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h2>本期主题概览</h2>
+<nav class="top"><a class="on" href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h2>本期主题概览</h2>
 <p><strong>主问题：</strong> 今天这批消息里，模型开始学着替人做决定，攻击者开始让机器替自己动手，英伟达又把一批模型一次开源——当“做决定”这件事本身开始被批量生产，我们到底该拿什么，去衡量一个决定值不值得信？</p>
 <p><strong>深讲三题：</strong></p>
 <ul><li>智能体与决策模型：做决定的模型——VLX-Decide 与行动决策模型，一次前向传播就替你选好下一步</li><li>安全与攻防：攻击也开始自动化——51 起事件的时间线与看不见的提示注入</li><li>开源模型与算力：英伟达的 NeurIPS 开源三连——最佳论文、块生成与 50 倍节能的气候模拟</li></ul>
@@ -117,7 +128,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>新的证据有两面：一面是VLX-Decide的RSI：论文自报，20亿参数模型在Decision Index文本赛道上从35.3分提升到64.5分。数字尚未经独立验证；另一面是同一天提交的Imitation研究，提醒我们筛选会固化学生与老师共有的错误，而准确率保持不变或上升，分数上去不等于错误被纠正。</p>
 <p>所以结论是：这个锚点继续开放，“自我改进可能只是变会赢”的怀疑没有被推翻，反而同时有了支持与提醒两面的新证据。真正能下结论的，是更大规模、更长周期、换评估集之后的稳定性。</p>
 <p>另外三个逾期的锚点，今天没有直接的新证据，继续开放：12月2日期的智能体外壳之争、11月30日期的量子生物学、12月3日期的超导表面码保真度。没有消息，本身也是一种消息：这些判断还悬着，等证据来。</p>
-<p>最后留一个问题给你：当做决定的速度越来越快、成本越来越低，我们最后的防线，会不会不是更快的模型，而是更慢的、愿意停下来验货的人？</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>最后留一个问题给你：当做决定的速度越来越快、成本越来越低，我们最后的防线，会不会不是更快的模型，而是更慢的、愿意停下来验货的人？</p></article><a class="back" href="../../index.html">← 返回前沿科技综述</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

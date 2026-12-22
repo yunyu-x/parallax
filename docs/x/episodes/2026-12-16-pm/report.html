@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,7 +32,14 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
 section.col{scroll-margin-top:16px;margin:0 0 40px}
@@ -43,9 +50,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h2>本期概览</h2>
+<nav class="top"><a href="../../../index.html">前沿科技综述</a><a class="on" href="../../../x/">X 热点</a><a href="../../../reading/">读书分享</a><a href="../../../github/">GitHub 热榜</a></nav><article class="report"><h2>本期概览</h2>
 <p><strong>今日最热：Anthropic 内部约 43,000 个智能体同时运行，员工约 5,300 人——智能体是员工的八倍（厂商自报）。</strong></p>
 <ul><li><strong>事件与钱</strong>：OpenAI 声称证明百万美元 Beal 猜想（未同行评审）；国行 Apple 智能上线、Siri 可选阿里千问；Anthropic/OpenAI/Meta 联合披露欺骗招募流水线（被点名公司已否认）。</li><li><strong>产品与热帖</strong>：Google Lyria 4 先规划再生成音乐；「完全解决了 JEPA」三行帖过热榜硬门槛但未证实。</li><li><strong>资源帖</strong>：@addyosmani 长帖——给智能体验证自己的办法（verify 技能、TLA+、反驳式审查）；Perplexity——强模型带队、便宜模型干活胜过路由器（厂商自测）。</li></ul>
 <hr>
@@ -67,7 +74,8 @@ footer a{color:var(--accent);text-decoration:none}
 <h2>8. 资源帖 · Perplexity：强模型带队，便宜模型干活，胜过路由器</h2>
 <p><strong>核心观点</strong>：Perplexity 的研究帖比较了两种省钱法：路由器在两个模型之间二选一，或者强模型当队长、把子任务用书面简报分给便宜模型。158 个任务上，强弱搭配得分 53.1%、每任务 3.32 美元；两家路由器用同样的两个模型，约 41%、约 7 美元；强模型单干 53.0%、6.32 美元。角色反过来，弱模型带队，得分跌到 33.5%。<strong>可直接拿走的资源</strong>：分工范式本身——强模型负责规划和验收，便宜模型在共享目录里执行、交报告；交接用书面简报，不要把整段对话塞过去。<strong>提醒</strong>：这是厂商自测，每组只跑一次，省下的钱几乎全来自它自家的研究基准，而且 Perplexity 本身就卖路由产品。范式值得抄，数字要在自己的负载上复测。互动量未取得可靠转录，按资源价值入选。链接：https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/</p>
 <hr>
-<p>说明：互动数字为第三方转录，仅作量级参考；第 7、8 条资源帖互动量未取得可靠转录，按资源价值入选并已注明；第 6 条原帖为 12 月 13 日，热度峰值与核查在窗口内。本期与上午补做期去重，只收新增。</p></article><a class="back" href="../../../index.html">← 返回全部期次</a>
+<p>说明：互动数字为第三方转录，仅作量级参考；第 7、8 条资源帖互动量未取得可靠转录，按资源价值入选并已注明；第 6 条原帖为 12 月 13 日，热度峰值与核查在窗口内。本期与上午补做期去重，只收新增。</p></article><a class="back" href="../../../x/">← 返回 X 热点</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

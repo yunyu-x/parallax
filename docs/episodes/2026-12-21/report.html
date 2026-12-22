@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,7 +32,14 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
 section.col{scroll-margin-top:16px;margin:0 0 40px}
@@ -43,9 +50,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h2>本期主题概览</h2>
+<nav class="top"><a class="on" href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h2>本期主题概览</h2>
 <p><strong>主问题：当最强的能力不再公开出售，而是按身份、用途和风险配给——公开市场还剩下什么，我们又该信谁的数字？</strong></p>
 <p><strong>深讲三题</strong></p>
 <ul><li><strong>网络安全与准入：把钥匙只给查过身份的人</strong>——OpenAI 的 GPT-6.2 Cyber 自述在评测中 82.7% 情形实现任意代码执行，只给经审查的 Daybreak 客户；价格与入选标准未公开。</li><li><strong>前沿工程与邀请制：邀请函后面的模型</strong>——Voyager 把 GPT-Ada 按问题逐案授予入选伙伴，芯片设计估计吞吐为参考核心 5.0 倍，两篇物理学预印本尚未评审。</li><li><strong>公开模型与重定向：价格没变，用途被配给</strong>——Claude Opus 5.6 跨过 CB-2 生化阈值仍公开发布，分类器把生物、密码学与预训练请求重定向到旧模型。</li></ul>
@@ -140,7 +147,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>分人群说。普通人先记住一件事：你买到的模型名，不等于你每次都用到了那个模型。被重定向时留通知，看清实际回答的是哪一档。一线从业者要把准入当成供应链风险：关键工作流压在邀请制能力上，先问退出路径和复现证据，别只看发布页数字。做决策管资源的人，盯三样东西：独立复现、准入标准、误伤与申诉记录。没有这三样，安全叙事和商业护城河就分不开。</p>
 <p>最后回访到期锚点。派一第三方复现，窗口内未见独立团队在未参与设计场景中的复现新证据，仍是公司自评口径，继续开放。Mistral 5预览转正，窗口内仍是预览口径，未见正式版分数、价格与许可证变动，继续开放。厄尔尼诺碳汇，Nature 12月18日报道、12月21日转述称，自8月以来大气二氧化碳累积速度接近过去十年平均的2倍，研究者归因于破纪录厄尔尼诺叠加气候变化削弱陆地碳汇；预计碳汇2028年回到原有强度，恢复尚未发生，脉冲判断暂维持，继续开放。</p>
 <p>今天的新锚点也记下，72小时后回访。GPT-6.2 Cyber的独立复现与准入标准是否公开。Voyager伙伴成果能否被非伙伴复现、芯片估计能否变成实测。Claude 5.6的误伤率与申诉路径是否公开。</p>
-<p>门已经立起来了。接下来要看的，是门上那把锁，到底锁的是风险，还是竞争。</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>门已经立起来了。接下来要看的，是门上那把锁，到底锁的是风险，还是竞争。</p></article><a class="back" href="../../index.html">← 返回前沿科技综述</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>

@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
 header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
 header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
 header.site p{margin:0;color:var(--muted);font-size:15px}
@@ -32,16 +32,27 @@ article.report blockquote p{margin:0}
 article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
 article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
 .back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
-nav.top{display:flex;gap:10px;margin:0 0 22px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
 nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<article class="report"><h2>本期主题概览</h2>
+<nav class="top"><a class="on" href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h2>本期主题概览</h2>
 <p><strong>主问题：当 AI 不再只是回答你，而是替你把一件事干上一天、把一个人生管上几个月——我们拿什么衡量它值不值得托付，又拿什么决定谁能拿到它？</strong></p>
 <p><strong>深讲三题</strong></p>
 <ul><li><strong>模型与能力：GPT-6.3 Astra：能干上一天的模型</strong>——持久模式给模型 24 小时，它能多做多少；以及 OpenAI 自家基准表与 Critical 级网络安全阈值之间，信任该落在哪。</li><li><strong>管制与开源：TRACE 法案：下载开源模型，先亮身份证</strong>——从管芯片、管算力，到管下载权本身；登记墙挡得住谁、拦不住谁。</li><li><strong>衡量与信任：PSIVal：个人智能体的 27.6%</strong>——Meta 给个人智能体出了一套“人生模拟考”，一次通过是演示，五次通过才是产品；以及这套完全不公开的基准，数字本身值不值得信。</li></ul>
@@ -125,7 +136,8 @@ footer a{color:var(--accent);text-decoration:none}
 <p>NSA 密码管制那条也一样：161 名密码学家这周要求重返前沿模型，但管制是否正式落地、由谁执行，仍无定论，继续开放。</p>
 <p>最后，按听众分三句话收束。做产品的人，Astra 的持久模式值得认真试一次长任务，但请先想好怎么审它——它越像成品，你越要查它的中间过程。研究者或开源社区的人，TRACE 法案的 25 天窗口值得盯住：它现在只是一项提案，但它背后的“设门”浪潮已经连成了线。每天用 AI 的普通人，请记住 PSIVal 的 27.6%：把一件需要跟进数周的事交给智能体之前，先问一句，它上次有没有在第五次也做对。</p>
 <p>今天的主问题没有标准答案，只有一个值得带走的判断：当 AI 从回答问题变成替你扛事，衡量的尺子、信任的底线、管制的边界，哪一个先得重画？我的答案是，尺子先行——因为没有可信的尺子，信任与管制都只能凭感觉。而可信的尺子，恰恰是这周三件事里最缺的那一个：Astra 的成绩单是自己出的，PSIVal 的考卷是不公开的，TRACE 的门还没有经过真正的辩论。</p>
-<p>留一个问题给你：如果你手里有一个能替你工作一整天的模型，你第一件交给它的事，是你最不想干的，还是你最不敢交给别人的？</p></article><a class="back" href="../../index.html">← 返回全部期次</a>
+<p>留一个问题给你：如果你手里有一个能替你工作一整天的模型，你第一件交给它的事，是你最不想干的，还是你最不敢交给别人的？</p></article><a class="back" href="../../index.html">← 返回前沿科技综述</a>
 </div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
 </body>
 </html>
