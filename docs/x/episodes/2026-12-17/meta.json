@@ -1,8 +1,9 @@
 {
   "date": "2026-12-17",
-  "mp3_rel": "episodes/2026-12-17/audio_briefing.mp3",
+  "mp3_rel": null,
   "size": 1306675,
   "summary": "## 今日概览 **今日最热**：Google Gemini Titanium 安全模型——自报 140 个 Chromium 未知漏洞、外部研究者 48 小时报 100 多个零日，但只给审核伙伴。 - **模型与机器人**：Gemini Titanium、Gemini Live Duplex 1 全双工语音、Physical Intelligence π1 任务时域近 7 分钟、可灵 4.5 全球开放 - **政策与经济**：四州起诉叫停高风险 AI 训练、Anthropic 经济指数生产率 +20% 而失业工资未动 - **资源帖**：claude-code-best-practice 长仓库（热榜新面孔）、Perplexity Hydra 1 Flash 开源权重研究团队 --- # X 热点简报 · 2026-12-17 ## 1. Google Gemini Titanium：强",
   "has_report": true,
-  "overview_text": "今日概览 今日最热：Google Gemini Titanium 安全模型——自报 140 个 Chromium 未知漏洞、外部研究者 48 小时报 100 多个零日，但只给审核伙伴。  模型与机器人：Gemini Titanium、Gemini Live Duplex 1 全双工语音、Physical Intelligence π1 任务时域近 7 分钟、可灵 4.5 全球开放  政策与经济：四州起诉叫停高风险 AI 训练、Anthropic 经济指数生产率 +20% 而失业工资未动  资源帖：claudecodebestpractice 长仓库（热榜新面孔）、Perplexity Hydra 1 Flash 开源权重研究团队"
+  "overview_text": "今日概览 今日最热：Google Gemini Titanium 安全模型——自报 140 个 Chromium 未知漏洞、外部研究者 48 小时报 100 多个零日，但只给审核伙伴。  模型与机器人：Gemini Titanium、Gemini Live Duplex 1 全双工语音、Physical Intelligence π1 任务时域近 7 分钟、可灵 4.5 全球开放  政策与经济：四州起诉叫停高风险 AI 训练、Anthropic 经济指数生产率 +20% 而失业工资未动  资源帖：claudecodebestpractice 长仓库（热榜新面孔）、Perplexity Hydra 1 Flash 开源权重研究团队",
+  "audio_archived": true
 }
