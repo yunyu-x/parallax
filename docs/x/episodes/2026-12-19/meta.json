@@ -1,8 +1,9 @@
 {
   "date": "2026-12-19",
-  "mp3_rel": "episodes/2026-12-19/audio_briefing.mp3",
+  "mp3_rel": null,
   "size": 1273651,
   "summary": "## 今日概览 今日最热：Gemini Helium 同价换代，榜单追平 Opus 只花三分之一钱。 - 模型与语音：Gemini Helium、GPT-Live-1.2 边听边说边看、Meta Glimmer 1.5 本地开源 - 验证与推理：Anthropic 三连发（Rattle/FlashProve/自托管）、QVAC Grid 宣称快 2.6 倍 - 资源帖：Addy Osmani 测试六层（长帖）、mattpocock/skills、Hamel 基准审计 --- # X 热点简报 · 2026-12-19 ## 1. Gemini Helium：同价换代，追平 Opus 只花三分之一钱 **发生了什么**：谷歌 DeepMind 12 月 19 日凌晨发布 Gemini Helium，接替上一代主力模型，API、AI Studio、Gemini 应用、搜索 AI 模式和 Git",
   "has_report": true,
-  "overview_text": "今日概览 今日最热：Gemini Helium 同价换代，榜单追平 Opus 只花三分之一钱。  模型与语音：Gemini Helium、GPTLive1.2 边听边说边看、Meta Glimmer 1.5 本地开源  验证与推理：Anthropic 三连发（Rattle/FlashProve/自托管）、QVAC Grid 宣称快 2.6 倍  资源帖：Addy Osmani 测试六层（长帖）、mattpocock/skills、Hamel 基准审计"
+  "overview_text": "今日概览 今日最热：Gemini Helium 同价换代，榜单追平 Opus 只花三分之一钱。  模型与语音：Gemini Helium、GPTLive1.2 边听边说边看、Meta Glimmer 1.5 本地开源  验证与推理：Anthropic 三连发（Rattle/FlashProve/自托管）、QVAC Grid 宣称快 2.6 倍  资源帖：Addy Osmani 测试六层（长帖）、mattpocock/skills、Hamel 基准审计",
+  "audio_archived": true
 }
