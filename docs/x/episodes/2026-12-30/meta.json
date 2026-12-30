@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-30",
+  "mp3_rel": "episodes/2026-12-30/audio_briefing.mp3",
+  "size": 1343919,
+  "summary": "## 本期概览 **今日最热：Gemini 4 代码被复制——官方认了入侵，权重有没有被拿走没说。** - **安全**：Gemini 4 代码副本外泄；Ansible Galaxy 令牌暴露、站点仍关；AI 智能体挖出 26 年 glibc 提权洞 - **资源帖**：SMAT 无老板智能体团队（长帖）；MiniCPM-o 5.5 全双工开源；Mundus Dev 单卡 3D 世界模型；Marlin-4B 2.6GB 本地模型；impeccable 设计词汇工具包 --- # X 热点简报 · 2026-12-30 ## 1. Gemini 4 代码被复制：官方认了，权重没说 **发生了什么**：谷歌披露，十二月二十四到二十五日，攻击者利用涉及员工凭据的漏洞，进入一个独立云测试环境，复制了 Gemini 4 Hydrogen 与 Carbon 某些版本的代码。已阻断，执法部门在查。相关帖",
+  "has_report": true,
+  "overview_text": "本期概览 今日最热：Gemini 4 代码被复制——官方认了入侵，权重有没有被拿走没说。  安全：Gemini 4 代码副本外泄；Ansible Galaxy 令牌暴露、站点仍关；AI 智能体挖出 26 年 glibc 提权洞  资源帖：SMAT 无老板智能体团队（长帖）；MiniCPMo 5.5 全双工开源；Mundus Dev 单卡 3D 世界模型；Marlin4B 2.6GB 本地模型；impeccable 设计词汇工具包"
+}
