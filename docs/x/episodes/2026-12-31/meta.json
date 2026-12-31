@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-31",
+  "mp3_rel": "episodes/2026-12-31/audio_briefing.mp3",
+  "size": 1233039,
+  "summary": "## 今日最热 Grok 被曝用 Claude 训练、马斯克在 X 回击；千问图像与语音同日双双上榜。 ### 模型资产与安全 - Grok 蒸馏 Claude 之争（双方未公开确认细节） - UI-TARS 满分漏洞修复上 npm，但 DNS rebinding 未修 - Anthropic 称挡下同类入侵（单一匿名来源） ### 模型发布 - Qwen-Image-3.5 与 Qwen-Audio-4 同日发布 ### 资源帖 - 【长帖】Heuristic Learning：让代码进化，不训权重 - LastKV：只留最后一层 KV - cursor/plugins 官方插件目录 - marketingskills 五十三个营销技能 --- # X 热点简报 · 2026-12-31 ## 1. Grok 蒸馏 Claude 被曝：马斯克在 X 上回击 **发生了什么**：纽约时报十",
+  "has_report": true,
+  "overview_text": "今日最热 Grok 被曝用 Claude 训练、马斯克在 X 回击；千问图像与语音同日双双上榜。  模型资产与安全  Grok 蒸馏 Claude 之争（双方未公开确认细节）  UITARS 满分漏洞修复上 npm，但 DNS rebinding 未修  Anthropic 称挡下同类入侵（单一匿名来源）  模型发布  QwenImage3.5 与 QwenAudio4 同日发布  资源帖  【长帖】Heuristic Learning：让代码进化，不训权重  LastKV：只留最后一层 KV  cursor/plugins 官方插件目录  marketingskills 五十三个营销技能"
+}
