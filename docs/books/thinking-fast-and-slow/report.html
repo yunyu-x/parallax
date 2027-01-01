@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallax 经典共读 · 《思考，快与慢》（丹尼尔·卡尼曼）</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1c1a17;--muted:#6f6a61;--line:#e5e0d5;--accent:#b3541e;--accent-soft:#f3e2d3}
+@media (prefers-color-scheme:dark){:root{--bg:#16140f;--card:#201d16;--ink:#ece7db;--muted:#a39a89;--line:#37332a;--accent:#e08a4c;--accent-soft:#3a2a1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:8px 20px 64px}
+header.site{padding:28px 0 8px;border-bottom:2px solid var(--ink);margin-bottom:28px}
+header.site h1{font-size:30px;margin:0 0 6px;letter-spacing:.02em}
+header.site p{margin:0;color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 20px}
+.card .date{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.08em}
+.card .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 10px;font-size:12px;margin-left:8px;vertical-align:1px}
+.card h2{font-size:21px;margin:8px 0 10px;line-height:1.45}
+.card p.sum{color:var(--muted);font-size:15px;margin:0 0 14px}
+.card audio{width:100%;margin:2px 0 10px}
+.card .links a{color:var(--accent);text-decoration:none;font-size:14px;margin-right:18px}
+.card .links a:hover{text-decoration:underline}
+.card .archived{color:var(--muted);font-size:14px}
+article.report{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 30px 12px}
+article.report h1{font-size:25px;line-height:1.4;margin:0 0 18px}
+article.report h2{font-size:20px;margin:26px 0 8px}
+article.report h3{font-size:17px;margin:20px 0 6px}
+article.report p{margin:0 0 14px;font-size:16px}
+article.report blockquote{margin:0 0 14px;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+article.report blockquote p{margin:0}
+article.report hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+article.report ul,article.report ol{margin:0 0 14px;padding-left:22px}
+.back{display:inline-block;margin:18px 0 0;color:var(--accent);text-decoration:none;font-size:14px}
+nav.top{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin:0 0 10px}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:20;width:42px;height:42px;line-height:42px;text-align:center;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:18px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.gh-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.gh-controls button,.gh-controls input[type=date]{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.gh-controls button:disabled{opacity:.45;cursor:default}
+.gh-controls .gh-date{font-size:14px;color:var(--muted)}
+.gh-controls a{color:var(--accent);text-decoration:none;font-size:14px}
+.embed-frame{width:100%;height:78vh;min-height:560px;border:1px solid var(--line);border-radius:14px;background:#0d1117}
+nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+nav.top a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+section.col{scroll-margin-top:16px;margin:0 0 40px}
+.col-head{border-bottom:2px solid var(--ink);padding:0 0 10px;margin:0 0 20px}
+.col-head h2{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+.col-head p{margin:0;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<nav class="top"><a href="../../index.html">前沿科技综述</a><a href="../../x/">X 热点</a><a class="on" href="../../reading/">读书分享</a><a href="../../github/">GitHub 热榜</a></nav><article class="report"><h1>Parallax 经典共读 · 《思考，快与慢》（丹尼尔·卡尼曼）</h1>
+<p><strong>书：</strong> 丹尼尔·卡尼曼《思考，快与慢》（英文版二零一一年出版，中文版二零一二年中信出版社，全书五部分三十八章）<strong>时长：</strong> 约 38 分钟（37 分 34 秒） · <strong>主讲：</strong> Alex · <strong>对谈：</strong> Jordan</p>
+<p><strong>主问题：</strong> 快判断什么时候可信，什么时候必须让慢系统，或者验证流程，接管？</p>
+<p><strong>四个思想：</strong> 一、系统一与系统二，快而自动对慢而费力（且只是隐喻） · 二、启发式与偏差，锚定、可得性、代表性 · 三、过度自信与规划谬误，信心来自故事连贯、解药是外部视角 · 四、前景理论，参照依赖、损失厌恶、框架效应</p>
+<p><strong>另有：</strong> 两个自我与峰终定律、怎么读这本书才划算，以及第四章启动效应被复现危机击穿、作者本人公开承认的完整交代。</p>
+<hr>
+<p><strong>Alex：</strong> 球棒和球共一美元一角，球棒比球贵一美元，球多少钱？</p>
+<p><strong>Jordan：</strong> 先别查答案，你第一反应是多少钱？</p>
+<p><strong>Alex：</strong> 很多人会抢答一角，直觉几乎不费力。</p>
+<p><strong>Jordan：</strong> 那正确答案是多少？</p>
+<p><strong>Alex：</strong> 正确答案是五分，球棒是一美元零五分。</p>
+<p><strong>Jordan：</strong> 也就是说，总价一美元一角会误导你？</p>
+<p><strong>Alex：</strong> 对，抢答的答案经不起把条件代回去验算。</p>
+<p><strong>Jordan：</strong> 哈佛、麻省理工和普林斯顿的学生也会答错吗？</p>
+<p><strong>Alex：</strong> 会，约半数人答错，书里第三章介绍了这道题。</p>
+<p><strong>Jordan：</strong> 这道题来自哪次认知反思测验？</p>
+<p><strong>Alex：</strong> 题目来自二零零五年认知反思测验。</p>
+<p><strong>Jordan：</strong> 答错是因为不够聪明，还是另有原因？</p>
+<p><strong>Alex：</strong> 不是智力不足，而是两个处理过程在抢答。</p>
+<p><strong>Jordan：</strong> 能分别说说这两个过程吗？</p>
+<p><strong>Alex：</strong> 刚才抢答的是系统一，后来验算的是系统二。</p>
+<p><strong>Jordan：</strong> 你的意思是一场答案里藏着两套系统？</p>
+<p><strong>Alex：</strong> 对，系统一先给答案，系统二再检查。</p>
+<p><strong>Jordan：</strong> 这正是本期要解决的快慢判断问题吗？</p>
+<p><strong>Alex：</strong> 对，快判断何时可信，何时必须交给验证？</p>
+<p><strong>Jordan：</strong> 听众听完具体要带走什么？</p>
+<p><strong>Alex：</strong> 四个思想，加一种读法，再做一次证据审查。</p>
+<p><strong>Jordan：</strong> 先从为什么读这本书说起，好吗？</p>
+<p><strong>Alex：</strong> 《思考，快与慢》，丹尼尔·卡尼曼著。英文版二零一一年出版，中文版二零一二年中信出版社。全书分为五部分，共三十八章。</p>
+<p><strong>Jordan：</strong> 这本书为什么值得今天重新读？</p>
+<p><strong>Alex：</strong> 因为今天谈决策模型，常直接借走系统一这个名字。这期要回到源头，看看快判断凭什么叫人信。</p>
+<p><strong>Jordan：</strong> 作者的学术分量来自哪里？</p>
+<p><strong>Alex：</strong> 卡尼曼二零零二年获诺贝尔经济学奖。获奖理由是将心理学洞见整合进经济科学。尤其是不确定性下的人类判断与决策。</p>
+<p><strong>Jordan：</strong> 这么说，他的研究一直盯着判断的不确定性？</p>
+<p><strong>Alex：</strong> 对，快与慢不是节奏偏好，而是判断机制。</p>
+<p><strong>Jordan：</strong> 本期最该带着走的四个思想是什么？</p>
+<p><strong>Alex：</strong> 双系统、启发式与偏差、过度自信与规划谬误。最后一个是前景理论。</p>
+<p><strong>Jordan：</strong> 这四个思想分别要解决什么问题？</p>
+<p><strong>Alex：</strong> 先分清谁在判断，再看判断怎样出错。接着检查信心来自哪里，最后修正风险与收益。</p>
+<p><strong>Jordan：</strong> 为什么还要加入一种读法？</p>
+<p><strong>Alex：</strong> 因为书里的判断工具很有力量，也容易被滥用到新场景。读法要帮你保留工具，又不把隐喻当事实。</p>
+<p><strong>Jordan：</strong> 还要审查这本书的哪些地方被证伪？</p>
+<p><strong>Alex：</strong> 对，我们要把经典结论和后续证据分开看。不能因为书经典，就把每句话当不可质疑的定律。今天先搭框架，后面再逐项追问证据。</p>
+<p><strong>Jordan：</strong> 那先讲系统一和系统二的基础区别，好吗？</p>
+<p><strong>Alex：</strong> 系统一自动、快速，几乎不费力地完成判断。系统二需要分配注意力，才能完成费力的思考。这组区分在书里第一章出现。</p>
+<p><strong>Jordan：</strong> 为什么叫系统一和系统二？</p>
+<p><strong>Alex：</strong> 名字借自心理学家斯坦诺维奇与韦斯特。</p>
+<p><strong>Jordan：</strong> 这只是作者自己的称呼吗？</p>
+<p><strong>Alex：</strong> 不是，这个称呼借自上述两位心理学家。</p>
+<p><strong>Jordan：</strong> 系统一能独立完成哪些事？</p>
+<p><strong>Alex：</strong> 它能认脸、读情绪，也能补全没有说完的句子。</p>
+<p><strong>Jordan：</strong> 这些任务都需要你停下来仔细想吗？</p>
+<p><strong>Alex：</strong> 不需要，系统一会自动处理这些信号。</p>
+<p><strong>Jordan：</strong> 系统二在这些时候会做什么？</p>
+<p><strong>Alex：</strong> 它通常很懒惰，常直接给系统一的直觉盖章。</p>
+<p><strong>Jordan：</strong> 是系统二认真检查后，系统一才更可靠吗？</p>
+<p><strong>Alex：</strong> 不一定，系统二也可能只为主张补一份理由。</p>
+<p><strong>Jordan：</strong> 那么真正被检查的是哪一个答案？</p>
+<p><strong>Alex：</strong> 被检查的往往是系统一先给出的那个答案。</p>
+<p><strong>Jordan：</strong> 这和球棒题里的验算有什么关系？</p>
+<p><strong>Alex：</strong> 球棒题里，系统二能算出五分，却也常被漏掉。</p>
+<p><strong>Jordan：</strong> 系统二为什么有时会懒得检查？</p>
+<p><strong>Alex：</strong> 因为费力思考有成本，直觉答案又足够连贯。</p>
+<p><strong>Jordan：</strong> 哪种直觉最容易让人自信？</p>
+<p><strong>Alex：</strong> 当眼前信息能拼出一个完整故事时，尤其如此。</p>
+<p><strong>Jordan：</strong> 系统一会主动寻找缺失的信息吗？</p>
+<p><strong>Alex：</strong> 不会，它更愿意用手边信息直接完成故事。</p>
+<p><strong>Jordan：</strong> 书里第七章的关键洞见是什么？</p>
+<p><strong>Alex：</strong> 所见即全部，系统一不问自己还缺了什么。</p>
+<p><strong>Jordan：</strong> 它为什么会接受一个不完整的解释？</p>
+<p><strong>Alex：</strong> 因为连贯的故事比有缺口的故事更容易生成。它还会把缺口悄悄填成合理情节。</p>
+<p><strong>Jordan：</strong> 那我们的信心到底来自什么？</p>
+<p><strong>Alex：</strong> 主要来自解释的连贯，而不是信息的完整。</p>
+<p><strong>Jordan：</strong> 连贯就足以证明判断可靠吗？</p>
+<p><strong>Alex：</strong> 不能，连贯只说明故事顺，不说明故事真。</p>
+<p><strong>Jordan：</strong> 怎样区分这两种情况？</p>
+<p><strong>Alex：</strong> 问一句：如果关键条件改变，结论还站得住吗？再问一句：这个结论经受过清楚、及时的反馈吗？</p>
+<p><strong>Jordan：</strong> 球棒题里，哪些条件没有被真正用上？</p>
+<p><strong>Alex：</strong> 一美元一角，以及球棒只比球贵一美元。把这两个条件放回答案，错误就显出来了。</p>
+<p><strong>Jordan：</strong> 所以“所见即全部”会不会制造盲目自信？</p>
+<p><strong>Alex：</strong> 会，因为没看见的部分不会自动发出警报。</p>
+<p><strong>Jordan：</strong> 系统二能不能专门去找这些缺失条件？</p>
+<p><strong>Alex：</strong> 可以，但前提是你真的把注意力分给它。</p>
+<p><strong>Jordan：</strong> 作者本人如何看待系统一和系统二？</p>
+<p><strong>Alex：</strong> 他亲口说，这两个系统是虚构角色，也是昵称。大脑里没有哪块地方是它们的家。</p>
+<p><strong>Jordan：</strong> 这句话是什么意思？</p>
+<p><strong>Alex：</strong> 它不是解剖学分区，而是帮助我们思考的隐喻。把它当隐喻用，别把它当脑区地图用。</p>
+<p><strong>Jordan：</strong> 隐喻为什么仍然有用？</p>
+<p><strong>Alex：</strong> 因为它能标记两种不同的工作负荷和速度。也能提醒你，直觉与审查不是同一件事。</p>
+<p><strong>Jordan：</strong> 什么样的环境适合相信快判断？</p>
+<p><strong>Alex：</strong> 环境规律稳定，反馈又快又清楚时，快判断可信。</p>
+<p><strong>Jordan：</strong> 能举一个贴近日常决策的方向吗？</p>
+<p><strong>Alex：</strong> 面对反复出现、条件稳定的问题，经验往往够用。</p>
+<p><strong>Jordan：</strong> 什么样的环境必须让慢系统接管？</p>
+<p><strong>Alex：</strong> 新环境、变化快，或反馈慢且模糊时，必须慢下来。没有反馈的地方，尤其不能只靠感觉加自信。</p>
+<p><strong>Jordan：</strong> “没有反馈”具体会留下什么问题？</p>
+<p><strong>Alex：</strong> 你不知道判断对不对，也就无法校正直觉。</p>
+<p><strong>Jordan：</strong> “反馈慢”为什么同样危险？</p>
+<p><strong>Alex：</strong> 因为行动与结果之间隔得太远，错误难以及时显现。</p>
+<p><strong>Jordan：</strong> 快系统可以先给方向，慢系统再接手吗？</p>
+<p><strong>Alex：</strong> 可以，但交接条件必须由你事先规定。</p>
+<p><strong>Jordan：</strong> 什么时候应该设置这种交接条件？</p>
+<p><strong>Alex：</strong> 当结果重要、错误代价高，或环境陌生时。还要看反馈能否揭示错误，而不是只给安慰。</p>
+<p><strong>Jordan：</strong> 能不能把判断流程说得更简单？</p>
+<p><strong>Alex：</strong> 先问规律稳不稳，再问反馈清不清。然后问错误代价大不大，最后决定是否验证。</p>
+<p><strong>Jordan：</strong> 如果直觉很强烈，还要照这个流程走吗？</p>
+<p><strong>Alex：</strong> 要，感觉强烈不等于证据充分。</p>
+<p><strong>Jordan：</strong> 什么样的验证才算有用？</p>
+<p><strong>Alex：</strong> 验证要能区分两种解释，而不是替结论找理由。最好先写下预测，再等待能判对错的反馈。</p>
+<p><strong>Jordan：</strong> 如果永远等不到反馈，该怎么办？</p>
+<p><strong>Alex：</strong> 就降低确定性，寻找更早、更便宜的结果信号。或者做小规模试探，避免一次押上全部代价。</p>
+<p><strong>Jordan：</strong> 这些建议是否都直接来自书中？</p>
+<p><strong>Alex：</strong> 本期先用书中框架搭判断，再让你追问证据。</p>
+<p><strong>Jordan：</strong> 说到证据，作者与特沃斯基的合作有多关键？</p>
+<p><strong>Alex：</strong> 他与阿莫斯·特沃斯基一九六九年起合作。</p>
+<p><strong>Jordan：</strong> 这段合作持续到什么时候？</p>
+<p><strong>Alex：</strong> 特沃斯基一九九六年去世，享年五十九岁。</p>
+<p><strong>Jordan：</strong> 为什么特沃斯基的名字在本书讨论中很重要？</p>
+<p><strong>Alex：</strong> 因为许多判断偏差，是两人长期合作研究的核心对象。</p>
+<p><strong>Jordan：</strong> 这本书的学术传承因此不是卡尼曼一个人的故事？</p>
+<p><strong>Alex：</strong> 对，判断与决策这条线索来自长期合作。</p>
+<p><strong>Jordan：</strong> 作者本人后来的结局呢？</p>
+<p><strong>Alex：</strong> 卡尼曼二零二四年三月二十七日去世，享年九十岁。</p>
+<p><strong>Jordan：</strong> 这会不会改变我们阅读这本书的方式？</p>
+<p><strong>Alex：</strong> 会，他不再只是远处的研究者，也是有限的人。经典会留下来，但结论仍要接受后来证据检验。</p>
+<p><strong>Jordan：</strong> 回到开头的球棒题，为什么聪明人也会错？</p>
+<p><strong>Alex：</strong> 因为智力不会自动关掉抢答的系统一。</p>
+<p><strong>Jordan：</strong> 真正的差距在哪里？</p>
+<p><strong>Alex：</strong> 在有人停一下、写下条件、让系统二真正工作。</p>
+<p><strong>Jordan：</strong> 所以聪明不只意味着想得快？</p>
+<p><strong>Alex：</strong> 不，聪明还包括知道何时不该只相信快判断。</p>
+<p><strong>Jordan：</strong> 一个可靠的决策习惯应该是什么？</p>
+<p><strong>Alex：</strong> 先允许直觉出现，再主动检查它看见了什么、没看见什么。在稳定环境里尊重快判断，在陌生环境里调用验证。</p>
+<p><strong>Jordan：</strong> 本期接下来会怎样继续？</p>
+<p><strong>Alex：</strong> 下一部分就追问：为什么聪明人也会系统性犯错？</p>
+<p><strong>Jordan：</strong> 我们会从个人智力，转向判断机制本身吗？</p>
+<p><strong>Alex：</strong> 会，从聪明与迟钝，转向环境如何塑造偏差。你先别急着相信第一反应，我们从一个具体场景开始。一九七四年，《科学》发表了一篇讨论启发式的论文。论文讨论三种常见启发式：代表性、可得性与锚定调整。重点不是人偶尔犯错，而是偏差有系统性，也有规律。这意味着偏差可以预测，也就可能提前设计防线。</p>
+<p><strong>Jordan：</strong> 为什么不把这种偏差理解成随机噪声？</p>
+<p><strong>Alex：</strong> 因为随机噪声没有稳定方向，也很难提前设防。系统性偏差却会在相似情境中反复出现。这篇一九七四年的论文，后来成了全书的附录甲。</p>
+<p><strong>Jordan：</strong> 这篇论文只是列出几种心理现象吗？</p>
+<p><strong>Alex：</strong> 不是，它把快速判断背后的替代规则说清楚了。人脑资源有限，常用简化程序压缩复杂信息。问题在于，这些程序在陌生环境里也会照常运行。</p>
+<p><strong>Jordan：</strong> 这种压缩一定比完整分析更可靠吗？</p>
+<p><strong>Alex：</strong> 不一定，压缩在熟悉情境中很有效。一旦线索贫乏、反馈迟缓或问题像迷宫，就容易失灵。接下来先看锚定，也就是第十一章的典型实验。实验里有一个被动了手脚的转盘。转盘有的停在十，有的停在六十五。参与者先看到数字，再估计非洲国家占联合国成员国的比例。两组给出的中位数估计，分别是百分之二十五和百分之四十五。差别来自那个先出现的数字，而不是新的国家知识。那个数字把后续估计拖向了不同方向。</p>
+<p><strong>Jordan：</strong> 就算给准确报酬，锚定也不会消失吗？</p>
+<p><strong>Alex：</strong> 不会，书中明确指出，准确报酬也消除不了它。这说明锚定并不只是粗心或敷衍造成的结果。它更像自动调整机制在证据不足时接管了判断。</p>
+<p><strong>Jordan：</strong> 随机瞥见的数字也能产生同样作用吗？</p>
+<p><strong>Alex：</strong> 不能直接画等号，这里必须加一个重要限定。题目里先给的锚，效应证据很硬。偶然瞥见的随机数字，是否同样锚定，证据较弱。转盘数字明明毫无信息，照样拖动估计，这才是锚定。你要区分锚的来源、证据质量和最终调整幅度。看到随机数字后仍估计得偏高，就是可观察的锚定。看到随机数字后没有偏移，也不能证明锚定不存在。</p>
+<p><strong>Jordan：</strong> 那么遇到数字时，应该先怀疑数字的来源吗？</p>
+<p><strong>Alex：</strong> 对，先问这个数字是谁给的，以及为什么先给你看。这正是独立估计可以成为防线的原因。最简单的做法，是先写下自己的估计，再看别人的数。顺序一变，锚就可能从别人的数字变成你的数字。</p>
+<p><strong>Jordan：</strong> 先写估计之后，还能允许自己调整吗？</p>
+<p><strong>Alex：</strong> 可以，而且应该允许调整，但调整要有理由。没有理由地靠近锚，只是把锚定重新演一遍。这也是锚定与调整这一术语最后才该出现的地方。先看清场景，再理解自动机制，术语才有落点。下一项可得性，对应书里第十二章。实验问：英文词里，以字母K开头的更多，还是字母K在第三位更多？一百五十二名参与者中，一百零五人答了首字母更多。实际情况下，第三位更多的词约为首位更多的两倍。多数人不是不会判断，而是用了更容易调用线索。想得起来的词被当得更常见，想不起来的就被低估。可得性压过了真实比例，这就是核心机制。</p>
+<p><strong>Jordan：</strong> “想得起来”等于“更常见”，错在哪里？</p>
+<p><strong>Alex：</strong> 记忆保存的是线索，不是一份完整的频率表。容易想起的名字，可能因为新鲜、鲜明或反复出现。真正决定类别大小的信息，不一定同样容易被想起。所以记忆鲜明度不能直接替代基础发生率。</p>
+<p><strong>Jordan：</strong> 这也能解释新闻报道造成的判断偏差吗？</p>
+<p><strong>Alex：</strong> 可以，但这里只把机制说清，不延伸具体事件。越容易进入注意和记忆的信息，越容易进入估计。你要问自己：我想起来的是全部，还是只是最醒目的部分？接着看代表性与琳达问题，位置在第十五章。琳达三十一岁，单身，是哲学专业，关注社会正义。问题问哪种描述更可能：银行出纳，或银行出纳且活跃于女权运动。约百分之八十五的人选了更长的那个描述。从集合关系看，后一种情况必须满足更多条件。前一种描述包含后一种，两个范围并不相等。但多数人觉得“银行出纳且活跃于女权运动”更像琳达。相似性压过了集合逻辑，也压过了概率规则。这不是不会算，而是代表性启发式替算术做了判断。</p>
+<p><strong>Jordan：</strong> 为什么“更像琳达”会让人忽略逻辑关系？</p>
+<p><strong>Alex：</strong> 因为人会拿描述与典型形象匹配，匹配感像证据。但“像”不等于“更可能属于这个集合”。你越觉得形象完整，就越容易忽略附加条件。这道题把一个抽象规则，变成了可见的思维冲突。入门阶段，不必先背术语，先学会识别自己用了哪条捷径。每次形成直觉时，先问三件事。第一，这个直觉是压缩过的经验，还是一个小样本？第二，这个场景的反馈真实出现过吗？第三，我学到的东西是否可靠、完整、有代表性？如果样本很大、反馈清楚，直觉才更值得信任。如果样本很小、反馈含糊，就必须减速核对。</p>
+<p><strong>Jordan：</strong> “反馈学没学到”具体要问什么？</p>
+<p><strong>Alex：</strong> 问结果回来后，我有没有认真看结果与判断的差距。还要问环境变了以后，旧经验还适不适用。没反馈的学习方式，很可能只是积累感觉。数字的起点是谁给的，也是第三问的关键。起点若来自随机生成、独立测量或外部参照，性质不同。起点若是别人抛出的估计，你就该先做独立判断。这三句把“相信直觉”改写成可以检查的条件。精通并不是永远怀疑直觉，而是知道何时该调高信任。熟悉、重复、反馈清楚的领域，可以让压缩经验接管。罕见、复杂、反馈贫乏的领域，要让流程接管。对可控数字，先独立估计，再查看外部数字。对判断题，先看基础率，再看生动故事。基础率写在纸上，是为了阻止一个故事盖住整体。你可以先问：这类事情通常怎么发生？再问：眼前这个案例有什么特殊，值得调整多少？这能把代表性、锚定和可得性放进同一套防线。偏差既然可预测，就不该只靠“我下次小心点”。因为偏差正是自动系统平时运行的一部分。流程的作用，是在自动判断容易越界处设置检查。先独立估计，再看别人的数，这是防锚定。先查基础率，再讲个人故事，这是防代表性。先看同类结果，再相信鲜活案例，这是防可得性。这时再进入下一部分：思想三，过度自信与规划谬误。第七章到第三部分，反复碰到一个关键区分。信心度量的是故事是否连贯，不是证据是否可靠。一个判断讲得顺、讲得完整，就容易让人感觉可信。单方面证据只支持一个方向，反而更容易令人信服。故事连贯性不是错误，却可能被误当成证据质量。</p>
+<p><strong>Jordan：</strong> 怎样区分“我讲得很顺”和“我证据很足”？</p>
+<p><strong>Alex：</strong> 先暂停叙事，分别检查来源、样本和反向可能。流畅只说明脑中解释完整，不说明解释经过核验。过度自信也不只是性格上的固执。在“所见即全部”的运行方式里，它自然会被生产出来。所以仅靠意志力，很难把它从系统里拔掉。可靠的办法，是让流程在关键节点强行介入。规划谬误对应书里第二十三章，场景来自卡尼曼的回忆。团队编写教材时，估计大约需要两年。专家却说，同类项目通常需要七到十年，而且不少会失败。团队没有采用专家给出的范围，最终实际用了八年。初始估计没有吸收同类项目的真实结果。团队更相信内部计划，而不是外部参照。规划谬误的解药，书中称为外部视角。外部视角先找同类项目的参照类别，再看实际结果。然后才讨论，这次究竟有什么不同。内部视角从计划出发，自然容易把困难写成例外。外部视角从已经发生的事情出发，能先校准基线。</p>
+<p><strong>Jordan：</strong> 规划时为什么只问专家意见还不够？</p>
+<p><strong>Alex：</strong> 专家意见也可能是单方面证据。更可靠的做法，是先找同类项目的实际耗时与失败情况。意见用来解释差异，参照类别用来约束起点。入门阶段，排期时先问一句：上次同类事实际花了多久？再问：这次有什么不同，而且不同会带来多大调整？这两个顺序很重要，先找基线，再谈例外。如果先讲特殊理由，起点就会被悄悄抬高。精通阶段，可以把外部视角固化成排期流程。第一步，事前验尸，假想项目已经失败。再问：哪些假设一旦不成立，就会让计划直接崩掉？第二步，建立参照类别，收集同类项目的实际结果。第三步，由未参与编制的人独立复核。独立复核不是多一次赞成，而是主动寻找相反证据。当三道步骤彼此重复，判断错误才有机会被提前发现。现在回到本期真问题：什么时候该信，什么时候该慢下来？你可以按证据环境，而不是按性格选择判断方式。样本大、反馈清楚、重复发生时，可以相信压缩经验。线索贫乏、反馈迟缓、结果罕见时，必须让慢系统接手。涉及重要数字、外部估计和陌生类别时，让验证流程接管。流程不是让你变慢，而是把有限的注意放在刀刃上。判断错了还能改，但损失与收益并不对称。为什么亏钱的痛，会比赚钱的乐大得多？这个问题会把你带向下一部分，也带向更深的决策结构。</p>
+<p><strong>Jordan：</strong> 下一部分，我们该从这种不对称里追问什么？</p>
+<p><strong>Alex：</strong> 我们会追问损失厌恶，以及人如何面对已经发生的损失。你已经看见快系统如何抢答，现在要回答的是：什么时候该信它？</p>
+<p><strong>Jordan：</strong> 我们能从快判断的具体场景说起吗？</p>
+<p><strong>Alex：</strong> 先看一个得与失的选择：确定得三千，对百分之八十概率得四千。</p>
+<p><strong>Jordan：</strong> 大多数人会选确定的收益吗？</p>
+<p><strong>Alex：</strong> 原始演示是假设性选择、学生样本，百分之八十的人选了确定收益。</p>
+<p><strong>Jordan：</strong> 这说明人在收益面前厌恶风险吗？</p>
+<p><strong>Alex：</strong> 对，这叫反射效应的收益版本。</p>
+<p><strong>Jordan：</strong> 如果把同样的结果写成损失，偏好会翻转吗？</p>
+<p><strong>Alex：</strong> 会，确定亏三千，对百分之八十概率亏四千。</p>
+<p><strong>Jordan：</strong> 镜像损失版本中，学生也会坚持确定吗？</p>
+<p><strong>Alex：</strong> 不会，百分之九十二的人选择赌一把。</p>
+<p><strong>Jordan：</strong> 所以收益时怕风险，损失时反而追逐风险？</p>
+<p><strong>Alex：</strong> 正是，损失会改变人对风险的态度。</p>
+<p><strong>Jordan：</strong> 这种变化最早写在哪篇论文里？</p>
+<p><strong>Alex：</strong> 一九七九年，卡尼曼与特沃斯基在《计量经济学》发表论文。</p>
+<p><strong>Jordan：</strong> 这篇论文提出的理论叫什么？</p>
+<p><strong>Alex：</strong> 前景理论，它描述人在得与失之间实际怎样选择。前景理论有三个特征，先看参照依赖。</p>
+<p><strong>Jordan：</strong> 参照依赖只看变化，不看最终财富吗？</p>
+<p><strong>Alex：</strong> 对，人会按相对参照点的得失编码，而不是只看最终财富。</p>
+<p><strong>Jordan：</strong> 这和通常只看最终结果有什么不同？</p>
+<p><strong>Alex：</strong> 同样得到四千，参照点不同，心理结果也会不同。</p>
+<p><strong>Jordan：</strong> 第二个特征是什么？</p>
+<p><strong>Alex：</strong> 敏感性递减，同样的变化，越往后越难让人感觉。</p>
+<p><strong>Jordan：</strong> 这和人只对小幅变化反应更强有关吗？</p>
+<p><strong>Alex：</strong> 对，小幅得失更容易被感知，大幅变化的影响会递减。</p>
+<p><strong>Jordan：</strong> 第三个特征是什么？</p>
+<p><strong>Alex：</strong> 损失厌恶，同样大小的损失，比等量收益更令人痛苦。</p>
+<p><strong>Jordan：</strong> 损失痛苦大约是等量收益的两倍吗？</p>
+<p><strong>Alex：</strong> 后续研究的估计接近两倍，但不同研究差异很大。</p>
+<p><strong>Jordan：</strong> 为什么这里不能把两倍说成定论？</p>
+<p><strong>Alex：</strong> 因为它是后续研究的估计，不是无条件的固定倍数。</p>
+<p><strong>Jordan：</strong> 这套理论最早提出时用了哪些特征？</p>
+<p><strong>Alex：</strong> 反射效应说的是，收益和损失两边，风险偏好翻转。</p>
+<p><strong>Jordan：</strong> 前景理论更基础的部分来自哪一年？</p>
+<p><strong>Alex：</strong> 同样来自一九七九年的原始论文。</p>
+<p><strong>Jordan：</strong> 现在看框架效应，原研究用了什么场景？</p>
+<p><strong>Alex：</strong> 书里第三十四章讲一九八一年发表于《科学》的框架效应。</p>
+<p><strong>Jordan：</strong> 疾病场景里的两种说法是什么？</p>
+<p><strong>Alex：</strong> 疾病预计夺走六百人生命，选项有救活和死亡两种说法。</p>
+<p><strong>Jordan：</strong> 收益框架下，人们愿意确定救活多少人？</p>
+<p><strong>Alex：</strong> 收益框架下，百分之七十二的人选择确定救二百人。</p>
+<p><strong>Jordan：</strong> 另一个选项是三分之一概率救全部六百人吗？</p>
+<p><strong>Alex：</strong> 对，收益框架的两个选项，和损失框架数学等价。</p>
+<p><strong>Jordan：</strong> 损失框架下，人们愿意确定牺牲多少人？</p>
+<p><strong>Alex：</strong> 损失框架下，只有百分之二十二的人选择确定死四百人。</p>
+<p><strong>Jordan：</strong> 损失框架的另一个选项是什么？</p>
+<p><strong>Alex：</strong> 另一个选项是三分之一概率无人死亡。</p>
+<p><strong>Jordan：</strong> 为什么同样结果会被选成不同答案？</p>
+<p><strong>Alex：</strong> 收益框架突出救多少人，损失框架突出死多少人。</p>
+<p><strong>Jordan：</strong> 这说明选项的文字表述也能改变偏好？</p>
+<p><strong>Alex：</strong> 对，框架效应就是表述方式翻转了人们的偏好。</p>
+<p><strong>Jordan：</strong> 原始研究样本是什么人？</p>
+<p><strong>Alex：</strong> 原始样本是一百五十二名本科生。</p>
+<p><strong>Jordan：</strong> 到了二零二零年，大样本检验用了多少人？</p>
+<p><strong>Alex：</strong> 十九个国家，四千零九十八人的大样本复现基本站住。</p>
+<p><strong>Jordan：</strong> 这能证明前景理论适用于所有真实决定吗？</p>
+<p><strong>Alex：</strong> 不能，这些结果仍来自假设性的金钱选择。</p>
+<p><strong>Jordan：</strong> 那我们该怎样使用前景理论？</p>
+<p><strong>Alex：</strong> 把它当作识别偏误的工具，不当作现实决策的最终答案。</p>
+<p><strong>Jordan：</strong> 入门的第一个动作是什么？</p>
+<p><strong>Alex：</strong> 做决定前，把同一个选项分别用得和失各写一遍。</p>
+<p><strong>Jordan：</strong> 两个版本给出的答案不同，意味着什么？</p>
+<p><strong>Alex：</strong> 意味着你的判断很可能正被表述框架牵着走。</p>
+<p><strong>Jordan：</strong> 为什么要专门检查止损？</p>
+<p><strong>Alex：</strong> 因为卖出常把账面浮亏变成一笔确定的损失。</p>
+<p><strong>Jordan：</strong> 这时快系统是不是特别想继续等？</p>
+<p><strong>Alex：</strong> 是，等待能暂时回避把浮亏确认成损失。</p>
+<p><strong>Jordan：</strong> 机器能不能帮你执行固定阈值？</p>
+<p><strong>Alex：</strong> 可以，机器阈值不需要临场重估那个心理参照点。人为什么总想修改机器给出的阈值？因为参照点在心里会漂移，昨天的界线未必还是今天的界线。</p>
+<p><strong>Jordan：</strong> 这算系统一和系统二冲突吗？</p>
+<p><strong>Alex：</strong> 更准确地说，是经验规则与事前规则发生了冲突。</p>
+<p><strong>Jordan：</strong> 面对冲突时，该怎样做？</p>
+<p><strong>Alex：</strong> 先写出事前阈值，再允许自己用新证据审查它。</p>
+<p><strong>Jordan：</strong> 如果只是因为难受就想改呢？</p>
+<p><strong>Alex：</strong> 那就把改阈值当成一次需要举证的新判断。</p>
+<p><strong>Jordan：</strong> 这一步可以借哪个框架来检查？</p>
+<p><strong>Alex：</strong> 用前景理论检查新证据是否真的改变了收益与损失。</p>
+<p><strong>Jordan：</strong> 两个自我属于前景理论吗？</p>
+<p><strong>Alex：</strong> 不属于，它位于书的第五部分，是另一套决策视角。</p>
+<p><strong>Jordan：</strong> 两个自我分别是什么？</p>
+<p><strong>Alex：</strong> 体验自我感受正在发生的经历，记忆自我保存并讲述经历。</p>
+<p><strong>Jordan：</strong> 两者看重的东西有什么不同？</p>
+<p><strong>Alex：</strong> 体验自我在意当下感受，记忆自我更在意结束与峰值。</p>
+<p><strong>Jordan：</strong> 这就是峰终定律吗？</p>
+<p><strong>Alex：</strong> 对，记忆会把高峰和结尾赋予特殊权重。</p>
+<p><strong>Jordan：</strong> 结肠镜研究怎样呈现这种差异？</p>
+<p><strong>Alex：</strong> 一百五十四名患者里，病人甲检查八分钟，以高痛结束。</p>
+<p><strong>Jordan：</strong> 病人乙的情况是什么？</p>
+<p><strong>Alex：</strong> 病人乙在二十四分钟后疼痛消退，而且全程总疼痛量更大。</p>
+<p><strong>Jordan：</strong> 哪个病人事后把自己的经历评价得更糟？</p>
+<p><strong>Alex：</strong> 病人甲，尽管病人乙承受的总疼痛量更大。</p>
+<p><strong>Jordan：</strong> 持续时长在记忆里几乎不起作用吗？</p>
+<p><strong>Alex：</strong> 对，病人乙多忍耐的时间几乎没有影响事后评价。</p>
+<p><strong>Jordan：</strong> 那做决定的究竟是谁？</p>
+<p><strong>Alex：</strong> 体验自我在经历，记忆自我常主导事后评价和下一次选择。</p>
+<p><strong>Jordan：</strong> 医疗选择应该优先满足谁？</p>
+<p><strong>Alex：</strong> 既要处理当下痛苦，也要评估病人日后记住的经历。</p>
+<p><strong>Jordan：</strong> 如果目标是未来配合治疗，记忆评价有什么影响？</p>
+<p><strong>Alex：</strong> 病人可能记得最痛和最后一段，并据此评价是否值得。</p>
+<p><strong>Jordan：</strong> 这会改变医疗沟通的优先级吗？</p>
+<p><strong>Alex：</strong> 会，不能只优化平均疼痛，还要关注峰值和结束方式。</p>
+<p><strong>Jordan：</strong> 普通工作决策也能用两个自我来检查吗？</p>
+<p><strong>Alex：</strong> 可以，先问体验中的你此刻受什么影响，再问记忆中的你以后会记住什么。</p>
+<p><strong>Jordan：</strong> 如果两个自我给出的答案冲突呢？</p>
+<p><strong>Alex：</strong> 确认决策究竟要优化过程，还是优化日后的自我评价。</p>
+<p><strong>Jordan：</strong> 哪些内容应该先读？</p>
+<p><strong>Alex：</strong> 先读第一部分两个系统，再读第四部分选择。</p>
+<p><strong>Jordan：</strong> 第二和第三部分怎么安排？</p>
+<p><strong>Alex：</strong> 挑读，不必把三十八章从头到尾硬啃完。</p>
+<p><strong>Jordan：</strong> 第五部分也可以挑读吗？</p>
+<p><strong>Alex：</strong> 可以，第五部分选读，把两个自我与具体决策联系起来。</p>
+<p><strong>Jordan：</strong> 怎样把书里的偏差变成可用方法？</p>
+<p><strong>Alex：</strong> 做一张表，让每个偏差对应你工作里的一个真实场景。</p>
+<p><strong>Jordan：</strong> 找不到对应场景的偏差怎么办？</p>
+<p><strong>Alex：</strong> 先放过，因为暂时没有场景，就很难形成可靠提醒。</p>
+<p><strong>Jordan：</strong> 表格里可以记录哪些内容？</p>
+<p><strong>Alex：</strong> 记录触发信号、当时反应，以及事后更好的动作。</p>
+<p><strong>Jordan：</strong> 第四章启动效应为什么不能照旧理解？</p>
+<p><strong>Alex：</strong> 因为书中相关内容已被作者修正，不能把早期说法直接当结论。</p>
+<p><strong>Jordan：</strong> 下一部分会具体解释这次修正吗？</p>
+<p><strong>Alex：</strong> 会，下一部分细说启动效应，也会解释旧读法为何容易误导。</p>
+<p><strong>Jordan：</strong> 今天最该带走哪条判断原则？</p>
+<p><strong>Alex：</strong> 快系统适合快速形成假设，但关键决定必须触发验证流程。</p>
+<p><strong>Jordan：</strong> 什么情况下可以让慢系统接管？</p>
+<p><strong>Alex：</strong> 当选项接近、结果不可逆，或你发现自己被框架推动时。</p>
+<p><strong>Jordan：</strong> 哪些信号说明验证流程必须介入？</p>
+<p><strong>Alex：</strong> 参照点正在漂移、损失格外刺痛，或收益与损失版本答案不同。</p>
+<p><strong>Jordan：</strong> 为什么不能让验证流程接管每个小决定？</p>
+<p><strong>Alex：</strong> 因为它成本更高，你只需要把稀缺注意力留给高风险决定。</p>
+<p><strong>Jordan：</strong> 最后再问一次，什么时候值得相信直觉？</p>
+<p><strong>Alex：</strong> 当情境稳定、反馈清楚，而且直觉已反复通过现实检验。</p>
+<p><strong>Jordan：</strong> 什么时候必须不相信直觉？</p>
+<p><strong>Alex：</strong> 当参照点脆弱、结果可逆性很低，或你正想证明自己的判断。</p>
+<p><strong>Jordan：</strong> 我们下一部分从启动效应的修正继续吗？</p>
+<p><strong>Alex：</strong> 对，从第四章为什么被修正，以及旧读法如何误导开始。上一部分我们讲到第四章的联想机器，社会启动效应让你读完老年词就走得更慢。今天这一段要处理更难的问题：一个漂亮的实验结论，凭什么让人信？</p>
+<p><strong>Jordan：</strong> 第四章里&quot;不相信不是选项&quot;这句话，冲击力在哪？</p>
+<p><strong>Alex：</strong> 它把你从&quot;我可能受影响&quot;直接推到&quot;我没法不相信&quot;。卡尼曼写下这句话时，证据其实薄得可怜。</p>
+<p><strong>Jordan：</strong> 薄到什么程度？</p>
+<p><strong>Alex：</strong> 第四章引了十二篇文章、三十一项研究。二零一七年希马克等人逐项重看，全部显著，复现指数远低于及格线。也就是说，这些证据撑不起书里那种确定口吻。</p>
+<p><strong>Jordan：</strong> 那原始实验本身呢？能不能重新跑一遍？</p>
+<p><strong>Alex：</strong> 二零一二年多延等人的复现用红外自动计时、一百二十人。结果是，效应消失了。</p>
+<p><strong>Jordan：</strong> 消失得这么彻底？那他们还测到了什么？</p>
+<p><strong>Alex：</strong> 只有一个组测到了效应：实验者被事先告知被试会走慢的那一组。也就是说，实验者的预期本身，可能污染了测量。</p>
+<p><strong>Jordan：</strong> 这是不是说明，被试的步速是被暗示牵着走的？</p>
+<p><strong>Alex：</strong> 至少说明这个结果不能当作无条件的心理学事实。</p>
+<p><strong>Jordan：</strong> 卡尼曼自己承认了吗？</p>
+<p><strong>Alex：</strong> 二零一七年他公开承认，大意是我对功效不足的研究信任过度。他说那一章的证据远弱于我写作时所相信的，这纯粹是一个错误。</p>
+<p><strong>Jordan：</strong> 他用&quot;错误&quot;这个词，而不是&quot;需要更多研究&quot;？</p>
+<p><strong>Alex：</strong> 对，是错误，不是补充说明。</p>
+<p><strong>Jordan：</strong> 他有没有说自己为什么没看出来？</p>
+<p><strong>Alex：</strong> 有个自嘲的说法，方向和第一篇论文相反。他与特沃斯基第一篇论文，讲的正是小数定律信念。结果他没把教训内化，用同一套直觉审视自己的研究。</p>
+<p><strong>Jordan：</strong> 所以第四章的失败，其实和书的主题撞在一起？</p>
+<p><strong>Alex：</strong> 是的，这正是本书最锋利的地方，它用作者本人做反例。</p>
+<p><strong>Jordan：</strong> 那哪些结论站得住？</p>
+<p><strong>Alex：</strong> 锚定和框架效应，在大型多实验室复现里站住了。框架效应的效应量大约是原始的一半。</p>
+<p><strong>Jordan：</strong> 一半，是不是缩水不少？</p>
+<p><strong>Alex：</strong> 方向稳定，强度打折，这是复现的常态。前景理论的大样本复现也基本成立。</p>
+<p><strong>Jordan：</strong> 所以格局是什么？</p>
+<p><strong>Alex：</strong> 第四章借来的启动研究证据大面积削弱。他与特沃斯基的部分核心效应，复现站住了。但效应常比原始报告小。</p>
+<p><strong>Jordan：</strong> 这个&quot;小&quot;字，会不会比&quot;没有&quot;更值得警惕？</p>
+<p><strong>Alex：</strong> 会，小意味着你据此做的决策，风险其实被低估了。</p>
+<p><strong>Jordan：</strong> 反方有没有为快判断辩护？</p>
+<p><strong>Alex：</strong> 有，吉格伦策的生态理性批评。他的说法是，启发式是又快又节俭的适应性工具。好坏不取决于启发式本身，取决于它和环境是否匹配。</p>
+<p><strong>Jordan：</strong> 这是说偏差有时候不是缺陷？</p>
+<p><strong>Alex：</strong> 是同一个偏差，在熟悉环境里是优势，在陌生环境里是风险。</p>
+<p><strong>Jordan：</strong> 那自然频率那个例子，能说明什么？</p>
+<p><strong>Alex：</strong> 把概率改用自然频率表述之后，基础率忽视大幅减少。也就是说，一部分偏差来自表述格式，不全是脑子的错。</p>
+<p><strong>Jordan：</strong> 这个区分是不是意味着结论要留余地？</p>
+<p><strong>Alex：</strong> 对，我只讲方向，不报具体百分比。</p>
+<p><strong>Jordan：</strong> 那回到今天开头的问题：快判断什么时候可信？</p>
+<p><strong>Alex：</strong> 三个条件：环境规律稳定，反馈及时，样本足够。这三条同时满足时，快判断通常够用。但代价高、事件罕见时，仍要验证。</p>
+<p><strong>Jordan：</strong> 那什么时候必须让慢系统或者验证流程接管？</p>
+<p><strong>Alex：</strong> 四个信号：新环境，没反馈，数字有人递给你，损失在场。新环境意味着快系统的经验是借来的，未必适用。没反馈意味着错了也没人告诉你，错误会累积。数字有人递给你，意味着框架和锚点已经在别人手里。损失在场，意味着错误不再是抽象的，是要付钱的。</p>
+<p><strong>Jordan：</strong> 这四条里，哪一条最容易被忽略？</p>
+<p><strong>Alex：</strong> 数字有人递给你，这一条最隐蔽。你以为自己在算，其实你在被给定的数字和它的呈现方式牵着走。</p>
+<p><strong>Jordan：</strong> 这是不是正是第四章栽跟头的地方？</p>
+<p><strong>Alex：</strong> 是，第四章也是一个人递给你一组结论，你就没再验。</p>
+<p><strong>Jordan：</strong> 那最后一句总结怎么说？</p>
+<p><strong>Alex：</strong> 你的直觉不是敌人，它只是不该独自做决定。快系统负责提出方向，慢系统和流程负责否决它。甚至让写这本书的人都被自己的快系统骗过，这就是答案的注脚。</p>
+<p><strong>Jordan：</strong> 如果只能记住一个动作，你会选哪一个？</p>
+<p><strong>Alex：</strong> 在抢答之前停一秒。这一秒不属于任何一方，它只是把决定权交还给你。</p>
+<p><strong>Jordan：</strong> 那下期读哪本？</p>
+<p><strong>Alex：</strong> 候选四本，《穷查理宝典》《有限与无限的游戏》《原则》《反脆弱》。下期读哪本，由你点选。</p>
+<p><strong>Jordan：</strong> 下次抢答之前，先停一秒，好吗？</p>
+<p><strong>Alex：</strong> 也好，下次我们抢答前，先停一秒再开口。</p></article><a class="back" href="../../reading/">← 返回读书分享</a>
+</div>
+<a class="backtop" href="#top" title="回到顶部" aria-label="回到顶部">↑</a>
+</body>
+</html>
